@@ -1,0 +1,30 @@
+# SAEQE Brand Asset Manifest
+
+**Status:** ACTIVE / exploratory asset registry · **Updated:** 2026-12-02
+
+“In Git” means the source/export is present in the repository; it does not mean approved for public use.
+
+| Asset ID | Path | Type | Subject | Status | Provenance / rights |
+|---|---|---|---|---|---|
+| AST-001 | assets/brand/saeqe-mark-concept.svg | SVG | Initial SAEQE mark | Exploratory | Repository-authored vector; not approved |
+| AST-002 | assets/brand/characters/saeqe-lightning-atlas.svg | SVG | VOLT / ARC / TEMPEST / ECHO atlas | Exploratory | Repository-authored vector concept; not approved |
+| AST-003 | assets/brand/posters/saeqe-lightning-world-poster.svg | SVG | Lightning world poster | Exploratory | Repository-authored vector concept; not approved |
+| AST-004 | Pending Git asset | PNG | Cinematic lightning world key art generated 2026-12-02 | GENERATED / NOT IN GIT | Generated in this conversation; repository copy pending optimization and metadata |
+
+## Required metadata
+Every asset records ID/path, editable master/export formats, subject/entity IDs, intended use, creator/source/date, prompt/brief or source file, license/rights status, approval state (DRAFT/REVIEW/APPROVED/RETIRED), dimensions/color profile/background, checksum for release exports, and accessibility variants.
+
+## Character asset production matrix
+| Entity | Master silhouette | State sheet | Icon | Poster/key art | Voice sample |
+|---|---|---|---|---|---|
+| VOLT | TODO | TODO | TODO | TODO | TODO |
+| ARC | TODO | TODO | TODO | TODO | TODO |
+| TEMPEST | TODO | TODO | TODO | TODO | TODO |
+| ECHO | TODO | TODO | TODO | TODO | TODO |
+
+## Rights and publication
+- Exploratory concept art is not final brand artwork.
+- Generated assets do not imply trademark clearance or exclusivity.
+- Record third-party references and fonts with their licenses.
+- Keep source assets separate from optimized exports.
+- No asset is public-facing/approved until the owner accepts the brand direction.
