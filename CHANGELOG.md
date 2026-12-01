@@ -2,13 +2,25 @@
 
 All notable project changes are recorded here. This project follows a lightweight Keep a Changelog structure; release numbering is provisional until the release policy is ratified.
 
+## [Unreleased]
+### Added
+- Proposed SAEQE Engineering Naming and Documentation Standard (SAEQE-DOC-STD-0001).
+- Mandatory contributor and AI-agent naming rules in AGENTS.md.
+- Decision record for the owner-confirmed naming policy principles.
+### Changed
+- README navigation and contribution guidance reference the naming standard.
+- Active context records the dedicated documentation branch and removes the unapproved persona codename from active proposals.
+### Notes
+- Controlled identifier dictionaries and migration details remain proposed.
+- Automated naming linting and CI enforcement are not implemented.
+- Existing legacy filenames and persona documentation have not yet been migrated or reconciled.
+
 ## [0.1.2] — 2026-12-02
 ### Added
 - MVP data model and API contract drafts.
 - Initial security and privacy threat inventory.
 - ADR-0001 recommending a narrow context-continuity MVP; approval remains pending.
 - README navigation for engineering specifications.
-
 ### Notes
 - No API, database, authentication, or application runtime has been implemented.
 - Threat model is a planning document, not a security audit.
@@ -20,7 +32,6 @@ All notable project changes are recorded here. This project follows a lightweigh
 - Context packet and decision record templates.
 - Initial knowledge taxonomy and metadata model.
 - Expanded README navigation.
-
 ### Notes
 - All newly added product, brand, and business definitions remain proposals pending owner approval.
 - No production application or automated test suite was implemented in this documentation increment.
@@ -35,7 +46,6 @@ All notable project changes are recorded here. This project follows a lightweigh
 - Brand strategy brief and business model hypotheses.
 - Shared glossary and staged delivery roadmap.
 - Agent operating instructions.
-
 ### Not yet delivered
 - Validated product requirements and user research.
 - Approved acronym expansion, positioning, name/trademark clearance, or visual identity.
