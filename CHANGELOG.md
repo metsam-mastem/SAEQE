@@ -18,6 +18,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #6 — status synchronization; `fa2bd62b63b457e49dd437fef2853e757c0b989e`.
 - PR #9 — canonical status and handoff; `d93f359a42232eb03fd646e31cd8a99f4c86a658`.
 - PR #10 — four individual lightning entity SVG studies; `c9a0ed38a22e1addd8c43fb6286a66b2af7f0d70`.
+- PR #11 — canonical visual-delivery status; `db033bc6ce091724f070b2d41a7fdc2896ec7e66`.
 
 ### Validation
 - Run #46767845292: PASS — documentation and asset validation.
@@ -25,6 +26,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Run #46768251612: PASS — proposed engineering naming standard PR.
 - Run #46768390034: PASS — task register/context/changelog synchronization.
 - Run #46768909901: PASS — individual entity artwork, manifest and navigation.
+- Run #46769127536: PASS — canonical post-delivery documentation.
 - Run #46768848797: FAIL — exposed four incorrect relative links in the asset manifest; corrected before PR #10 merge.
 
 ### Governance

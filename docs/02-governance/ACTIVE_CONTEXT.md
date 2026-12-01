@@ -1,6 +1,6 @@
 # SAEQE Active Context Snapshot
 
-**Snapshot ID:** SAEQE-CTX-2026-12-02-06  
+**Snapshot ID:** SAEQE-CTX-2026-12-02-07  
 **Updated:** 2026-12-02  
 **Repository:** metsam-mastem/SAEQE  
 **Canonical branch:** main  
@@ -14,7 +14,8 @@
 - PR #6 status synchronization merged at `fa2bd62b63b457e49dd437fef2853e757c0b989e`.
 - PR #9 final canonical status and handoff merged at `d93f359a42232eb03fd646e31cd8a99f4c86a658`.
 - PR #10 four individual lightning entity SVG studies merged at `c9a0ed38a22e1addd8c43fb6286a66b2af7f0d70`.
-- Quality runs #46767845292, #46768251612 and #46768909901 succeeded. Run #46768848797 found incorrect relative links; those were corrected and the subsequent run passed.
+- PR #11 canonical visual-delivery status merged at `db033bc6ce091724f070b2d41a7fdc2896ec7e66`.
+- GitHub Actions quality runs #46767845292, #46768251612, #46768909901 and #46769127536 succeeded.
 - Main contains the lightning identity spec, entity catalog, voice/sound design specification, combined SVG atlas, world poster and four individual SVG entity studies.
 - Character names, roles, final artwork and sound implementation remain proposals pending owner ratification.
 - PR #1 SAEQE–NEXUS integration was closed unmerged as superseded; its branch history remains.
