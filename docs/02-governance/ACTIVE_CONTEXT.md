@@ -23,6 +23,12 @@ SAEQE is an independent initiative exploring a human-directed Human–AI Growth 
 - Optional non-human abstract guide persona; codename PULSE is temporary and unapproved.
 - Initial visual territory: electric signal / cognitive architecture.
 
+## Engineering specification additions
+- docs/03-architecture/DATA_MODEL.md
+- docs/03-architecture/API_CONTRACTS.md
+- docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md
+- docs/03-architecture/ADR/0001-mvp-boundary.md (PROPOSED; owner approval pending)
+
 ## Current authoritative documents
 - README.md
 - AGENTS.md
