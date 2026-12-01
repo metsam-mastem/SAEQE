@@ -1,0 +1,38 @@
+name: Documentation and Asset Quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "**/*.svg"
+      - ".github/scripts/**"
+      - ".github/workflows/docs-quality.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "**/*.svg"
+      - ".github/scripts/**"
+      - ".github/workflows/docs-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-and-assets:
+    name: Validate Markdown links and SVG assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate local Markdown links and SVG XML
+        run: python .github/scripts/validate_docs.py
