@@ -9,11 +9,13 @@ All notable project changes are recorded here. This project follows a lightweigh
 - Decision record for the owner-confirmed naming policy principles.
 ### Changed
 - README navigation and contribution guidance reference the naming standard.
-- Active context records the dedicated documentation branch and removes the unapproved persona codename from active proposals.
+- Replaced exploratory character/codename direction with functional AI interaction roles and behavioral requirements.
+- Brand and design documents now use functional role and interface-state terminology.
+- Active context records the dedicated documentation branch and current policy state.
 ### Notes
 - Controlled identifier dictionaries and migration details remain proposed.
 - Automated naming linting and CI enforcement are not implemented.
-- Existing legacy filenames and persona documentation have not yet been migrated or reconciled.
+- Existing legacy filenames have not yet been migrated.
 
 ## [0.1.2] — 2026-12-02
 ### Added
