@@ -31,3 +31,11 @@ This glossary defines terms as used in this project. Definitions marked PROPOSED
 | BLOCKED | Work cannot proceed safely or correctly due to a named dependency. | GOVERNANCE |
 | SUPERSEDED | Replaced by a newer decision while history is retained. | GOVERNANCE |
 | MVP | Minimum Viable Product; smallest testable product slice that validates a core value hypothesis. | GENERAL |
+
+| Identity framework | Controlled definition of the project's name, category, positioning, and claims. | PROPOSED |
+| Persona / character bible | Rules defining an optional designed interface persona and its behavioral boundaries. | PROPOSED |
+| Context packet | Structured session handoff containing state, sources, constraints, and next actions. | PROPOSED |
+| Knowledge object | Typed, versioned information unit with provenance and relationships. | PROPOSED |
+| Epistemic status | Label describing whether a statement is confirmed, proposed, assumed, unknown, blocked, or superseded. | GOVERNANCE |
+| Product requirement | Testable statement of a product capability or quality constraint. | PROPOSED |
+| Beachhead segment | Narrow initial customer segment selected for focused validation and market entry. | GENERAL |
