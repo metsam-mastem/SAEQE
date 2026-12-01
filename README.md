@@ -3,11 +3,11 @@
 ![SAEQE exploratory mark](assets/brand/saeqe-mark-concept.svg)
 
 **Human–AI Growth & Continuity Ecosystem**  
-*A working definition — not yet a ratified legal or acronym expansion.*
+*A working description — not a ratified legal or acronym expansion.*
 
 SAEQE is an independent initiative exploring how people and AI systems can collaborate continuously rather than through fragmented, disposable conversations. Its proposed scope includes cognitive identity, context and memory continuity, learning, coaching, mentoring, planning, execution, evaluation, and governance.
 
-> **Status:** Foundation / v0.1.0  
+> **Status:** Foundation / v0.1.2  
 > **Decision status:** Working baseline. Product positioning, final acronym expansion, audience, business model, visual identity, and technical deployment choices remain subject to explicit approval.
 
 ## Start here
@@ -15,15 +15,15 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 1. [Project Charter](docs/01-foundation/PROJECT_CHARTER.md)
 2. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
 3. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
-4. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
-5. [Governance and Decision Policy](docs/01-foundation/GOVERNANCE.md)
-6. [Active Context Snapshot](docs/02-governance/ACTIVE_CONTEXT.md)
+4. [Governance and Decision Policy](docs/01-foundation/GOVERNANCE.md)
+5. [Active Context Snapshot](docs/02-governance/ACTIVE_CONTEXT.md)
 6. [Decision Log](docs/01-foundation/DECISION_LOG.md)
 7. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
 8. [Context Packet Template](docs/02-governance/CONTEXT_PACKET_TEMPLATE.md)
 9. [Decision Record Template](docs/02-governance/DECISION_RECORD_TEMPLATE.md)
-11. [AI Agent Instructions](AGENTS.md)
-12. [Contribution Guide](CONTRIBUTING.md)
+10. [AI Agent Instructions](AGENTS.md)
+11. [Contribution Guide](CONTRIBUTING.md)
+12. [Engineering Naming and Documentation Standard](docs/03-architecture/SAEQE_ENGINEERING_NAMING_AND_DOCUMENTATION_STANDARD.md)
 13. [Architecture Overview](docs/03-architecture/ARCHITECTURE.md)
 14. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
 15. [Data Model](docs/03-architecture/DATA_MODEL.md)
@@ -40,9 +40,12 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 
 ## Non-negotiable project boundaries
 
-- SAEQE is a separate project. Do not merge its scope, roadmap, files, or decisions with JARYAN, NEXUS, EKTA, or any other initiative without an explicit integration decision.
+- SAEQE is a separate project. Do not merge its scope, roadmap, files, or decisions with another initiative without an explicit integration decision.
+- SAEQE is the sole canonical root namespace for project-owned names and identifiers.
+- Every project-owned element must be named by its function, responsibility, or technical type. Decorative, metaphorical, vague, and non-engineering labels are not acceptable as official names.
+- These naming and documentation rules apply equally to every human contributor and AI agent. No contributor may create an exception unilaterally.
 - Never invent project facts, approvals, implementation status, test results, user preferences, or external capabilities.
-- Distinguish **CONFIRMED**, **PROPOSED**, **ASSUMPTION**, **UNKNOWN**, **BLOCKED**, and **SUPERSEDED**.
+- Distinguish CONFIRMED, PROPOSED, ASSUMPTION, UNKNOWN, BLOCKED, and SUPERSEDED.
 - The repository is the durable source of truth for ratified project knowledge. Chat messages are inputs, not authoritative project records until decisions are captured here.
 - Preserve decision history. Amend through versioned records; do not silently rewrite history.
 - Prefer small, testable, reversible increments and evidence-backed delivery.
@@ -70,13 +73,13 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
     └── ISSUE_TEMPLATE/
 ```
 
-## Current release
+## Current baseline
 
-**0.1.0 — Foundation scaffold.** Establishes project boundaries, initial working definition, governance, context-continuity rules, architecture direction, business hypotheses, and a staged roadmap. It is not a production software release.
+**0.1.2 — Foundation documentation.** Establishes project boundaries, initial working definition, governance, context-continuity rules, architecture direction, business hypotheses, and a staged roadmap. It is not a production software release.
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) and [Governance](docs/01-foundation/GOVERNANCE.md) before making changes. Every material change must identify its rationale, evidence, status, owner, and impact on existing decisions.
+Read AGENTS.md, Governance, and the Engineering Naming and Documentation Standard before making changes. Every material change must identify its rationale, evidence, status, owner, and impact on existing decisions.
 
 ## License
 
