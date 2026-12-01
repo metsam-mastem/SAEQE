@@ -20,22 +20,13 @@ Your work with AI should remember its context, respect your agency, and help you
 - Calm, trustworthy, precise, and empowering.
 - Technically credible yet accessible.
 
-## Visual exploration territories (not selected)
-A. **Electric Signal:** controlled lightning / signal paths; energy and decisive movement.  
-B. **Cognitive Architecture:** modular structures, nodes, layers, and continuity paths.  
-C. **Human + System:** abstract human-centered geometry, paired with precise technical forms.
+## Visual identity direction
+**Active proposal:** electric signal / lightning-entity world. All SAEQE characters are non-human electrical phenomena; no human or humanoid avatars, faces, portraits, costumes, or body shapes. See [Lightning Entity Identity](LIGHTNING_ENTITY_IDENTITY.md), [Character Catalog](CHARACTER_CATALOG.md), [Design System](DESIGN_SYSTEM.md), and [Asset Manifest](ASSET_MANIFEST.md).
 
-## Initial design-system requirements
-- Logo family: symbol, wordmark, lockup, monochrome and small-size variants.
-- Color tokens with accessible contrast and semantic roles.
-- Typography for Persian/Arabic and Latin scripts.
-- Spacing, grid, radius, elevation, iconography, motion, and data visualization rules.
-- Components: navigation, workspace, project switcher, chat, source citation, memory card, decision record, task status, approval dialog, timeline, search, empty/error/loading states.
-- Responsive behavior and reduced-motion support.
-- Dark/light themes and RTL/LTR support.
+The wider product interface may use technical/editorial geometry, modular structures, signal paths, restrained light, and storm-inspired energy. The character ontology does not require the entire application UI to become visually noisy or dark.
 
 ## Character/persona direction
-A character is optional, not assumed. If used, it should represent an interface guide or symbolic intelligence—not a human impersonation or sentient entity. Define role, boundaries, voice, visual consistency, accessibility, and disclosure rules before producing final assets.
+A character system is being explored as four lightning entities: VOLT, ARC, TEMPEST, ECHO. Their names, roles, individual visuals and audio presets are proposals, not approved canon. Characters communicate in natural language with human-like intelligibility but a distinct electrical/thunder timbre.
 
 ## Required research before approval
-Audience interviews, category mapping, competitor language, pronunciation tests, trademark screening, domain checks, and comprehension testing. Do not claim legal clearance.
+Audience interviews, category mapping, competitor language, pronunciation tests, trademark screening, domain checks, rights review, and comprehension testing. Do not claim legal clearance or public approval.
