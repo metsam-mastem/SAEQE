@@ -2,6 +2,18 @@
 
 All notable project changes are recorded here. This project follows a lightweight Keep a Changelog structure; release numbering is provisional until the release policy is ratified.
 
+## [0.1.1] — 2026-12-02
+### Added
+- Identity framework and persona/character bible.
+- Product requirements discovery baseline and validation plan.
+- Context packet and decision record templates.
+- Initial knowledge taxonomy and metadata model.
+- Expanded README navigation.
+
+### Notes
+- All newly added product, brand, and business definitions remain proposals pending owner approval.
+- No production application or automated test suite was implemented in this documentation increment.
+
 ## [0.1.0] — 2026-12-02
 ### Added
 - Initial project charter and working definition.
