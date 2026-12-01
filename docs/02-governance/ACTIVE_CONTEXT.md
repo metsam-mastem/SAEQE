@@ -29,7 +29,13 @@ SAEQE is an independent initiative exploring a human-directed Human–AI Growth 
 - Policy principles: CONFIRMED by owner instruction.
 - Identifier syntax, controlled dictionaries, and migration details: PROPOSED pending review.
 - Automated linting, identifier registry, and CI enforcement: NOT IMPLEMENTED.
-- Existing legacy paths and persona-related documents have not yet been migrated or reconciled.
+- Existing legacy paths have not yet been migrated.
+
+## Functional interaction role requirements
+- The former exploratory character document now specifies functional AI interaction roles and behavioral requirements.
+- No named character, mascot, or codename is approved.
+- The old file path is retained for link compatibility; its current title and document ID are functional.
+- Brand and design documents now describe functional UI roles and states instead of a named character concept.
 
 ## Engineering specification baseline
 - docs/03-architecture/DATA_MODEL.md
