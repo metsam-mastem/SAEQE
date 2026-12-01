@@ -15,15 +15,21 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #3 — project control and quality gates; `cf37823209da2c7d9aa34c03a75765d7e1e7198c`.
 - PR #4 — verified M0 completion evidence; `dd572474517e3108ad854d87cbf0a77dbd834a98`.
 - PR #5 — proposed engineering naming standard; `57f9d855a3ce8782e8f9c5f9b4d33a171a822d39`.
+- PR #6 — final naming-standard/task-register synchronization; `fa2bd62b63b457e49dd437fef2853e757c0b989e`.
 
 ### Validation
 - Run #46767845292: PASS — documentation and asset validation.
 - Run #46768064360: PASS — canonical documentation and SVG quality checks.
 - Run #46768251612: PASS — proposed engineering naming standard PR.
+- Run #46768390034: PASS — task register/context/changelog synchronization.
+
+### Governance
+- PR #1 closed unmerged as superseded; branch history preserved.
+- Issues #7 and #8 track the only remaining owner-dependent decisions.
 
 ### Outstanding
 - Owner ratification of the proposed lightning roster and creative canon.
-- PR #1 SAEQE–NEXUS architecture branch reconciliation; not mergeable as-is.
+- Reconcile SAEQE–NEXUS platform decision/v2 branch under issue #8.
 - Cinematic PNG asset optimization, metadata and repository inclusion.
 - Product discovery, customer evidence and first vertical-slice implementation.
 

@@ -8,12 +8,14 @@
 - [x] Create charter, manifesto, governance, context protocol.
 - [x] Record initial architecture, brand, business hypotheses, glossary.
 - [x] Publish lightning-only character ontology, initial roster, voice design, SVG atlas and poster (exploratory).
-- [x] Merge PR #2 — lightning entity identity system (commit `de47715060cfbd166a082e1227208deefa06ce54`).
+- [x] Merge PR #2 — lightning entity identity system (`de47715060cfbd166a082e1227208deefa06ce54`).
 - [x] Establish Project Control Center, canonical Task Register, and work-item lifecycle (PR #3, `cf37823209da2c7d9aa34c03a75765d7e1e7198c`).
-- [x] Synchronize README navigation, active context, changelog and decision log (PR #3).
-- [x] Add automated local-link and SVG validation; first run succeeded (run #46767845292).
-- [ ] Reconcile stale integration and naming branches; preserve all source history.
-- [ ] Owner ratification of lightning roster, names, roles, visual and voice direction.
+- [x] Synchronize README navigation, active context, changelog and decision log (PR #3 / #4 / #6).
+- [x] Add automated local-link and SVG validation; representative runs succeeded (#46767845292, #46768251612, #46768390034).
+- [x] Add proposed engineering naming standard (PR #5); technical dictionaries await ratification.
+- [x] Close stale PR #1 without merge; preserve branch history and create reconciliation issue #8.
+- [ ] Reconcile the v2 integration branch and exact platform scope under issue #8.
+- [ ] Owner ratification of lightning roster, names, roles, visual and voice direction (issue #7).
 - [ ] Complete asset manifest and provenance for every published concept/export.
 
 **M0 exit gate:** no broken canonical links; automated quality check green; all active work has an ID, owner, priority, acceptance criteria and next action; open PRs/branches are merged, superseded, or blocked with a recorded reason.
