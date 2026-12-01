@@ -9,9 +9,9 @@
 - [x] Record initial architecture, brand, business hypotheses, glossary.
 - [x] Publish lightning-only character ontology, initial roster, voice design, SVG atlas and poster (exploratory).
 - [x] Merge PR #2 — lightning entity identity system (commit `de47715060cfbd166a082e1227208deefa06ce54`).
-- [ ] Establish project control center, canonical task register, and work-item lifecycle.
-- [ ] Correct README navigation and synchronize active context / decision log.
-- [ ] Add automated local-link and SVG validation; obtain green GitHub Actions run.
+- [x] Establish Project Control Center, canonical Task Register, and work-item lifecycle (PR #3, `cf37823209da2c7d9aa34c03a75765d7e1e7198c`).
+- [x] Synchronize README navigation, active context, changelog and decision log (PR #3).
+- [x] Add automated local-link and SVG validation; first run succeeded (run #46767845292).
 - [ ] Reconcile stale integration and naming branches; preserve all source history.
 - [ ] Owner ratification of lightning roster, names, roles, visual and voice direction.
 - [ ] Complete asset manifest and provenance for every published concept/export.
