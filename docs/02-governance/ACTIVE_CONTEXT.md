@@ -1,62 +1,57 @@
 # SAEQE Active Context Snapshot
 
-**Snapshot ID:** SAEQE-CTX-2026-12-02-01  
+**Snapshot ID:** SAEQE-CTX-2026-12-02-02  
 **Updated:** 2026-12-02  
 **Repository:** metsam-mastem/SAEQE  
-**Branch:** main  
-**Status:** Foundation documentation in progress
+**Branch:** docs/saeqe-canonical-naming-standard  
+**Base commit inspected:** b9c82cb640ae68ae81a288fe0a3aa8ebc6e666e0  
+**Status:** Documentation policy increment in progress; not merged to main
 
 ## Project identity
 SAEQE is an independent initiative exploring a human-directed Human–AI Growth & Continuity Ecosystem. This is a working descriptive phrase, not an approved acronym expansion.
 
 ## Confirmed facts
 - The repository exists and is public.
-- The connected GitHub integration reports owner-level push/admin permissions.
-- The repository was empty at initial inspection.
-- Foundation documents have now been created and fetched back for verification.
 - SAEQE must remain a separate project stream unless an explicit integration decision is approved.
+- The owner has confirmed SAEQE as the sole canonical namespace and mandated function-based, technically meaningful naming across all contributors and AI agents.
+- Unilateral naming exceptions are prohibited.
+- The naming policy principles are recorded as SAEQE-DEC-0006.
 
 ## Working proposals (not ratified)
 - Conceptual pillars: continuity, cognitive growth, agency, execution, trustworthiness.
 - Product wedge hypothesis: context capture, retrieval, and task resumption.
 - Architecture preference for evaluation: modular, provider-neutral, user-controlled data.
-- Optional non-human abstract guide persona; codename PULSE is temporary and unapproved.
 - Initial visual territory: electric signal / cognitive architecture.
 
-## Engineering specification additions
+## Naming and documentation policy
+- Standard: docs/03-architecture/SAEQE_ENGINEERING_NAMING_AND_DOCUMENTATION_STANDARD.md
+- Document ID: SAEQE-DOC-STD-0001
+- Policy principles: CONFIRMED by owner instruction.
+- Identifier syntax, controlled dictionaries, and migration details: PROPOSED pending review.
+- Automated linting, identifier registry, and CI enforcement: NOT IMPLEMENTED.
+- Existing legacy paths and persona-related documents have not yet been migrated or reconciled.
+
+## Engineering specification baseline
 - docs/03-architecture/DATA_MODEL.md
 - docs/03-architecture/API_CONTRACTS.md
 - docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md
 - docs/03-architecture/ADR/0001-mvp-boundary.md (PROPOSED; owner approval pending)
 
-## Current authoritative documents
-- README.md
-- AGENTS.md
-- docs/01-foundation/PROJECT_CHARTER.md
-- docs/01-foundation/IDENTITY_FRAMEWORK.md
-- docs/01-foundation/GOVERNANCE.md
-- docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md
-- docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md
-- docs/03-architecture/ARCHITECTURE.md
-- docs/04-brand/BRAND_STRATEGY.md
-- docs/04-brand/DESIGN_SYSTEM.md
-- docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md
-- docs/06-knowledge/KNOWLEDGE_MODEL.md
-
 ## Not done / not verified
 - No product application or runtime implemented.
-- No automated test suite executed.
+- No automated naming validator or test suite executed.
 - No customer interviews or market validation performed.
 - No legal/trademark/domain screening performed.
-- No final name expansion, target segment, pricing, character, or visual identity approved.
+- No final acronym expansion, target segment, pricing, or visual identity approved.
 - No production privacy/security controls or deployment verified.
+- No repository-wide naming audit or legacy-path migration completed.
 
 ## Next recommended work
-1. Owner review of identity and project charter.
-2. Select one target segment or authorize discovery interviews.
-3. Validate one recurring context-loss workflow.
-4. Approve MVP scope and acceptance criteria.
-5. Only then choose stack and begin implementation.
+1. Review and ratify the controlled identifier syntax and document-type/domain dictionaries.
+2. Inventory existing repository names, persona references, headings, IDs, and file paths against the standard.
+3. Approve a backward-compatible migration map.
+4. Implement a machine-readable identifier registry and automated pull-request validation.
+5. Continue product discovery and validate one recurring context-loss workflow.
 
 ## Handoff rule
 Any agent resuming work must read AGENTS.md and this snapshot first, then inspect current files and Git history. Do not treat proposals as approvals.
