@@ -1,15 +1,24 @@
 # SAEQE Roadmap
 
-**Status:** PROPOSED sequencing; no delivery dates are committed.
+**Status:** PROPOSED sequencing; no delivery dates are committed.  
+**Current milestone:** M0 — trustworthy project foundation and lightning-entity creative system.
 
-## Phase 0 — Foundation (v0.1.0)
+## M0 — Project control and creative foundation
 - [x] Establish repository and project boundary.
 - [x] Create charter, manifesto, governance, context protocol.
 - [x] Record initial architecture, brand, business hypotheses, glossary.
-- [ ] Owner review and ratification of the working baseline.
-- [ ] Define project decision log and issue workflow.
+- [x] Publish lightning-only character ontology, initial roster, voice design, SVG atlas and poster (exploratory).
+- [x] Merge PR #2 — lightning entity identity system (commit `de47715060cfbd166a082e1227208deefa06ce54`).
+- [ ] Establish project control center, canonical task register, and work-item lifecycle.
+- [ ] Correct README navigation and synchronize active context / decision log.
+- [ ] Add automated local-link and SVG validation; obtain green GitHub Actions run.
+- [ ] Reconcile stale integration and naming branches; preserve all source history.
+- [ ] Owner ratification of lightning roster, names, roles, visual and voice direction.
+- [ ] Complete asset manifest and provenance for every published concept/export.
 
-## Phase 1 — Discovery (v0.2.x)
+**M0 exit gate:** no broken canonical links; automated quality check green; all active work has an ID, owner, priority, acceptance criteria and next action; open PRs/branches are merged, superseded, or blocked with a recorded reason.
+
+## M1 — Product discovery and validated MVP
 - [ ] Choose one initial customer segment.
 - [ ] Conduct problem interviews and document evidence.
 - [ ] Map competing products and open-source alternatives.
@@ -17,31 +26,38 @@
 - [ ] Approve product requirements and MVP acceptance criteria.
 - [ ] Decide initial deployment and data-control model.
 
-## Phase 2 — UX and technical proof (v0.3.x)
+## M2 — UX and technical proof
 - [ ] Prototype context capture and task resumption.
-- [ ] Define domain model and API contracts.
+- [ ] Validate domain model and API contracts against the chosen vertical slice.
 - [ ] Build retrieval evaluation dataset from synthetic/consented data.
 - [ ] Validate source attribution, correction, export, and deletion flows.
-- [ ] Run security and privacy threat modeling.
+- [ ] Complete security and privacy threat modeling.
 
-## Phase 3 — MVP implementation (v0.4.x)
+## M3 — MVP implementation
 - [ ] Implement import, metadata, search, context packet, decision/task records.
 - [ ] Add audit trail and user-controlled retention.
 - [ ] Add one model adapter and one optional provider adapter.
 - [ ] Add automated tests and reproducible local setup.
 - [ ] Run usability tests with target users.
 
-## Phase 4 — Pilot (v0.5.x)
+## M4 — Pilot
 - [ ] Invite a small pilot cohort.
 - [ ] Measure activation, task resumption success, retention, and cost.
 - [ ] Fix critical reliability, privacy, and usability issues.
 - [ ] Validate willingness to pay.
 
-## Phase 5 — Release decision (v1.0.0)
+## M5 — Release decision
 - [ ] Ratify product positioning and business model.
 - [ ] Complete security, privacy, accessibility, and operational review.
 - [ ] Publish supported deployment, backup, export, and deletion documentation.
 - [ ] Approve license, terms, support model, and release criteria.
 
+## Parallel creative workstream (after owner approval)
+- [ ] Four entity master artworks and individual identity sheets.
+- [ ] Motion/state library with reduced-motion variants.
+- [ ] Voice proof-of-concept and listening evaluation.
+- [ ] Entity runtime/state contract and disclosure policy.
+- [ ] Brand system, typography, UI theme, iconography, posters and exports.
+
 ## Work-in-progress policy
-Maintain one primary milestone and a small active work-in-progress limit. New ideas go to a backlog; they do not silently displace the current acceptance criteria.
+Maintain one primary milestone and a small active work-in-progress limit. New ideas go to a backlog; they do not silently displace current acceptance criteria.
