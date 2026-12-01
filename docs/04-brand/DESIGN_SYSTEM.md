@@ -4,12 +4,15 @@
 **Version:** 0.1.0
 
 ## Design intent
+
 Represent continuity, cognition, controlled energy, and human agency. The interface should feel dependable and precise rather than noisy, mystical, or aggressively futuristic.
 
 ## Exploratory visual seed
+
 See [saeqe-mark-concept.svg](../../assets/brand/saeqe-mark-concept.svg). This is a draft vector concept only. It is not an approved logo, trademark, production-ready asset, or complete identity system.
 
 ## Preliminary tokens
+
 These are starting values for prototyping and require contrast/accessibility validation.
 
 | Token | Value | Intended role |
@@ -24,9 +27,11 @@ These are starting values for prototyping and require contrast/accessibility val
 | color.status.danger | #F07178 | Error / destructive |
 
 ## Typography
+
 Select a bilingual family that supports Persian/Arabic shaping and Latin clearly. Candidate families must be tested for legibility, licensing, variable font support, and consistent metrics. Do not hard-code a font choice before validation.
 
 ## Layout and interaction principles
+
 - Content hierarchy before decoration.
 - Clear separation between source material, AI synthesis, and user-authored decisions.
 - Visible provenance and status labels.
@@ -36,9 +41,11 @@ Select a bilingual family that supports Persian/Arabic shaping and Latin clearly
 - Confirm destructive or externally consequential actions.
 
 ## Required component inventory
+
 Application shell, project switcher, navigation, workspace, conversation thread, context source card, memory record, decision record, task card, approval gate, audit timeline, search, filter, empty state, loading state, error state, settings, export/delete controls.
 
 ## Brand asset production pipeline
+
 1. Approve positioning and brand attributes.
 2. Select and test a visual territory.
 3. Produce primary/secondary logo and responsive variants.
@@ -47,10 +54,11 @@ Application shell, project switcher, navigation, workspace, conversation thread,
 6. Record ownership, licenses, and version metadata.
 
 ## Approval checklist
+
 - [ ] Name and pronunciation approved.
 - [ ] Positioning and tagline approved.
 - [ ] Logo concept approved.
 - [ ] Persian and Latin typography approved.
 - [ ] Light and dark themes tested.
 - [ ] WCAG contrast and keyboard interaction reviewed.
-- [ ] Character/persona decision made (use / do not use).
+- [ ] Functional UI roles and interaction states specified and tested.
