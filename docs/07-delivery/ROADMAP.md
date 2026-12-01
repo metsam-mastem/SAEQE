@@ -1,47 +1,54 @@
-# SAEQE Roadmap
+# SAEQE Integrated Platform Roadmap
 
-**Status:** PROPOSED sequencing; no delivery dates are committed.
+**Status:** Proposed sequencing under approved platform direction; no delivery dates are committed.  
+**Architecture decision:** docs/08-decisions/SAEQE_NEXUS_PLATFORM_INTEGRATION.md
 
 ## Phase 0 — Foundation (v0.1.0)
 - [x] Establish repository and project boundary.
 - [x] Create charter, manifesto, governance, context protocol.
-- [x] Record initial architecture, brand, business hypotheses, glossary.
-- [ ] Owner review and ratification of the working baseline.
-- [ ] Define project decision log and issue workflow.
+- [x] Create initial architecture, brand, business hypotheses, glossary.
+- [x] Record owner-approved SAEQE–NEXUS platform integration direction.
+- [ ] Review and ratify remaining baseline decisions and policies.
 
-## Phase 1 — Discovery (v0.2.x)
-- [ ] Choose one initial customer segment.
-- [ ] Conduct problem interviews and document evidence.
-- [ ] Map competing products and open-source alternatives.
-- [ ] Define measurable problem and product wedge.
-- [ ] Approve product requirements and MVP acceptance criteria.
-- [ ] Decide initial deployment and data-control model.
+## Phase 1 — Integrated platform discovery and contracts (v0.2.x)
+- [ ] Choose one initial customer segment and one high-value use case.
+- [ ] Validate the problem through interviews and willingness-to-pay tests.
+- [ ] Define bounded contexts, ownership matrix and canonical identifiers.
+- [ ] Specify User/Workspace/Project Context and Consent/Capability Grant contracts.
+- [ ] Specify Agent Identity/Persona, Agent Session and Execution State Machine.
+- [ ] Specify memory retrieval/provenance, tool invocation, policy/approval and audit contracts.
+- [ ] Define data classification, retention, export, correction, revocation and deletion.
+- [ ] Compare open-source components and deployment options; record licenses and operating costs.
 
-## Phase 2 — UX and technical proof (v0.3.x)
-- [ ] Prototype context capture and task resumption.
-- [ ] Define domain model and API contracts.
-- [ ] Build retrieval evaluation dataset from synthetic/consented data.
-- [ ] Validate source attribution, correction, export, and deletion flows.
-- [ ] Run security and privacy threat modeling.
+## Phase 2 — UX, threat model and technical proof (v0.3.x)
+- [ ] Prototype unified workspace and NEXUS agent interaction.
+- [ ] Validate source-attributed context retrieval and task resumption.
+- [ ] Threat-model tenant boundaries, prompt injection, confused deputy, channel abuse and secret handling.
+- [ ] Validate policy gates, human approvals, auditability and emergency stop.
+- [ ] Build synthetic/consented evaluation dataset and contract tests.
+- [ ] Test export, correction, revocation and deletion across derived data.
 
-## Phase 3 — MVP implementation (v0.4.x)
-- [ ] Implement import, metadata, search, context packet, decision/task records.
-- [ ] Add audit trail and user-controlled retention.
-- [ ] Add one model adapter and one optional provider adapter.
-- [ ] Add automated tests and reproducible local setup.
-- [ ] Run usability tests with target users.
+## Phase 3 — Vertical-slice MVP (v0.4.x)
+- [ ] One user/workspace, one NEXUS persona and one model adapter.
+- [ ] Scoped SAEQE memory retrieval with provenance.
+- [ ] One internal task capability and auditable agent session.
+- [ ] Policy gate and explicit approval path.
+- [ ] Reproducible local/self-hosted setup, automated tests and operational logs.
+- [ ] Demonstrate correction/export/deletion for test data.
 
-## Phase 4 — Pilot (v0.5.x)
-- [ ] Invite a small pilot cohort.
-- [ ] Measure activation, task resumption success, retention, and cost.
-- [ ] Fix critical reliability, privacy, and usability issues.
-- [ ] Validate willingness to pay.
+## Phase 4 — Controlled pilot (v0.5.x)
+- [ ] Pilot with a small, consented cohort.
+- [ ] Add at most one external channel adapter after security/approval gates pass.
+- [ ] Measure activation, task resumption, completion, retrieval quality, reliability and cost.
+- [ ] Resolve critical privacy, security and usability issues.
+- [ ] Validate willingness to pay before commercial commitments.
 
 ## Phase 5 — Release decision (v1.0.0)
-- [ ] Ratify product positioning and business model.
-- [ ] Complete security, privacy, accessibility, and operational review.
-- [ ] Publish supported deployment, backup, export, and deletion documentation.
-- [ ] Approve license, terms, support model, and release criteria.
+- [ ] Ratify target market, positioning, licensing, pricing and support model.
+- [ ] Complete security, privacy, accessibility and operational review.
+- [ ] Publish deployment, backup, export, retention and deletion documentation.
+- [ ] Obtain explicit owner approval for release.
 
 ## Work-in-progress policy
-Maintain one primary milestone and a small active work-in-progress limit. New ideas go to a backlog; they do not silently displace the current acceptance criteria.
+
+Maintain one primary milestone and a small active work-in-progress limit. The immediate next milestone is contract and threat-model design, not multi-channel expansion. New ideas enter the backlog and do not silently displace current acceptance criteria.
