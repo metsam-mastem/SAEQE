@@ -7,22 +7,29 @@
 | Asset ID | Path | Type | Subject | Status | Provenance / rights |
 |---|---|---|---|---|---|
 | AST-001 | assets/brand/saeqe-mark-concept.svg | SVG | Initial SAEQE mark | Exploratory | Repository-authored vector; not approved |
-| AST-002 | assets/brand/characters/saeqe-lightning-atlas.svg | SVG | VOLT / ARC / TEMPEST / ECHO atlas | Exploratory | Repository-authored vector concept; not approved |
+| AST-002 | assets/brand/characters/saeqe-lightning-atlas.svg | SVG | Four-entity overview | Exploratory | Repository-authored vector concept; not approved |
 | AST-003 | assets/brand/posters/saeqe-lightning-world-poster.svg | SVG | Lightning world poster | Exploratory | Repository-authored vector concept; not approved |
-| AST-004 | Pending Git asset | PNG | Cinematic lightning world key art generated 2026-12-02 | GENERATED / NOT IN GIT | Generated in this conversation; repository copy pending optimization and metadata |
+| AST-004 | assets/brand/characters/volt-entity-study.svg | SVG | VOLT entity study | Exploratory | Repository-authored vector concept; not approved |
+| AST-005 | assets/brand/characters/arc-entity-study.svg | SVG | ARC entity study | Exploratory | Repository-authored vector concept; not approved |
+| AST-006 | assets/brand/characters/tempest-entity-study.svg | SVG | TEMPEST entity study | Exploratory | Repository-authored vector concept; not approved |
+| AST-007 | assets/brand/characters/echo-entity-study.svg | SVG | ECHO entity study | Exploratory | Repository-authored vector concept; not approved |
+| AST-008 | Pending Git asset | PNG | Cinematic lightning world key art generated 2026-12-02 | GENERATED / NOT IN GIT | Generated in this conversation; repository copy pending optimization and metadata |
 
 ## Required metadata
+
 Every asset records ID/path, editable master/export formats, subject/entity IDs, intended use, creator/source/date, prompt/brief or source file, license/rights status, approval state (DRAFT/REVIEW/APPROVED/RETIRED), dimensions/color profile/background, checksum for release exports, and accessibility variants.
 
 ## Character asset production matrix
+
 | Entity | Master silhouette | State sheet | Icon | Poster/key art | Voice sample |
 |---|---|---|---|---|---|
-| VOLT | TODO | TODO | TODO | TODO | TODO |
-| ARC | TODO | TODO | TODO | TODO | TODO |
-| TEMPEST | TODO | TODO | TODO | TODO | TODO |
-| ECHO | TODO | TODO | TODO | TODO | TODO |
+| VOLT | [SVG study](../../assets/brand/characters/volt-entity-study.svg) | TODO | TODO | TODO | TODO |
+| ARC | [SVG study](../../assets/brand/characters/arc-entity-study.svg) | TODO | TODO | TODO | TODO |
+| TEMPEST | [SVG study](../../assets/brand/characters/tempest-entity-study.svg) | TODO | TODO | TODO | TODO |
+| ECHO | [SVG study](../../assets/brand/characters/echo-entity-study.svg) | TODO | TODO | TODO | TODO |
 
 ## Rights and publication
+
 - Exploratory concept art is not final brand artwork.
 - Generated assets do not imply trademark clearance or exclusivity.
 - Record third-party references and fonts with their licenses.

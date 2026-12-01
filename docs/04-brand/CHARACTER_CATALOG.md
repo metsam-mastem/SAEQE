@@ -1,16 +1,16 @@
 # SAEQE — Lightning Entity Character Catalog
 
 **Status:** PROPOSED / concept roster  
-**Version:** 0.1.0
+**Version:** 0.2.0
 
-This catalog describes four initial design studies. It does not establish sentience, consciousness, independent agency, or actual implemented agents. The entities are designed interface/fictional identities for AI capabilities and workflows.
+This catalog describes four initial design studies. It does not establish sentience, consciousness, independent agency, or actual implemented agents. The entities are designed identities for AI capabilities and workflows.
 
-| ID | Working name | Proposed function | Visual topology | Voice signature |
-|---|---|---|---|---|
-| ENT-001 | VOLT | Guide and synthesis | Compact trunk, balanced branches, stable white core | Warm low-mid register, restrained corona, subtle low thunder |
-| ENT-002 | ARC | Exploration and discovery | Fast, asymmetric branching filaments | Brighter articulation, short crackle transients, quick decay |
-| ENT-003 | TEMPEST | Critique and stress testing | Dense storm knot, multiple layered arcs | Deep resonance, controlled distortion, deliberate pacing |
-| ENT-004 | ECHO | Context continuity | Repeating arcs and recirculating wavefronts | Soft spectral tail, spatial echo, recurring harmonic motif |
+| ID | Working name | Proposed function | Visual topology | Voice signature | Artwork |
+|---|---|---|---|---|---|
+| ENT-001 | VOLT | Guide and synthesis | Compact trunk, balanced branches, stable white core | Warm low-mid register, restrained corona, subtle low thunder | [SVG study](../../assets/brand/characters/volt-entity-study.svg) |
+| ENT-002 | ARC | Exploration and discovery | Fast, asymmetric branching filaments | Brighter articulation, short crackle transients, quick decay | [SVG study](../../assets/brand/characters/arc-entity-study.svg) |
+| ENT-003 | TEMPEST | Critique and stress testing | Dense storm knot, multiple layered arcs | Deep resonance, controlled distortion, deliberate pacing | [SVG study](../../assets/brand/characters/tempest-entity-study.svg) |
+| ENT-004 | ECHO | Context continuity | Repeating arcs and recirculating wavefronts | Soft spectral tail, spatial echo, recurring harmonic motif | [SVG study](../../assets/brand/characters/echo-entity-study.svg) |
 
 ## Shared state language
 
