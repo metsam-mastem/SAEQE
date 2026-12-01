@@ -5,7 +5,7 @@
 **Human–AI Growth & Continuity Ecosystem**  
 *A working definition — not yet a ratified legal or acronym expansion.*
 
-SAEQE is an independent initiative exploring how people and AI systems can collaborate continuously rather than through fragmented, disposable conversations. Its proposed scope includes cognitive identity, context and memory continuity, learning, coaching, mentoring, planning, execution, evaluation, and governance.
+SAEQE is an integrated, modular platform for continuous human–AI work. It combines user-controlled identity, consent, context and memory continuity, learning and execution capabilities, multi-model orchestration, and governance. **NEXUS is the platform's agent/persona runtime domain**, operating through SAEQE-owned contracts, policy and audit controls.
 
 > **Status:** Foundation / v0.1.0  
 > **Decision status:** Working baseline. Product positioning, final acronym expansion, audience, business model, visual identity, and technical deployment choices remain subject to explicit approval.
@@ -24,7 +24,7 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 9. [Decision Record Template](docs/02-governance/DECISION_RECORD_TEMPLATE.md)
 11. [AI Agent Instructions](AGENTS.md)
 12. [Contribution Guide](CONTRIBUTING.md)
-13. [Architecture Overview](docs/03-architecture/ARCHITECTURE.md)
+13. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)\n14. [SAEQE–NEXUS Integration Decision](docs/08-decisions/SAEQE_NEXUS_PLATFORM_INTEGRATION.md)
 14. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
 15. [Data Model](docs/03-architecture/DATA_MODEL.md)
 16. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
@@ -62,7 +62,7 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 │   ├── 04-brand/
 │   ├── 05-business/
 │   ├── 06-knowledge/
-│   └── 07-delivery/
+│   ├── 07-delivery/\n│   └── 08-decisions/
 ├── assets/
 │   ├── brand/
 │   └── diagrams/
@@ -76,7 +76,7 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) and [Governance](docs/01-foundation/GOVERNANCE.md) before making changes. Every material change must identify its rationale, evidence, status, owner, and impact on existing decisions.
+Read [AGENTS.md](AGENTS.md), [Governance](docs/01-foundation/GOVERNANCE.md), and [SAEQE-ADR-001](docs/08-decisions/SAEQE_NEXUS_PLATFORM_INTEGRATION.md) before making changes. Every material change must identify its rationale, evidence, status, owner, and impact on existing decisions.
 
 ## License
 
