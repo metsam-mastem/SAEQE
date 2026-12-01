@@ -1,0 +1,20 @@
+# Changelog
+
+All notable project changes are recorded here. This project follows a lightweight Keep a Changelog structure; release numbering is provisional until the release policy is ratified.
+
+## [0.1.0] — 2026-12-02
+### Added
+- Initial project charter and working definition.
+- Manifesto, philosophy, and project boundaries.
+- Governance and epistemic status vocabulary.
+- Context continuity protocol for human and AI contributors.
+- Initial architecture direction and security principles.
+- Brand strategy brief and business model hypotheses.
+- Shared glossary and staged delivery roadmap.
+- Agent operating instructions.
+
+### Not yet delivered
+- Validated product requirements and user research.
+- Approved acronym expansion, positioning, name/trademark clearance, or visual identity.
+- Production software, integrations, persistent memory service, or deployment.
+- Financial model supported by customer evidence.
