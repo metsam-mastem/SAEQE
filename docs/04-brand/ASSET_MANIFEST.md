@@ -23,10 +23,10 @@ Every asset records ID/path, editable master/export formats, subject/entity IDs,
 
 | Entity | Master silhouette | State sheet | Icon | Poster/key art | Voice sample |
 |---|---|---|---|---|---|
-| VOLT | [SVG study](../assets/brand/characters/volt-entity-study.svg) | TODO | TODO | TODO | TODO |
-| ARC | [SVG study](../assets/brand/characters/arc-entity-study.svg) | TODO | TODO | TODO | TODO |
-| TEMPEST | [SVG study](../assets/brand/characters/tempest-entity-study.svg) | TODO | TODO | TODO | TODO |
-| ECHO | [SVG study](../assets/brand/characters/echo-entity-study.svg) | TODO | TODO | TODO | TODO |
+| VOLT | [SVG study](../../assets/brand/characters/volt-entity-study.svg) | TODO | TODO | TODO | TODO |
+| ARC | [SVG study](../../assets/brand/characters/arc-entity-study.svg) | TODO | TODO | TODO | TODO |
+| TEMPEST | [SVG study](../../assets/brand/characters/tempest-entity-study.svg) | TODO | TODO | TODO | TODO |
+| ECHO | [SVG study](../../assets/brand/characters/echo-entity-study.svg) | TODO | TODO | TODO | TODO |
 
 ## Rights and publication
 
