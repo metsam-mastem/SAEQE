@@ -1,16 +1,15 @@
 # SAEQE Task Register
 
-**Status:** ACTIVE · **Updated:** 2026-12-02  
-This is the canonical work queue. Issues and PRs are execution artifacts; this register links intent to evidence.
+**Status:** ACTIVE · **Updated:** 2026-12-02
 
 | ID | Priority | Status | Work item | Dependencies | Acceptance / evidence |
 |---|---|---|---|---|---|
-| WP-001 | P1 | VERIFIED | Project control center, lifecycle, roadmap and active context | None | PR #3 merged at `cf37823209da2c7d9aa34c03a75765d7e1e7198c`; governance and task register on main |
-| WP-002 | P1 | VERIFIED | Lightning entity identity system | Owner creative direction | PR #2 merged at `de47715060cfbd166a082e1227208deefa06ce54`; specs, catalog, voice doc and SVGs on main |
+| WP-001 | P1 | VERIFIED | Project control center, lifecycle, roadmap and active context | None | PR #3 merged at `cf37823209da2c7d9aa34c03a75765d7e1e7198c` |
+| WP-002 | P1 | VERIFIED | Lightning entity identity system | Owner creative direction | PR #2 merged at `de47715060cfbd166a082e1227208deefa06ce54` |
 | WP-003 | P1 | BLOCKED | Ratify lightning canon and four archetypes | Owner review | DEC-0006 status changed only after explicit approval |
-| WP-004 | P1 | BLOCKED | Reconcile SAEQE–NEXUS PR #1 and duplicate branches | Explicit integration scope; prior project-isolation constraint | PR #1 is divergent (7 commits ahead / 14 behind main) and GitHub reports not mergeable; v2 branch needs reconciliation; no repository/data merge without explicit integration scope |
-| WP-005 | P1 | READY | Reconcile canonical naming-standard branch | Inspect branch diff | Review 13-commit branch; port valid content through fresh PR; no silent main replacement |
-| WP-006 | P1 | VERIFIED | Repository quality automation | GitHub Actions | Run #46767845292 succeeded: checkout, Python setup, local Markdown links and SVG XML |
+| WP-004 | P1 | BLOCKED | Reconcile SAEQE–NEXUS PR #1 and duplicate branches | Explicit integration scope; project-isolation constraint | PR #1 divergent (7 ahead / 16 behind) and not mergeable; v2 branch also diverged (6 ahead / 2 behind); no repository/data merge without explicit integration scope |
+| WP-005 | P1 | VERIFIED | Reconcile canonical naming-standard branch | Inspect branch diff | Ported cleaned, scope-safe standard in PR #5; merged at `57f9d855a3ce8782e8f9c5f9b4d33a171a822d39`; legacy branch retained as historical source |
+| WP-006 | P1 | VERIFIED | Repository quality automation | GitHub Actions | Runs #46767845292 and #46768251612 succeeded for local Markdown links and SVG XML |
 | WP-007 | P2 | READY | Full visual asset production system | WP-003 | Four entity masters, state sheets, icons, posters, exports, rights/provenance |
 | WP-008 | P2 | READY | Voice proof-of-concept | WP-003; audio toolchain | Shared script across four voices; intelligibility/loudness/peak/latency/blind recognition evidence |
 | WP-009 | P2 | READY | Entity runtime/state contract | WP-003; architecture | Versioned schema for identity, state, motion, audio preset, capability and disclosure |
@@ -19,17 +18,18 @@ This is the canonical work queue. Issues and PRs are execution artifacts; this r
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 
 ## Verified completed work
-- PR #2 merged; lightning entity concept system and SVG source assets delivered.
-- PR #3 merged; project control, task register, asset manifest and docs/SVG CI delivered.
-- CI run #46767845292 succeeded.
+- PR #2: lightning entity system merged.
+- PR #3: project control, task register, asset manifest and CI merged.
+- PR #4: verified M0 evidence merged.
+- PR #5: proposed engineering naming standard merged.
+- Docs/SVG validation runs #46767845292 and #46768251612 succeeded.
 
 ## Current blockers
-- WP-003 requires owner ratification of the exact four-character roster, names and roles; the broad lightning-only/non-human requirement is already explicit.
-- WP-004 requires a clean, scope-consistent decision about the SAEQE–NEXUS platform relationship and reconciliation of divergent branches.
-- WP-005 requires review of the canonical naming standard before any content is ported.
+- WP-003: exact four-character roster, names and roles await owner ratification; lightning-only/non-human requirement is explicit.
+- WP-004: PR #1 and v2 platform-integration branches require a decision and clean reconciliation. Do not copy NEXUS code/data/credentials/assets or merge repositories without a separately scoped approval.
 
-## Execution order
-1. WP-004/WP-005: reconcile old branches and decisions without deleting source history or copying unapproved cross-project code/data.
+## Next execution order
+1. WP-004: reconcile the platform-integration decision and branch history without cross-project data/code transfer.
 2. WP-003: request owner ratification of creative canon.
 3. WP-007/WP-008/WP-009: asset, audio and runtime prototypes.
 4. WP-010/WP-011: validate and build the smallest useful product vertical slice.
