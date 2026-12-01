@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="title desc">
+  <title id="title">SAEQE — exploratory identity concept</title>
+  <desc id="desc">An abstract electric signal mark formed from a continuous angular path and three connected nodes, alongside the SAEQE wordmark.</desc>
+  <rect width="640" height="240" rx="24" fill="#101827"/>
+  <g fill="none" stroke="#62E6D0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 42 L91 111 L133 111 L103 194 L207 92 L158 92 L185 42"/>
+    <path d="M207 92 L252 92 L277 66" opacity=".8"/>
+  </g>
+  <g fill="#F4F7FB">
+    <circle cx="277" cy="66" r="9"/>
+    <circle cx="252" cy="92" r="7"/>
+    <circle cx="207" cy="92" r="6"/>
+  </g>
+  <text x="310" y="126" fill="#F4F7FB" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="5">SAEQE</text>
+  <text x="314" y="163" fill="#AAB8C8" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="2">HUMAN–AI GROWTH &amp; CONTINUITY</text>
+  <text x="314" y="207" fill="#62E6D0" font-family="Inter, Arial, sans-serif" font-size="11" letter-spacing="2">EXPLORATORY CONCEPT · NOT APPROVED</text>
+</svg>
