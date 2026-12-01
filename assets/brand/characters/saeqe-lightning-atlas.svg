@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">SAEQE Lightning Entity Atlas — exploratory concepts</title>
+<desc id="d">Four abstract non-human electrical entities represented as distinct lightning discharge topologies on a dark storm background.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#17243a"/><stop offset="1" stop-color="#080d18"/></radialGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1200" height="760" rx="28" fill="url(#bg)"/>
+<text x="64" y="72" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="7">SAEQE / ENTITY ATLAS</text>
+<text x="66" y="108" fill="#92a5c1" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">LIGHTNING IS THE BODY · SIGNAL IS THE IDENTITY</text>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<!-- VOLT -->
+<g transform="translate(160 180)" filter="url(#glow)" stroke="#d9fbff">
+ <path d="M100 8 L70 104 L108 96 L58 224 L145 128 L110 134 L144 38" stroke-width="8"/>
+ <path d="M88 91 L28 122 L5 164 M112 143 L178 170 L206 211" stroke-width="4"/>
+ <path d="M100 8 L70 104 L108 96 L58 224" stroke="#fff" stroke-width="2"/>
+</g>
+<!-- ARC -->
+<g transform="translate(430 180)" filter="url(#glow)" stroke="#70eaff">
+ <path d="M104 15 L91 70 L142 96 L92 126 L116 180 L64 225" stroke-width="7"/>
+ <path d="M91 70 L30 55 L8 17 M142 96 L205 68 L226 28 M92 126 L32 151 L8 200 M116 180 L173 208 L205 247 M104 15 L148 -12" stroke-width="4"/>
+ <path d="M30 55 L14 83 M205 68 L238 83 M32 151 L-2 137" stroke-width="2"/>
+</g>
+<!-- TEMPEST -->
+<g transform="translate(710 180)" filter="url(#glow)" stroke="#c6a5ff">
+ <path d="M112 4 L74 55 L128 86 L54 115 L133 145 L82 198 L122 238" stroke-width="9"/>
+ <path d="M74 55 L16 27 L-8 66 L54 115 L8 157 L-12 210 M128 86 L184 48 L220 72 L133 145 L194 181 L223 222 M82 198 L32 246" stroke-width="6"/>
+ <path d="M112 4 L147 -27 M184 48 L211 15 M194 181 L242 161" stroke-width="3"/>
+</g>
+<!-- ECHO -->
+<g transform="translate(980 180)" filter="url(#glow)" stroke="#77f4d0">
+ <path d="M90 18 L90 92 L130 126 L90 160 L90 232" stroke-width="7"/>
+ <path d="M90 92 L45 119 L45 164 M130 126 L174 154 L174 198" stroke-width="4"/>
+ <path d="M62 18 Q12 126 62 232 M118 18 Q168 126 118 232" stroke-width="3" opacity=".8"/>
+ <path d="M34 4 Q-34 126 34 248 M146 4 Q214 126 146 248" stroke-width="2" opacity=".45"/>
+</g>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <text x="260" y="500" fill="#f3f7ff" font-size="25" font-weight="700" letter-spacing="4">VOLT</text>
+ <text x="530" y="500" fill="#70eaff" font-size="25" font-weight="700" letter-spacing="4">ARC</text>
+ <text x="810" y="500" fill="#c6a5ff" font-size="25" font-weight="700" letter-spacing="4">TEMPEST</text>
+ <text x="1080" y="500" fill="#77f4d0" font-size="25" font-weight="700" letter-spacing="4">ECHO</text>
+ <text x="260" y="532" fill="#9aabc3" font-size="12">GUIDE / SYNTHESIS</text>
+ <text x="530" y="532" fill="#9aabc3" font-size="12">DISCOVERY / EXPLORE</text>
+ <text x="810" y="532" fill="#9aabc3" font-size="12">CRITIQUE / STRESS TEST</text>
+ <text x="1080" y="532" fill="#9aabc3" font-size="12">CONTINUITY / RECALL</text>
+</g>
+<path d="M64 590 H1136" stroke="#34445d"/>
+<text x="64" y="638" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">NO FACES. NO BODIES. NO HUMAN SILHOUETTES.</text>
+<text x="64" y="672" fill="#91a2bc" font-family="Arial,sans-serif" font-size="14">Exploratory vector atlas · concept study · not final approved character art</text>
+<text x="64" y="716" fill="#647894" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">SAEQE BRAND SYSTEM / 0.1.0 / 2026</text>
+</svg>

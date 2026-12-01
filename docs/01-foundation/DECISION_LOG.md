@@ -9,6 +9,8 @@ This log records material project decisions. Proposed entries are not approvals.
 | SAEQE-DEC-0003 | 2026-12-02 | Use context continuity, cognitive growth, and execution as initial conceptual pillars. | PROPOSED | Requires owner ratification and product discovery. |
 | SAEQE-DEC-0004 | 2026-12-02 | Treat self-hosting, provider neutrality, and user-controlled data as architecture evaluation priorities. | PROPOSED | Compare deployment options before locking implementation. |
 | SAEQE-DEC-0005 | 2026-12-02 | Treat the first lightning/signal logo as exploratory only. | CONFIRMED | Asset is explicitly labeled not approved. |
+| SAEQE-DEC-0006 | 2026-12-02 | Adopt lightning phenomena as the exclusive visual ontology for SAEQE characters; use human-like intelligible speech with distinct electrical/thunder sound identities. | PROPOSED | Four archetypes and asset studies added; owner ratification pending. |
 
 ## How to add a decision
+
 Append a row with a unique ID, date, concise statement, status, and rationale. For substantive decisions, create a separate decision record with options, evidence, consequences, and approver. Never delete superseded entries.

@@ -2,6 +2,19 @@
 
 All notable project changes are recorded here. This project follows a lightweight Keep a Changelog structure; release numbering is provisional until the release policy is ratified.
 
+## [Unreleased]
+### Added
+- Proposed lightning-only character ontology and visual identity rules.
+- Initial four-entity concept catalog: VOLT, ARC, TEMPEST, and ECHO.
+- Voice and thunder sound-design specification with intelligibility and accessibility guardrails.
+- SVG lightning-entity atlas and exploratory world poster.
+- Proposed decision record SAEQE-DEC-0006; owner ratification pending.
+
+### Notes
+- All character names, roles, visual direction, and sound direction remain proposals.
+- SVG artwork is editable concept art, not final approved brand artwork.
+- No voice model, DSP implementation, recorded voice sample, or runtime audio engine has been implemented.
+
 ## [0.1.2] — 2026-12-02
 ### Added
 - MVP data model and API contract drafts.

@@ -16,27 +16,32 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 2. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
 3. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
 4. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
-5. [Governance and Decision Policy](docs/01-foundation/GOVERNANCE.md)
-6. [Active Context Snapshot](docs/02-governance/ACTIVE_CONTEXT.md)
-6. [Decision Log](docs/01-foundation/DECISION_LOG.md)
-7. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
-8. [Context Packet Template](docs/02-governance/CONTEXT_PACKET_TEMPLATE.md)
-9. [Decision Record Template](docs/02-governance/DECISION_RECORD_TEMPLATE.md)
-11. [AI Agent Instructions](AGENTS.md)
-12. [Contribution Guide](CONTRIBUTING.md)
-13. [Architecture Overview](docs/03-architecture/ARCHITECTURE.md)
-14. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
-15. [Data Model](docs/03-architecture/DATA_MODEL.md)
-16. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
-17. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
-18. [ADR 0001 — MVP Boundary](docs/03-architecture/ADR/0001-mvp-boundary.md)
-19. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
-20. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
-21. [Business Model](docs/05-business/BUSINESS_MODEL.md)
-22. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
-23. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
-24. [Glossary](docs/06-knowledge/GLOSSARY.md)
-25. [Roadmap](docs/07-delivery/ROADMAP.md)
+5. [Lightning Entity Identity System — proposed](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
+6. [Lightning Entity Character Catalog — proposed](docs/04-brand/CHARACTER_CATALOG.md)
+7. [Voice and Thunder Sound Design — proposed](docs/04-brand/VOICE_SOUND_DESIGN.md)
+8. [Lightning Entity Atlas — SVG concept](assets/brand/characters/saeqe-lightning-atlas.svg)
+9. [SAEQE World Poster — SVG concept](assets/brand/posters/saeqe-lightning-world-poster.svg)
+10. [Governance and Decision Policy](docs/01-foundation/GOVERNANCE.md)
+11. [Active Context Snapshot](docs/02-governance/ACTIVE_CONTEXT.md)
+12. [Decision Log](docs/01-foundation/DECISION_LOG.md)
+13. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
+14. [Context Packet Template](docs/02-governance/CONTEXT_PACKET_TEMPLATE.md)
+15. [Decision Record Template](docs/02-governance/DECISION_RECORD_TEMPLATE.md)
+16. [AI Agent Instructions](AGENTS.md)
+17. [Contribution Guide](CONTRIBUTING.md)
+18. [Architecture Overview](docs/03-architecture/ARCHITECTURE.md)
+19. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
+20. [Data Model](docs/03-architecture/DATA_MODEL.md)
+21. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
+22. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
+23. [ADR 0001 — MVP Boundary](docs/03-architecture/ADR/0001-mvp-boundary.md)
+24. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
+25. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
+26. [Business Model](docs/05-business/BUSINESS_MODEL.md)
+27. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
+28. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
+29. [Glossary](docs/06-knowledge/GLOSSARY.md)
+30. [Roadmap](docs/07-delivery/ROADMAP.md)
 
 ## Non-negotiable project boundaries
 
@@ -65,6 +70,8 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 │   └── 07-delivery/
 ├── assets/
 │   ├── brand/
+│   │   ├── characters/
+│   │   └── posters/
 │   └── diagrams/
 └── .github/
     └── ISSUE_TEMPLATE/
