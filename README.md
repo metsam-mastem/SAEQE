@@ -1,5 +1,7 @@
 # SAEQE
 
+![SAEQE exploratory mark](assets/brand/saeqe-mark-concept.svg)
+
 **Human–AI Growth & Continuity Ecosystem**  
 *A working definition — not yet a ratified legal or acronym expansion.*
 
@@ -17,9 +19,10 @@ SAEQE is an independent initiative exploring how people and AI systems can colla
 5. [AI Agent Instructions](AGENTS.md)
 6. [Architecture Overview](docs/03-architecture/ARCHITECTURE.md)
 7. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
-8. [Business Model](docs/05-business/BUSINESS_MODEL.md)
-9. [Glossary](docs/06-knowledge/GLOSSARY.md)
-10. [Roadmap](docs/07-delivery/ROADMAP.md)
+8. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
+9. [Business Model](docs/05-business/BUSINESS_MODEL.md)
+10. [Glossary](docs/06-knowledge/GLOSSARY.md)
+11. [Roadmap](docs/07-delivery/ROADMAP.md)
 
 ## Non-negotiable project boundaries
 
