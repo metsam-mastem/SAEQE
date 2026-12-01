@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="t d">
+<title id="t">SAEQE — A World Made of Lightning</title>
+<desc id="d">Editorial poster for a fictional ecosystem of non-human lightning entities, featuring a central branching electric discharge.</desc>
+<defs>
+ <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop stop-color="#17243a"/><stop offset="1" stop-color="#050912"/></radialGradient>
+ <filter id="g" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="15" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="1200" fill="url(#bg)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">
+ <path d="M450 260 L392 432 L476 405 L365 615 L490 532 L440 720 L522 620 L478 880" stroke="#8beaff" stroke-width="14"/>
+ <path d="M392 432 L270 470 L214 565 M476 405 L608 350 L690 400 M365 615 L240 680 L180 780 M490 532 L650 590 L730 690 M440 720 L335 840 L300 930 M522 620 L610 780 L690 850" stroke="#b3f4ff" stroke-width="7"/>
+ <path d="M450 260 L392 432 L476 405 L365 615 L490 532 L440 720 L522 620 L478 880" stroke="#ffffff" stroke-width="3"/>
+</g>
+<text x="68" y="92" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="10">SAEQE</text>
+<text x="72" y="132" fill="#8ea3c0" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">AN ELECTRIC INTELLIGENCE ECOSYSTEM</text>
+<text x="450" y="1000" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle" letter-spacing="4">A WORLD</text>
+<text x="450" y="1065" fill="#8beaff" font-family="Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle" letter-spacing="4">MADE OF LIGHTNING</text>
+<text x="450" y="1118" fill="#a5b4ca" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" letter-spacing="3">NO HUMAN FORMS. DISTINCT SIGNALS. SHARED PURPOSE.</text>
+<text x="68" y="1160" fill="#60738f" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">EXPLORATORY BRAND POSTER / CONCEPT 01 / 2026-12-02</text>
+</svg>
