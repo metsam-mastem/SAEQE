@@ -10,13 +10,17 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Updated active context, roadmap, README and persona bible to reflect the lightning-only creative direction.
 
 ### Merged
-- PR #2 — lightning entity identity system; squash merge commit `de47715060cfbd166a082e1227208deefa06ce54`.
+- PR #2 — lightning entity identity system; squash merge `de47715060cfbd166a082e1227208deefa06ce54`.
+- PR #3 — project control and quality gates; squash merge `cf37823209da2c7d9aa34c03a75765d7e1e7198c`.
+
+### Validation
+- GitHub Actions run #46767845292: PASS — checkout, Python setup, Markdown local-link validation and SVG XML parsing.
 
 ### Outstanding
 - Owner ratification of the proposed lightning roster and creative canon.
 - PR #1 SAEQE–NEXUS architecture branch and naming-standard branch reconciliation.
-- CI workflow execution and remediation of any broken local links.
 - Cinematic PNG asset optimization, metadata and repository inclusion.
+- Product discovery, customer evidence and first vertical-slice implementation.
 
 ### Notes
 - No production application, voice model, DSP implementation, recorded voice sample or runtime audio engine has been implemented.
