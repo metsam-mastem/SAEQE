@@ -2,6 +2,17 @@
 
 All notable project changes are recorded here. This project follows a lightweight Keep a Changelog structure; release numbering is provisional until the release policy is ratified.
 
+## [0.1.2] — 2026-12-02
+### Added
+- MVP data model and API contract drafts.
+- Initial security and privacy threat inventory.
+- ADR-0001 recommending a narrow context-continuity MVP; approval remains pending.
+- README navigation for engineering specifications.
+
+### Notes
+- No API, database, authentication, or application runtime has been implemented.
+- Threat model is a planning document, not a security audit.
+
 ## [0.1.1] — 2026-12-02
 ### Added
 - Identity framework and persona/character bible.
