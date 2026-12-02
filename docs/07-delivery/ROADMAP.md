@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED sequencing; no delivery dates are committed.  
 **Product identity:** SAEQE — sole chosen identity and platform.  
-**Current milestone:** M0 — project foundation and approved unified platform direction.
+**Current milestone:** M1 — integrated architecture and first local memory vertical slice.
 
 ## M0 — Project control and integrated platform foundation
 - [x] Establish repository and project boundary.
@@ -21,6 +21,11 @@
 - [x] Add voice proof-of-concept plan and evaluation gates (PR #13).
 - [x] Owner approves SAEQE as sole product identity and complete strategic unification of NEXUS capabilities (SAEQE-ADR-001; PR #17).
 - [x] Update integration governance issue #8 with approved scope and migration gates.
+- [x] Record SAEQE Memory & Continuity integration decision (ADR-004).
+- [x] Define portable Memory Record JSON Schema v1.0 and synthetic fixture.
+- [x] Implement local SQLite persistence, exact-scope authorization checks, scoped search, export, deletion and audit primitive.
+- [x] Add context-packet assembly from authorized active records.
+- [ ] Pass CI and complete review for WP-014 before merge.
 - [ ] Locate and inventory authoritative NEXUS source repository and assets (WP-013).
 - [ ] Create capability-by-capability migration ledger.
 - [ ] Ratify lightning roster, names, roles, visual and voice direction (issue #7).
@@ -37,14 +42,14 @@
 - [ ] Approve measurable product wedge and MVP acceptance criteria.
 
 ## M2 — UX and technical proof
-- [ ] Prototype unified workspace, context capture and agent session lifecycle.
+- [ ] Prototype unified workspace, context capture, memory inspection and agent session lifecycle.
 - [ ] Validate domain model and API contracts against the chosen vertical slice.
 - [ ] Build retrieval evaluation dataset from synthetic/consented data.
 - [ ] Validate source attribution, correction, export and deletion flows.
 - [ ] Validate policy, approval, audit and bounded agent capability enforcement.
 
 ## M3 — Unified MVP implementation
-- [ ] Implement import, metadata, search, context packet, decision/task records.
+- [ ] Implement authenticated memory API, import, metadata, search, context packet persistence and decision/task records.
 - [ ] Implement agent/persona registry and session state machine.
 - [ ] Add audit trail, consent enforcement and user-controlled retention.
 - [ ] Add one model adapter and one optional provider/tool adapter.
