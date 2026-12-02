@@ -1,43 +1,41 @@
 # SAEQE Engineering Naming and Documentation Standard
 
 **Document ID:** SAEQE-DOC-STD-0001  
-**Version:** 0.1.0  
-**Status:** APPROVED FOR BASELINE DEVELOPMENT — delegated project authority, 2026-12-02  
+**Version:** 0.2.0  
+**Status:** APPROVED FOR BASELINE DEVELOPMENT — owner-directed update, 2026-12-02  
 **Owner:** SAEQE project owner  
 **Date:** 2026-12-02
 
 ## 1. Purpose
 
-Establish a controlled, technically meaningful naming and documentation system. Names should communicate function, engineering type, responsibility, or controlled classification. This document is a proposal and does not silently override existing approved decisions.
+Establish a controlled naming and documentation system that combines meaningful conceptual identities with precise, testable engineering identifiers.
 
 ## 2. Scope
 
-Applies to systems, subsystems, services, modules, packages, agents, workflows, datasets, interfaces, requirements, UI labels, documents, diagrams, repositories, directories, files and generated artifacts.
+Applies to systems, subsystems, services, modules, packages, agents, workflows, datasets, interfaces, requirements, UI labels, documents, diagrams, repositories, directories, files and generated artefacts.
 
-Established third-party product names, standards titles, protocol names and proper nouns may retain their established names when referenced accurately.
+Established third-party product names, standards titles, protocol names and proper nouns retain their established names when referenced accurately.
 
-## 3. Canonical namespace
+## 3. Canonical namespace and two-level naming
 
-SAEQE is the canonical root namespace for project-owned engineering identifiers. Avoid parallel project names, unexplained codenames, metaphorical labels, or personality-based names as substitutes for functional component names.
+SAEQE is the canonical root namespace for SAEQE-owned identifiers. The system uses two complementary naming layers:
 
-**Important distinction:** creative character names, if explicitly approved as part of the lightning-entity fiction/brand, are presentation identities only. They must never replace functional service, package, API, database, capability, security-role or workflow identifiers. For example, a fictional entity label does not rename the Context Retrieval Service or Policy Evaluation Service.
+1. **Semantic identity layer:** registered conceptual names such as SAEQE, JARYAN, KAAVAAK, SHEED, QATRE and MADAR. These may name products, capability families, architecture patterns or user-facing concepts.
+2. **Functional engineering layer:** explicit names for APIs, schemas, executable components, security controls, tests and data fields. Examples: `memory-record`, `source-record`, `incident-case`, `workflow-run`, `evidence-link`.
+
+A semantic name never substitutes for a functional interface name or testable requirement.
 
 ## 4. Naming principles
 
-Every engineering name should be:
-- Functional and specific.
-- Stable across implementation refactors.
-- Consistent with controlled vocabulary.
-- Traceable to owner, requirements, interfaces, tests and lifecycle.
-- Non-duplicative and technology-neutral where practical.
+Every engineering name should be functional or semantically registered, specific, stable across refactors, consistent with controlled vocabulary, traceable to owner/requirements/interfaces/tests/lifecycle and non-duplicative.
 
-Avoid undocumented abbreviations, names dependent on private context, decorative terms in technical namespaces, and ambiguous synonyms.
+Avoid undocumented abbreviations, ambiguous synonyms, private-context-dependent names and decorative labels in machine interfaces.
 
-## 5. Proposed identifier classes
+## 5. Identifier classes
 
 Identifiers are immutable once allocated and must never be recycled.
 
-| Class | Proposed syntax | Purpose |
+| Class | Syntax | Purpose |
 |---|---|---|
 | Document | SAEQE-DOC-TYPE-NNNN | Controlled document identity |
 | Requirement | SAEQE-REQ-DOMAIN-NNNN | Testable requirement |
@@ -52,108 +50,56 @@ Identifiers are immutable once allocated and must never be recycled.
 | Project decision | SAEQE-DEC-NNNN | Decision log entry |
 | Engineering change | SAEQE-ECR-NNNN | Change request |
 
-## 6. Proposed document type vocabulary
+## 6. Document type and domain vocabularies
 
-| Code | Document type |
-|---|---|
-| CHR | Project Charter |
-| CONOPS | Concept of Operations |
-| STK | Stakeholder Requirements |
-| SRD | System Requirements |
-| SRS | Software Requirements |
-| ARCH | Architecture Description |
-| ICD | Interface Control Document |
-| DDS | Detailed Design Specification |
-| DMP | Data Management Plan |
-| SEC | Security Requirements |
-| THR | Threat Model |
-| CMP | Configuration Management Plan |
-| VVP | Verification and Validation Plan |
-| TP | Test Plan |
-| TR | Test Report |
-| REL | Release Record |
-| ADR | Architecture Decision Record |
-| OPS | Operations Manual |
-| INS | Installation Guide |
-| USER | User Guide |
+Retain established codes in the existing register. New codes require review; do not invent synonyms when an existing type fits. Domain codes classify responsibility and do not replace artefact type.
 
-New codes require review; do not invent synonyms when an existing type fits.
+## 7. File and directory names
 
-## 7. Proposed domain vocabulary
+New paths use lowercase kebab-case and describe artefact content or function. Stable IDs are separate from version metadata. Existing paths are not mass-renamed. Migration must preserve links, history, references and external consumers.
 
-| Code | Domain |
-|---|---|
-| SYS | System-wide |
-| SW | Software |
-| DATA | Data and information |
-| API | API and service contracts |
-| SEC | Security and privacy |
-| ID | Identity and access |
-| CTX | Context capture and continuity |
-| MEM | Memory and retrieval |
-| AI | AI model and agent integration |
-| UX | User experience |
-| OPS | Operations and deployment |
-| TST | Verification and testing |
-| GOV | Governance |
+## 8. Document metadata and lifecycle
 
-A domain classifies responsibility; it does not replace artifact type.
+Controlled documents state, as applicable: ID/title, version, lifecycle status, owner, dates, scope, related requirements/interfaces/decisions, references/evidence and change history.
 
-## 8. File and directory names
+Epistemic status: CONFIRMED, PROPOSED, ASSUMPTION, UNKNOWN, BLOCKED, SUPERSEDED.  
+Lifecycle status: Draft, In Review, Approved, Released, Retired.
 
-Proposed convention for new paths: lowercase kebab-case, with names describing artifact content or function. Keep stable IDs separate from version metadata. Existing paths must not be mass-renamed in this increment. Any migration must preserve links, history, references and external consumers.
+## 9. Modular technical information
 
-## 9. Document metadata and lifecycle
+Adopt the useful S1000D principle that information is divided into self-contained, reusable, controlled units with explicit identity, applicability, status and cross-references. This is a conceptual adaptation only; SAEQE does not claim S1000D schema or publication-system compliance.
 
-Controlled documents should state, as applicable: document ID/title, version, lifecycle status, owner, creation/update date, scope, related requirements/interfaces/decisions, references/evidence and change history.
-
-Keep epistemic status distinct from lifecycle status:
-- Epistemic: CONFIRMED, PROPOSED, ASSUMPTION, UNKNOWN, BLOCKED, SUPERSEDED.
-- Lifecycle: Draft, In Review, Approved, Released, Retired.
-
-## 10. Modular technical information
-
-Adopt the useful S1000D principle that information is divided into self-contained, reusable, controlled units with explicit identity, applicability, status and cross-references. This is a conceptual adaptation only. SAEQE does not claim to implement S1000D schemas, data-module codes, common source databases or publication architecture.
-
-## 11. Traceability and configuration control
+## 10. Traceability and configuration control
 
 Maintain bidirectional traceability where applicable:
 
-Stakeholder need → Requirement → Architecture/design → Implementation/configuration item → Test → Release
+Stakeholder need → Requirement → Architecture/design → Implementation/configuration item → Test → Release.
 
-Changes to controlled names, identifiers, interfaces, requirements or baselines require downstream impact review. Preserve superseded identifiers and records; do not silently overwrite decision history.
+Changes to names, identifiers, interfaces, requirements or baselines require downstream impact review. Preserve superseded identifiers and records.
 
-## 12. Prohibited practices
+## 11. Prohibited practices
 
-- Creating a project-owned technical component name based only on metaphor, personality, trend or marketing preference.
-- Using vague document titles where a specific technical title is required.
-- Reusing identifiers or inventing undocumented abbreviations.
-- Treating filename, display label, document ID, version and status as interchangeable.
-- Claiming standards compliance or certification without formal evidence.
+- Unregistered metaphors or undocumented abbreviations in controlled namespaces.
+- Metaphorical names replacing functional API/schema/security/test identifiers.
+- Reusing identifiers or conflating filename, ID, version, status and title.
+- Claiming standards compliance or certification without objective evidence.
 - Using fictional entity names as replacements for functional technical identifiers.
 
-## 13. Reference framework and limits
+## 12. Reference framework and limits
 
-This proposal is informed by selected principles from ATA iSpec 2200, ASD/AIA S1000D, NASA Systems Engineering Handbook and SAE/EIA-649 configuration-management practices. These are guidance references, not a declaration of SAEQE compliance, certification or endorsement. Any compliance claim requires review of the applicable current edition and objective evidence.
+Informed by selected principles from ATA iSpec 2200, ASD/AIA S1000D, ASD-STE100, NASA Systems Engineering Handbook and configuration-management practices. These references do not imply SAEQE compliance, certification or endorsement.
 
-## 14. Implementation and enforcement
+## 13. Implementation and enforcement
 
-This is currently a documentation proposal. Automated identifier registries, linting, schema validation and CI enforcement are not implemented unless separately evidenced.
+This remains a documentation baseline. Automated registries, linting and graph validation are subsequent implementation tasks. The controlled semantic vocabulary and addressing model are defined in [Semantic Architecture](../10-semantic-architecture/README.md).
 
-Implementation sequence:
-1. Ratify identifier syntax and controlled dictionaries.
-2. Inventory existing names, paths, IDs and cross-references.
-3. Approve a backward-compatible migration map.
-4. Add machine-readable registries and validation rules.
-5. Add automated pull-request checks.
-6. Audit exceptions and non-conformities.
+## 14. System-of-Systems extension
 
-## 15. System-of-Systems extension
+Cross-project artefacts additionally follow [SoS naming rules](../09-system-of-systems/ENGINEERING_NAMING_AND_DOCUMENTATION_RULES.md) and [the semantic lexicon](../10-semantic-architecture/CONTROLLED_LEXICON.md). Constituent systems retain their own identifier namespaces unless a versioned interface contract explicitly defines a shared identifier.
 
-This document governs SAEQE product-local naming. Cross-project integration artifacts, SoS requirements, interfaces, configuration items, controlled documents and shared terminology additionally follow [SAEQE System-of-Systems Engineering Naming and Documentation Rules](../09-system-of-systems/ENGINEERING_NAMING_AND_DOCUMENTATION_RULES.md). The SoS extension supplements this document; it does not authorize mass renaming of existing repositories or reuse of SAEQE identifiers inside constituent systems. Each constituent system retains its own identifier namespace unless an interface contract explicitly defines a shared identifier.
-
-## 16. Change history
+## 15. Change history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-02 | Initial proposed standard; technical dictionaries and identifier syntax await owner review. |
+| 0.1.0 | 2026-12-02 | Initial proposed standard. |
+| 0.2.0 | 2026-12-02 | Introduced controlled semantic identity layer alongside functional engineering identifiers; linked the semantic architecture baseline. |
