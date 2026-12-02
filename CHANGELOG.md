@@ -4,6 +4,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 
 ## [Unreleased] — 2026-12-02
 ### Added
+- ASD-STE100 Issue 9 53-rule learning map: original concise paraphrases of all 53 writing rules and eight general recommendations, with scope boundaries and review workflow. It does not reproduce the official dictionary or normative text.
 - Engineering Standards Library: repository addressing, software naming and packaging, technical writing, ASD-STE100 Issue 9 implementation handbook, review checklist and standards source register.
 - Machine-readable package manifest JSON Schema v1.0 and synthetic example.
 - Automated engineering-standards validation for lowercase paths, unique document IDs, schema validity and negative fixtures; CI workflow integration.
@@ -27,6 +28,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #29 — add engineering standards library, package manifest schema/example and CI validators; merge bde3665f7f1ec9bc2f898f85bed083ddccf37280.
 
 ### Validation
+- PR #31 adds the rule map and navigation; CI validation pending at this changelog baseline.
 - Engineering standards PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280. Final-head GitHub Actions run #46850701009 passed: memory unit tests, Markdown links, SVG XML, JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures.
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
