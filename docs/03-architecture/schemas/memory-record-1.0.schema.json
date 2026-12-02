@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://saeqe.dev/schemas/memory-record-1.0.schema.json",
+  "$id": "urn:saeqe:schema:memory-record:1.0",
   "title": "SAEQE Memory Record",
   "description": "Portable scoped ContextItem envelope used by Memory & Continuity. Schema validation is enforced by repository CI and the Python runtime.",
   "type": "object",
