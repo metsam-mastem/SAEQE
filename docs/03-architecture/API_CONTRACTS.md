@@ -31,7 +31,7 @@
 | GET | /api/v1/projects/{project_id}/export | Export project data |
 | DELETE | /api/v1/context-items/{item_id} | Delete context item |
 
-These are proposed resource names, not deployed routes.
+These are proposed resource names, not deployed routes. The current MemoryStore is a local Python library and exposes no HTTP endpoints.
 
 ## 3. Standard response envelope (illustrative)
 Success:
@@ -73,5 +73,18 @@ Never return generated summaries without indicating their generated nature and s
 ## 6. Approval and side effects
 The v0.1 demonstrator has no external action endpoints. Future integrations must define scopes, consent, confirmation, idempotency, audit, and rollback/compensation behavior before release.
 
-## 7. Contract validation
-Before implementation, define OpenAPI schemas, authentication model, pagination, filtering, sorting, versioning, and integration tests.
+## 7. Memory & Continuity candidate operations
+
+| Method | Path | Purpose | Status |
+|---|---|---|---|
+| POST | /api/v1/scopes/{scope_kind}/{scope_id}/memory-records | Create or revise a scoped ContextItem | Proposed |
+| GET | /api/v1/scopes/{scope_kind}/{scope_id}/memory-records/{record_id} | Read an authorized record | Proposed |
+| GET | /api/v1/memory-search | Search only within server-resolved grants | Proposed |
+| POST | /api/v1/context-packets | Assemble a continuity packet from authorized active records | Proposed |
+| GET | /api/v1/context-packets/{packet_id}/export | Export a packet/record bundle | Proposed |
+| DELETE | /api/v1/memory-records/{record_id} | Delete under retention and audit policy | Proposed |
+
+Never accept client-supplied allowed_scopes as authorization. The authenticated server resolves workspace/project/global grants and passes exact grants to the storage adapter.
+
+## 8. Contract validation
+Before HTTP implementation, define OpenAPI schemas, authentication model, pagination, filtering, sorting, versioning, rate limits and integration tests. The local Python library has unit tests for exact-scope access, validation, search, export, delete and context-packet filtering; these do not prove an HTTP authorization layer.
