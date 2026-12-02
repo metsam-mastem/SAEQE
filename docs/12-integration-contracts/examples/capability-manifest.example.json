@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0",
+  "capability_id": "cap:repo:example/engineering-atlas/catalog-search",
+  "provider_repository": "repo:example/engineering-atlas",
+  "name": "Catalog search",
+  "description": "Synthetic example of a read-only catalogue lookup capability.",
+  "maturity": "prototype",
+  "interfaces": [
+    {
+      "interface_id": "catalog-query-v1",
+      "protocol": "https",
+      "version": "1.0",
+      "direction": "provide"
+    }
+  ],
+  "constraints": {
+    "data_classification": "public",
+    "requires_human_approval": false,
+    "network_access": "allowlisted"
+  },
+  "evidence_refs": [],
+  "status": "declared"
+}
