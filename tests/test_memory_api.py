@@ -121,7 +121,7 @@ class MemoryAPITests(unittest.TestCase):
         self.assertEqual(response["status"], "401 Unauthorized")
 
     def test_oversized_request_body_is_rejected(self):
-        response, payload = self.request("POST", "/api/v1/memory/records", authorization=self.authorization, payload={"x": "y"})
+        response, payload = self.request("POST", "/api/v1/memory/records", authorization=self.authorization, payload={"oversized": "x" * 2048})
         self.assertEqual(response["status"], "400 Bad Request")
         self.assertEqual(payload["error"], "invalid_request")
 
