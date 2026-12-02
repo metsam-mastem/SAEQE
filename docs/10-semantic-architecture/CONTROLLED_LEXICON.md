@@ -22,7 +22,7 @@ Use the Persian conceptual vocabulary as the shared mental model. Use the Latin 
 | زنجیره | ZANJIREH / Chain | Ordered dependency, event, evidence or transformation sequence | Order and predecessor/successor matter |
 | مخزن | MAKHZAN / Repository or Vault | Governed durable storage boundary and source of truth | Ownership, access, retention and lifecycle required |
 | منبع | MANBA / Source | Origin from which a claim, datum or artefact is derived | Source is not the derived record |
-| کاوک | KAVAK / Scout | Small explorer for reconnaissance, discovery and source finding | Discovery does not equal validation |
+| کاوک | KAAVAAK / Scout | Small explorer for reconnaissance, discovery and source finding | Discovery does not equal validation |
 | شید | SHEED / Light | Illumination: explanation, visualisation, interpretation and insight | Makes information legible; does not change its evidence status |
 | صاعقه | SAEQE / Lightning | Rapid signal, retrieval, recall, event response and continuity identity | Performance metaphor, not a latency guarantee |
 
@@ -32,7 +32,7 @@ Use the Persian conceptual vocabulary as the shared mental model. Use the Latin 
 - **کلاف (KOLAF)** groups multiple threads and drops; **زنجیره (ZANJIREH)** orders them causally or temporally.
 - **مدار (MADAR)** describes a bounded topology or execution route; **جریان (JARYAN)** describes movement and orchestration through time.
 - **منبع (MANBA)** is the origin; **قطره (QATRE)** is the captured, typed item derived from that origin; **مخزن (MAKHZAN)** is where governed items are held.
-- **کاوک (KAVAK)** discovers candidates; validation and acceptance are separate controlled activities.
+- **کاوک (KAAVAAK)** discovers candidates; validation and acceptance are separate controlled activities.
 - **شید (SHEED)** explains or renders; it cannot upgrade UNKNOWN to CONFIRMED.
 - **SAEQE** may optimise recall and response, but no real-time or performance claim is valid without measured evidence.
 
