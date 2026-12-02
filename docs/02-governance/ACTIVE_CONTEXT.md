@@ -85,7 +85,7 @@
 4. Resolve the authoritative JARYAN repository; do not create a duplicate placeholder.
 5. Begin HAA-D-3 D1 machine-readable case, occurrence and evidence contracts with synthetic fixtures and schema tests.
 
-## NEXUS executable vertical slice delivery
+## Entity presentation runtime delivery\n- PR #53 merged at `f359281d682d411d5e57db9bcd4597bc27f403a7`; CI #46856729403 passed 76 tests.\n- Entity-envelope v1.0 builder/validator, state transition guard, text-first degradation and reduced-motion behavior implemented.\n- No SVG renderer, animation player, audio synthesis or canon approval is claimed. WP-003/WP-007/WP-008 remain active.\n\n## NEXUS executable vertical slice delivery
 - PR #46 merged at `2d03b3f4b248522513a56883556108f7aed3eba5`: scoped agent/persona registry, mission state machine, bounded memory.search, provider-neutral model adapter and plan drafting.
 - PR #47 merged at `9671b8e3fb6bc2a445a231419f674c650efc2cf5`: mission/session state transitions share one SQLite transaction; rollback verified.
 - PR #48 merged at `ffd211a7ba6340b1c5ec8eea0250a23191e23bf6`: authenticated WSGI routes for agents, missions, planning, memory search and events.
