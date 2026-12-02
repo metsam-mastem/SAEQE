@@ -55,3 +55,8 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Added authenticated scoped Memory API resource-server boundary (PR #38; CI #46853412723).
 - Added encrypted SQLite backup/restore and guarded retention lifecycle primitives (PR #41 and PR #44; CI #46853885663 / #46854241400).
 - Added NEXUS conversation-source architecture and migration ledger (PR #36; CI #46853011575).
+
+## 2026-12-02 — NEXUS executable vertical slice
+- Added scoped agent/persona registry, mission lifecycle, bounded memory capability, model adapter, authenticated HTTP routes and local application bootstrap (PR #46–#49).
+- Made mission/session state transitions atomic (PR #47).
+- Latest verification: CI #46855917838 passed 65 tests.
