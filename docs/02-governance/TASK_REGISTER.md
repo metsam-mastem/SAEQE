@@ -9,7 +9,7 @@
 | WP-003 | P1 | BLOCKED | Ratify lightning canon and four archetypes | Owner review | Issue #7; update DEC-0006 only after explicit approval |
 | WP-004 | P1 | BLOCKED | Reconcile SAEQE–NEXUS platform decision and legacy branches | Explicit integration scope; project-isolation constraint | Issue #8 updated with verified PR #1 closed/unmerged status and preserved branches |
 | WP-005 | P1 | VERIFIED | Reconcile canonical naming-standard branch | Inspect branch diff | PR #5 merged; cleaned standard on main |
-| WP-006 | P1 | VERIFIED | Repository quality automation | GitHub Actions | PR #13 run #46832156912 and PR #14 run #46832294264 passed |
+| WP-006 | P1 | VERIFIED | Repository quality automation | GitHub Actions | PR #13 run #46832156912 and PR #14 run #46832294264 passed; PR #15 run #46832472913 passed; latest main run #46832518810 succeeded |
 | WP-007 | P2 | IN_PROGRESS | Full visual asset production system | WP-003 | Four entity studies and four 10-state SVG sheets on main; final icon crops, poster exports, motion samples, provenance metadata and owner approval remain |
 | WP-008 | P2 | IN_PROGRESS | Voice proof-of-concept | WP-003; authorized audio toolchain | Shared script, four provisional directions, safe signal-chain proposal and measurable evaluation documented; audio renders/listening results remain |
 | WP-009 | P2 | IN_PROGRESS | Entity runtime/state contract | WP-003; architecture | Contract and JSON Schema v1.0 on main; runtime implementation, schema validator and integration tests remain |
@@ -28,7 +28,8 @@
 - PR #11: canonical record of visual delivery.
 - PR #13 merged at 8bcd8b1b6ec4799322c6ab7e8bbd92b9f7bf970e: four exploratory 10-state SVG sheets, visual state specification, voice proof-of-concept plan and runtime contract.
 - PR #14 merged at 8776a6ce7d758bb557a1632cd2fd50125f6f0bd2: entity envelope JSON Schema v1.0 and navigation.
-- Quality runs #46832156912 and #46832294264 passed.
+- PR #15 merged at b904c006eedd01d6dd9f9d39712824d260c71fcb: delivery register/context/roadmap synchronization.
+- Quality runs #46832156912, #46832294264, and #46832472913 passed; latest main run #46832518810 succeeded.
 
 ## Active blockers and approvals
 - **WP-003 / Issue #7:** exact roster, names and roles await owner ratification. The lightning-only/non-human requirement and natural intelligible speech with electrical/thunder timbre are explicit.
