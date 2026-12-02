@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "SAEQE-TTS-FA-CORE-30",
+  "status": "EVALUATION_FIXTURE_NOT_AUDIO_EVIDENCE",
+  "language": "fa-IR",
+  "license": "CC0-1.0",
+  "synthetic_text_only": true,
+  "description": "Thirty synthetic Persian utterances for repeatable TTS screening. Not a speech dataset and contains no recordings.",
+  "items": [
+    {
+      "id": "FA001",
+      "category": "greeting",
+      "text": "سلام، خوش آمدید. من آماده‌ام کمک کنم.",
+      "checks": [
+        "naturalness",
+        "basic_pronunciation"
+      ]
+    },
+    {
+      "id": "FA002",
+      "category": "dialogue",
+      "text": "امروز چه کاری را باید اول انجام بدهیم؟",
+      "checks": [
+        "question_intonation",
+        "naturalness"
+      ]
+    },
+    {
+      "id": "FA003",
+      "category": "dialogue",
+      "text": "لطفاً چند لحظه صبر کنید تا اطلاعات بررسی شود.",
+      "checks": [
+        "politeness",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "FA004",
+      "category": "dialogue",
+      "text": "متوجه شدم؛ نتیجه را کوتاه و روشن توضیح می‌دهم.",
+      "checks": [
+        "conversational_flow",
+        "clarity"
+      ]
+    },
+    {
+      "id": "FA005",
+      "category": "dialogue",
+      "text": "اگر موافق باشید، از مرحلهٔ بعد شروع کنیم.",
+      "checks": [
+        "conditional_clause",
+        "naturalness"
+      ]
+    },
+    {
+      "id": "FA006",
+      "category": "phoneme",
+      "text": "شارژر، ژنراتور، ویژه، مژه و پژواک.",
+      "checks": [
+        "zh_sound"
+      ]
+    },
+    {
+      "id": "FA007",
+      "category": "phoneme",
+      "text": "ژاله در ژاپن یک پروژهٔ پژوهشی را آغاز کرد.",
+      "checks": [
+        "zh_sound",
+        "proper_name"
+      ]
+    },
+    {
+      "id": "FA008",
+      "category": "phoneme",
+      "text": "این واژه‌ها را با دقت و بدون حذف تلفظ کنید.",
+      "checks": [
+        "consonant_clarity"
+      ]
+    },
+    {
+      "id": "FA009",
+      "category": "diacritics",
+      "text": "بارانِ ریزی روی آسفالتِ خیسِ خیابان می‌بارد.",
+      "checks": [
+        "ezafe",
+        "diacritics"
+      ]
+    },
+    {
+      "id": "FA010",
+      "category": "diacritics",
+      "text": "کتابِ تازهٔ مهندسی روی میزِ کار قرار دارد.",
+      "checks": [
+        "ezafe",
+        "diacritics"
+      ]
+    },
+    {
+      "id": "FA011",
+      "category": "numbers",
+      "text": "شمارهٔ نسخه سه ممیز یک صفر است.",
+      "checks": [
+        "decimal_reading"
+      ]
+    },
+    {
+      "id": "FA012",
+      "category": "numbers",
+      "text": "در این آزمون، بیست‌وچهار نمونه بررسی می‌شود.",
+      "checks": [
+        "compound_number"
+      ]
+    },
+    {
+      "id": "FA013",
+      "category": "numbers",
+      "text": "زمان پاسخ حدود دو ثانیه و نیم بود.",
+      "checks": [
+        "number_rhythm"
+      ]
+    },
+    {
+      "id": "FA014",
+      "category": "date_time",
+      "text": "جلسه روز سه‌شنبه، ساعت ده و پانزده دقیقه برگزار می‌شود.",
+      "checks": [
+        "time_reading",
+        "prosody"
+      ]
+    },
+    {
+      "id": "FA015",
+      "category": "date_time",
+      "text": "تاریخ ثبت گزارش، دوم آذر هزار و چهارصد و پنج است.",
+      "checks": [
+        "date_reading"
+      ]
+    },
+    {
+      "id": "FA016",
+      "category": "technical",
+      "text": "پردازنده، حافظه و فضای ذخیره‌سازی باید پایش شوند.",
+      "checks": [
+        "technical_terms"
+      ]
+    },
+    {
+      "id": "FA017",
+      "category": "technical",
+      "text": "رابط برنامه‌نویسی کاربردی، درخواست را به سرویس ارسال می‌کند.",
+      "checks": [
+        "loan_translation",
+        "technical_terms"
+      ]
+    },
+    {
+      "id": "FA018",
+      "category": "technical",
+      "text": "مدل زبانی، متن ورودی را تحلیل و پاسخ را تولید می‌کند.",
+      "checks": [
+        "technical_terms",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "FA019",
+      "category": "technical",
+      "text": "رمزنگاری سرتاسری از محرمانگی داده‌ها محافظت می‌کند.",
+      "checks": [
+        "technical_terms",
+        "compound_words"
+      ]
+    },
+    {
+      "id": "FA020",
+      "category": "technical",
+      "text": "سامانه باید در حالت آفلاین نیز قابل استفاده باشد.",
+      "checks": [
+        "technical_terms",
+        "naturalness"
+      ]
+    },
+    {
+      "id": "FA021",
+      "category": "code_switch",
+      "text": "سلام، SAEQE آمادهٔ اجرای مأموریت بعدی است.",
+      "checks": [
+        "latin_token",
+        "code_switch"
+      ]
+    },
+    {
+      "id": "FA022",
+      "category": "code_switch",
+      "text": "برای این سرویس از Python و SQLite استفاده می‌کنیم.",
+      "checks": [
+        "english_terms",
+        "code_switch"
+      ]
+    },
+    {
+      "id": "FA023",
+      "category": "code_switch",
+      "text": "فایل JSON باید پیش از ارسال اعتبارسنجی شود.",
+      "checks": [
+        "acronym",
+        "english_terms"
+      ]
+    },
+    {
+      "id": "FA024",
+      "category": "code_switch",
+      "text": "نسخهٔ API با استاندارد HTTPS کار می‌کند.",
+      "checks": [
+        "acronym",
+        "english_terms"
+      ]
+    },
+    {
+      "id": "FA025",
+      "category": "punctuation",
+      "text": "هشدار: اتصال برقرار نشد؛ لطفاً دوباره تلاش کنید.",
+      "checks": [
+        "colon",
+        "semicolon",
+        "instruction_tone"
+      ]
+    },
+    {
+      "id": "FA026",
+      "category": "punctuation",
+      "text": "آیا همه‌چیز درست است؟ بله، می‌توانیم ادامه بدهیم.",
+      "checks": [
+        "question_and_statement",
+        "intonation"
+      ]
+    },
+    {
+      "id": "FA027",
+      "category": "long_form",
+      "text": "پس از دریافت درخواست، سامانه آن را اعتبارسنجی می‌کند، سطح دسترسی را می‌سنجد و فقط در صورت مجاز بودن عملیات را انجام می‌دهد.",
+      "checks": [
+        "long_sentence",
+        "clause_boundaries",
+        "breath_groups"
+      ]
+    },
+    {
+      "id": "FA028",
+      "category": "long_form",
+      "text": "اگر ارتباط شبکه قطع شود، پردازش محلی ادامه پیدا می‌کند و نتیجه پس از برقراری اتصال همگام‌سازی خواهد شد.",
+      "checks": [
+        "long_sentence",
+        "conditional_clause",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "FA029",
+      "category": "entity_voice",
+      "text": "من ولت هستم؛ انرژی پایدار است و برای مرحلهٔ بعد آماده‌ام.",
+      "checks": [
+        "character_identity",
+        "voice_consistency"
+      ]
+    },
+    {
+      "id": "FA030",
+      "category": "entity_voice",
+      "text": "من اکو هستم؛ پیام را دریافت کردم و زمینهٔ گفتگو را حفظ می‌کنم.",
+      "checks": [
+        "character_identity",
+        "voice_consistency"
+      ]
+    }
+  ]
+}
