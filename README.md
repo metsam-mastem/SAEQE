@@ -47,6 +47,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 34. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
 35. [AI Agent Instructions](AGENTS.md)
 36. [Contribution Guide](CONTRIBUTING.md)
+37. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
 
 ## Unified product domains
 
@@ -58,6 +59,10 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 - **SAEQE Governance:** policy, approval, privacy, security, audit and data lifecycle.
 
 These are modular domains inside one SAEQE product—not separate brands or unrestricted shared databases. See [SAEQE-ADR-001](docs/08-decisions/SAEQE-ADR-001-unified-identity-platform.md).
+
+## System-of-Systems integration baseline
+
+The cross-project integration architecture is governed by the [SAEQE System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md). Constituent repositories retain independent ownership, source-of-truth records and release lifecycles. Integration is contract-first; this does not authorize repository consolidation or unrestricted shared databases.
 
 ## Canonical creative law
 
