@@ -1,7 +1,8 @@
 # Context Continuity Protocol (CCP)
 
 **Document ID:** SAEQE-GOV-001  
-**Status:** PROPOSED BASELINE
+**Status:** PROPOSED BASELINE  
+**Revision:** 0.2.0
 
 ## Purpose
 Prevent context loss, project contamination, false recall, and contradictory instructions across chats, models, agents, and contributors.
@@ -41,28 +42,35 @@ At the end of each substantial work session, create or update a compact packet c
 
 Store durable project context in version-controlled documents. Do not store secrets or raw sensitive conversations.
 
-## Memory record schema
-Each memory item should contain:
-- `memory_id`
-- `statement`
-- `scope` (project / product / user preference / task)
-- `status` (confirmed / proposed / assumption / unknown / superseded)
-- `source` (file, decision ID, or evidence reference)
-- `created_at`, `updated_at`
-- `valid_from`, optional `valid_until`
-- `confidence` and `limitations`
-- `supersedes` / `superseded_by`
+## Memory record model
+SAEQE Memory & Continuity uses four logical scopes: global profile, workspace/project, session, and knowledge/evidence. These are access and retrieval scopes, not separate products or databases.
+
+The canonical portable envelope is the proposed [Memory Record JSON Schema v1.0](../03-architecture/schemas/memory-record-1.0.schema.json). The canonical architecture is [SAEQE Memory & Continuity Architecture](../03-architecture/SAEQE_MEMORY_CONTINUITY_ARCHITECTURE.md).
+
+Each record should contain, as applicable:
+- Stable record ID and record type.
+- Scope kind and scope ID.
+- Statement and optional body.
+- Epistemic status and lifecycle status as separate fields.
+- Provenance references and observation timestamps.
+- Created/updated timestamps and validity interval.
+- Confidence and limitations when meaningful.
+- Relations and supersession references.
+- Generated-content marker and input record IDs where applicable.
+
+A memory record is a scoped, typed ContextItem. It is not a second canonical record store.
 
 ## Anti-hallucination rules
 - Never convert an inference into a user statement.
 - Never invent a meeting, approval, requirement, metric, feature, test, or implementation.
-- Distinguish “discussed,” “specified,” “implemented,” “tested,” and “released.”
+- Distinguish discussed, specified, implemented, tested, and released.
 - When evidence is absent, state UNKNOWN or NOT VERIFIED.
 - Cite file paths, decision IDs, commit hashes, or test output for consequential claims.
 - Ask one focused clarification when an unresolved ambiguity materially changes implementation.
+- Do not infer approval from a generated summary or a discussion alone.
 
 ## Project isolation
-Every context packet must identify its project. Similar names or shared tools do not imply shared scope. SAEQE is not a subproject of JARYAN, NEXUS, or EKTA unless a formally approved integration decision says otherwise.
+Every context packet must identify its project. Similar names or shared tools do not imply shared scope. Cross-project retrieval or reuse requires an explicit relationship, purpose, authorization and audit record.
 
 ## Forgetting, correction, and retention
-Provide user-visible mechanisms to inspect, correct, export, and delete stored context. Define retention and deletion behavior before collecting personal data. Deletion must account for derived indexes, backups, logs, and connected systems; never promise deletion before verifying it.
+Provide user-visible mechanisms to inspect, correct, export, supersede and delete stored context. Define retention and deletion behavior before collecting personal data. Deletion must account for primary records, derived indexes, embeddings, caches, backups, logs and connected processors. Never promise deletion before verifying the defined scope and outcome.
