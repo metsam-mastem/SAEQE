@@ -39,6 +39,8 @@ class EntityPresentationRuntime:
             raise EntityEnvelopeError("turn_id must be 1..256 characters")
         if not isinstance(text, str):
             raise EntityEnvelopeError("text fallback is required")
+        if not isinstance(audio_generated, bool) or not isinstance(tool_result_confirmed, bool):
+            raise EntityEnvelopeError("disclosure inputs must be booleans")
         if isinstance(intensity, bool) or not isinstance(intensity, (int, float)) or not math.isfinite(intensity):
             raise EntityEnvelopeError("intensity must be a finite number")
         if modality is not None and (not isinstance(modality, list) or any(not isinstance(item, str) for item in modality)):
@@ -108,8 +110,8 @@ class EntityPresentationRuntime:
             "idle": {"listening", "thinking", "offline"},
             "listening": {"thinking", "paused", "warning", "error", "offline", "idle"},
             "thinking": {"speaking", "tool_active", "warning", "error", "paused", "offline"},
-            "speaking": {"idle", "warning", "error", "paused", "offline"},
-            "tool_active": {"thinking", "warning", "error", "paused", "offline"},
+            "speaking": {"idle", "success", "warning", "error", "paused", "offline"},
+            "tool_active": {"thinking", "success", "warning", "error", "paused", "offline"},
             "success": {"idle"},
             "warning": {"thinking", "speaking", "paused", "offline", "idle"},
             "error": {"idle", "thinking", "offline"},
@@ -149,8 +151,10 @@ class EntityPresentationRuntime:
         provenance = envelope["provenance"]
         if not isinstance(provenance, dict) or set(provenance) != {"source_ids", "tool_action_ids"}:
             raise EntityEnvelopeError("invalid provenance object")
-        self._string_list(provenance["source_ids"], "source_ids")
-        self._string_list(provenance["tool_action_ids"], "tool_action_ids")
+        if self._string_list(provenance["source_ids"], "source_ids") != provenance["source_ids"]:
+            raise EntityEnvelopeError("source_ids must be unique")
+        if self._string_list(provenance["tool_action_ids"], "tool_action_ids") != provenance["tool_action_ids"]:
+            raise EntityEnvelopeError("tool_action_ids must be unique")
         disclosure = envelope["disclosure"]
         if not isinstance(disclosure, dict) or set(disclosure) != {"audio_generated", "tool_result_confirmed"}:
             raise EntityEnvelopeError("invalid disclosure object")
@@ -158,4 +162,8 @@ class EntityPresentationRuntime:
             raise EntityEnvelopeError("disclosure values must be booleans")
         if disclosure["tool_result_confirmed"] and not provenance["tool_action_ids"]:
             raise EntityEnvelopeError("tool result cannot be confirmed without an action reference")
+        if "audio" not in envelope["modality"] and (content["audio_preset_id"] is not None or disclosure["audio_generated"]):
+            raise EntityEnvelopeError("audio fields require audio modality")
+        if "visual" not in envelope["modality"] and content["visual_state_id"] is not None:
+            raise EntityEnvelopeError("visual state requires visual modality")
         return envelope
