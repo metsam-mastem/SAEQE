@@ -89,13 +89,15 @@ A MemoryRecord is a ContextItem selected for continuity use, not a duplicate can
 - updated_at
 
 ### ContextPacket
-- id
-- project_id
+- id / packet_id
 - packet_version
+- exact_scope_grants
 - generated_at
-- content
+- payload (portable snapshot)
 - source_record_ids
 - next_action
+
+The local SQLite slice persists packet snapshots and source-record membership. A packet is invalidated when any included source record is updated, superseded or deleted. This invalidation covers the local database only, not exports or backups.
 
 ### AuditEvent
 - id
@@ -115,7 +117,7 @@ The local memory slice records create/update/delete metadata without copying rec
 - Workspace 1:N Project
 - Project 1:N Source, ContextItem, Decision, Task, ContextPacket
 - Source 1:N ContextItem
-- ContextItem may supersede another ContextItem
+- ContextItem may supersede another ContextItem; supersession preserves the prior record and creates an explicit replacement relation
 - AuditEvent references a workspace and target object by type/id
 
 ## 4. Data lifecycle
