@@ -1,6 +1,6 @@
 # SAEQE Active Context Snapshot
 
-**Snapshot ID:** SAEQE-CTX-2026-12-02-10  
+**Snapshot ID:** SAEQE-CTX-2026-12-02-11  
 **Updated:** 2026-12-02  
 **Repository:** metsam-mastem/SAEQE  
 **Canonical branch:** main  
@@ -39,6 +39,19 @@
 - The map is a non-normative training aid. The official dictionary and full normative text remain with ASD.
 - CI and technical/language review are required before WP-019 can be marked verified.
 
+## Semantic naming and knowledge architecture on canonical main
+- SAEQE-ADR-003 / DEC-0009 establish the owner-directed Persian–Latin–English lexicon: JARYAN/Flow, RISMAN/Threadline, NAKH/Thread, MADAR/Circuit, QATRE/atomic evidence, KOLAF/Skein, ZANJIREH/Chain, MAKHZAN/Repository, MANBA/Source, KAAVAAK/Scout, SHEED/Sunlight/Radiance and SAEQE/Lightning.
+- PR #23 merged the controlled lexicon, hierarchy, knowledge forest/tree/graph/chain model, addressing rules and machine-readable registries.
+- PR #27 merged the Mermaid federated graph, corrected KAAVAAK spelling, refined SHEED sunlight/radiance semantics and synchronized KAAVAAK/SHEED repository roles. CI run #46850226583 passed.
+- The graph is a reference projection only; no graph runtime or cross-system adapter is claimed.
+
+## Constituent identity and domain alignment
+- KAAVAAK PR #1 merged: KAAVAAK (کاوک) is the small explorer/scout for aerospace source discovery; the knowledge atlas is its durable output.
+- SHEED PR #1 merged: SHEED is the sunlight/radiance/illumination/insight system; foundation documents exist, runtime does not.
+- HAA-D-3 PR #22 defines accident/incident learning as the target domain; full Quality Gate awaits the Blender 5 compatibility fix in PR #23. Existing Neural Odyssey implementation remains preserved as legacy.
+- HAD3 is an unverified alias candidate, not a confirmed separate repository.
+- JARYAN is assigned the Flow/orchestration semantic role, but its canonical repository is unverified. Empty JRYAN/-JRYAN placeholders are not authoritative.
+
 ## Explicit non-claims
 - No production login/token verification, HTTP API, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
 - The SQLite library is a local demonstrator; allowed-scope grants must come from a trusted host authorization layer.
@@ -48,6 +61,9 @@
 
 ## Active work
 - WP-014: VERIFIED — local memory slice merged and CI passed.
+- WP-020: VERIFIED — semantic lexicon, forest/graph and addressing baseline merged.
+- WP-021: IN PROGRESS — KAAVAAK/SHEED foundations merged; HAA-D-3 realignment awaits full CI.
+- WP-022: BLOCKED — canonical JARYAN repository identity not verified.
 - WP-011: build the broader unified SAEQE vertical slice after authenticated scope resolution exists.
 - WP-015: READY — Core authentication, scope authorization and authenticated Memory API.
 - WP-016: READY — session continuity and task-resumption state machine.
@@ -61,6 +77,13 @@
 3. Execute WP-017: implement encryption, retention, backup/restore and backup-aware deletion propagation.
 4. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
 5. Continue NEXUS migration inventory only when its authoritative source repository is identified.
+
+## Cross-project next actions
+1. Complete HAA-D-3 PR #23 after Python, Blender and Manim runtime checks pass.
+2. Rebase HAA-D-3 PR #22 on the fixed main branch, rerun the full Quality Gate and merge only if green.
+3. Refresh the SAEQE constituent register with the merged HAA-D-3 domain baseline.
+4. Resolve the authoritative JARYAN repository; do not create a duplicate placeholder.
+5. Begin HAA-D-3 D1 machine-readable case, occurrence and evidence contracts with synthetic fixtures and schema tests.
 
 ## Handoff rule
 Read AGENTS.md, this snapshot, the Project Control Center, Task Register, ADR-004 and Memory & Continuity Architecture first. Re-fetch main and current PR state before acting. A branch or passing test does not imply a production release.

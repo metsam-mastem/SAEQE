@@ -23,6 +23,9 @@
 | WP-017 | P1 | READY | Production data lifecycle and privacy controls | WP-015; deployment topology decision | Encryption/key ownership; retention policy; backup/restore; export; deletion propagation across packets, backups, exports and indexes; auditable tests |
 | WP-018 | P1 | BASELINE MERGED / RATIFICATION PENDING | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Owner ratification of proposed policy baseline | PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280; CI #46850701009 passed; six guides, package schema/example and automated checks on main |
 | WP-019 | P2 | IN REVIEW | ASD-STE100 Issue 9 detailed learning map | Official Issue 9 source; technical/language review | Original paraphrase of 53 rules and 8 general recommendations; index linked; CI and expert review evidence required; dictionary/full official text excluded |
+| WP-020 | P1 | VERIFIED | Semantic lexicon, knowledge forest, typed graph reference model and addressing baseline | SAEQE-ADR-003 / DEC-0009; owner-directed vocabulary | PR #23 merged at d9f25de3852f3b8efef0cb45f34a01d357021088; PR #27 merged at a8dff2eebe66e0fb0ddb6aebb7b3f45043a81465; CI #46850226583 passed; graph is reference-only, no graph runtime claimed |
+| WP-021 | P1 | IN PROGRESS | Constituent identity and domain alignment: KAAVAAK, SHEED, HAA-D-3 | Federated SoS contracts and independent repo ownership | KAAVAAK PR #1 merged; SHEED PR #1 merged; HAA-D-3 PR #22 pending full Quality Gate; Blender 5 compatibility fix PR #23 in progress |
+| WP-022 | P2 | BLOCKED | Verify canonical JARYAN repository and bind Flow identity to its source of truth | Accessible canonical repository URL and permissions | JARYAN is the controlled Flow concept; JRYAN/-JRYAN placeholders are not authoritative; do not create a duplicate until the canonical repository is verified |
 
 ## ASD-STE100 detailed learning map (PR #31)
 - Added a rule-by-rule learning aid covering all 53 writing rules and eight general recommendations in original paraphrase.
@@ -36,6 +39,13 @@
 - Added CI checks for standards file naming, document ID uniqueness, schema validity and negative fixtures.
 - ASD-STE100 content is an original implementation handbook. The official dictionary and full normative text are not republished.
 - PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280; GitHub Actions run #46850701009 passed all workflow steps. The technical baseline is delivered; owner ratification of policy remains pending.
+
+## Cross-project architecture evidence
+- SAEQE PR #23 merged at d9f25de3852f3b8efef0cb45f34a01d357021088: controlled semantic lexicon, taxonomy, addressing and knowledge forest baseline.
+- SAEQE PR #27 merged at a8dff2eebe66e0fb0ddb6aebb7b3f45043a81465: federated Mermaid graph, repository-role synchronisation, SHEED sunlight/radiance semantics and current repository statuses. CI run #46850226583 passed.
+- KAAVAAK PR #1 merged: KAAVAAK (کاوک) scout identity, source-discovery workflow and discovery queue.
+- SHEED PR #1 merged: sunlight/radiance illumination-system foundation; runtime remains NOT IMPLEMENTED.
+- HAA-D-3 PR #22 is the owner-directed accident/incident domain realignment; PR #23 is the separate Blender 5 Eevee compatibility fix required to clear the existing full Quality Gate.
 
 ## Verified delivery evidence
 - PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280: engineering standards library, package manifest schema/example, CI validators and navigation. Run #46850701009 passed.
@@ -59,6 +69,8 @@
 - Quality runs #46832156912, #46832294264 and #46832472913 passed; latest main run #46832518810 succeeded.
 
 ## Active blockers and approvals
+- **WP-021:** HAA-D-3 domain realignment awaits the full Quality Gate after the Blender 5.0.1 compatibility fix; do not merge on documentation checks alone.
+- **WP-022:** JARYAN repository identity remains unresolved; preserve the Flow semantic assignment without conflating empty JRYAN placeholders.
 - **WP-003 / Issue #7:** exact roster, names and roles await separate owner creative ratification. The lightning-only/non-human requirement and natural intelligible speech with electrical/thunder timbre are explicit.
 - **WP-004 / Issue #8:** strategic unification is approved. Historical PR #1 remains closed/unmerged; both divergent integration branches are preserved and must not be merged wholesale.
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
