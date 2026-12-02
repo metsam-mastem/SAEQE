@@ -19,6 +19,15 @@
 | AST-011 | assets/brand/characters/tempest-state-sheet.svg | SVG | TEMPEST ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
 | AST-012 | assets/brand/characters/echo-state-sheet.svg | SVG | ECHO ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
 
+| AST-013 | assets/brand/icons/volt-icon-draft.svg | SVG | VOLT icon crop | DRAFT / REVIEW | Repository-authored vector; based on AST-004; not canon-approved |
+| AST-014 | assets/brand/icons/arc-icon-draft.svg | SVG | ARC icon crop | DRAFT / REVIEW | Repository-authored vector; based on AST-005; not canon-approved |
+| AST-015 | assets/brand/icons/tempest-icon-draft.svg | SVG | TEMPEST icon crop | DRAFT / REVIEW | Repository-authored vector; based on AST-006; not canon-approved |
+| AST-016 | assets/brand/icons/echo-icon-draft.svg | SVG | ECHO icon crop | DRAFT / REVIEW | Repository-authored vector; based on AST-007; not canon-approved |
+| AST-017 | assets/brand/motion/volt-motion-draft.svg | SVG/CSS | VOLT restrained pulse sample | DRAFT / REVIEW | Repository-authored vector/CSS motion; reduced-motion fallback included |
+| AST-018 | assets/brand/motion/arc-motion-draft.svg | SVG/CSS | ARC directional pulse sample | DRAFT / REVIEW | Repository-authored vector/CSS motion; reduced-motion fallback included |
+| AST-019 | assets/brand/motion/tempest-motion-draft.svg | SVG/CSS | TEMPEST layered storm sample | DRAFT / REVIEW | Repository-authored vector/CSS motion; reduced-motion fallback included |
+| AST-020 | assets/brand/motion/echo-motion-draft.svg | SVG/CSS | ECHO resonant wavefront sample | DRAFT / REVIEW | Repository-authored vector/CSS motion; reduced-motion fallback included |
+
 ## Required metadata
 
 Every asset records ID/path, editable master/export formats, subject/entity IDs, intended use, creator/source/date, prompt/brief or source file, license/rights status, approval state (DRAFT/REVIEW/APPROVED/RETIRED), dimensions/color profile/background, checksum for release exports, and accessibility variants.

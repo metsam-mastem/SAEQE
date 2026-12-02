@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="t d">
+<title id="t">VOLT restrained pulse motion — draft</title><desc id="d">Slow low-amplitude glow modulation on a compact balanced lightning channel. Reduced-motion mode is static; no flashes.</desc>
+<style>.pulse{animation:soft 5s ease-in-out infinite}@keyframes soft{0%,100%{opacity:.82}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}}</style>
+<g class="pulse" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M460 115 365 345h120L340 590h145l-65 195" stroke="#91eaff" stroke-width="26"/><path d="m365 345-130 40-68 94m318-134 130-40 70 84m-340 201-115 90-60 105m315-196 130 65 65 80" stroke="#d8fbff" stroke-width="12"/><path d="M460 115 365 345h120L340 590h145l-65 195" stroke="#fff" stroke-width="5"/></g></svg>
