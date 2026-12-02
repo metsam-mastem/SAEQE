@@ -49,6 +49,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 35. [Contribution Guide](CONTRIBUTING.md)
 36. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
 37. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
+38. [Engineering Standards Library — addressing, packaging and ASD-STE100](docs/11-engineering-standards/README.md)
 
 ## Unified product domains
 
@@ -106,9 +107,8 @@ Pull requests must meet the Project Control Center quality gates. GitHub Actions
     ├── 07-delivery/
     ├── 08-decisions/
     ├── 09-system-of-systems/
-    └── 10-semantic-architecture/
-        ├── registry/
-        └── README.md
+    ├── 10-semantic-architecture/
+    └── 11-engineering-standards/
 ```
 
 ## License

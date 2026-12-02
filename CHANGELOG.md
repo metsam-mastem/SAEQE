@@ -3,11 +3,14 @@
 All notable project changes are recorded here. Release numbering remains provisional until a release policy is ratified.
 
 ## [Unreleased] — 2026-12-02
+
 ### Added
 - Owner-approved SAEQE-ADR-001: SAEQE is the sole chosen product identity; NEXUS-origin capabilities are integrated domains within one platform.
 - Unified migration gates, source provenance rules, bounded-context ownership and acceptance criteria.
 - Four editable lightning-entity 10-state SVG sheets (exploratory, not approved).
 - Proposed entity runtime contract v1.0 and JSON Schema draft 2020-12.
+- Engineering Standards Library covering repository addressing, software naming, package/release metadata, technical writing and ASD-STE100 Issue 9 implementation guidance.
+- Original ASD-STE100 learning map, human-review workflow, terminology governance and conformance evidence checklist. No official ASD dictionary or full copyrighted standard text is reproduced.
 
 ### Merged
 - PR #13 — visual state sheets, runtime contract and voice proof plan; 8bcd8b1b6ec4799322c6ab7e8bbd92b9f7bf970e.
@@ -21,12 +24,14 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Latest recorded main workflow run #46832518810 succeeded.
 - The entity schema remains a proposed interface; runtime validation and integration tests remain unimplemented.
 - PR #17 is a strategic decision record only; no NEXUS source code, data, assets, credentials, runtime or deployment are claimed as migrated.
+- New engineering standards are documentation baselines on a review branch; automated STE dictionary validation and package/build pipelines are not implemented by this documentation change.
 
 ### Outstanding
 - Locate and inventory the authoritative NEXUS source repository and create a capability migration ledger.
 - Owner ratification of the proposed lightning roster and creative canon (separate decision).
 - Complete final icon/poster exports, motion samples, voice renders, schema validator and asset metadata.
 - Product discovery, customer evidence and first unified vertical-slice implementation.
+- Review and approve the Engineering Standards Library; implement metadata, identifier and packaging validators in CI.
 
 ### Notes
 - No production application, voice model, DSP implementation, recorded voice sample or runtime audio engine has been implemented.
