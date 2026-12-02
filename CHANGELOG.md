@@ -18,12 +18,13 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #15 — delivery register/context/roadmap synchronization; b904c006eedd01d6dd9f9d39712824d260c71fcb.
 - PR #16 — record PR #15 and CI evidence; 84c49b93a977322e082c821f03f20ba89a4bbc15.
 - PR #17 — ratify SAEQE as the unified platform identity; 0be0ea36fbb96b39201b572a86761edb9acf7e11.
+- PR #24 — integrate SAEQE Memory & Continuity local vertical slice; merge 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887.
 
 ### Validation
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
 - Entity schema remains a proposed interface; entity runtime validation and integration tests remain outstanding.
-- Memory schema and SQLite library are implemented in a PR branch; CI and production authorization integration remain pending.
+- Memory schema and SQLite library merged via PR #24; GitHub Actions run #46848902618 passed (10 unit tests, 82 local links, 11 SVG assets, 2 JSON Schemas). Production authorization integration remains pending.
 - PR #17 is a strategic decision record only; no NEXUS source code, data, assets, credentials, runtime or deployment are claimed as migrated.
 
 ### Outstanding
@@ -31,6 +32,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Owner ratification of the proposed lightning roster and creative canon (separate decision).
 - Complete final icon/poster exports, motion samples, voice renders, schema validator and asset metadata.
 - Memory HTTP API, trusted identity integration, backup-aware deletion, encryption, retention and pilot validation remain outstanding.
+- Historical PR #19 closed as superseded by PR #24; the historical branch remains preserved.
 
 ### Notes
 - No production application, voice model, DSP implementation, recorded voice sample or runtime audio engine has been implemented.
