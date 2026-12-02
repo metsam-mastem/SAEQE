@@ -2,7 +2,7 @@
 
 **Document ID:** SAEQE-IMPL-ENTITY-0001  
 **Version:** 0.1.0  
-**Status:** RUNTIME AND VALIDATION IMPLEMENTED — owner canon ratification pending
+**Status:** ENVELOPE RUNTIME AND SAFE HTML RENDERER IMPLEMENTED — owner canon ratification pending
 
 ## Implemented
 
@@ -18,11 +18,12 @@
 
 ## Explicit non-claims
 
-- This is a presentation-envelope runtime, not an audio synthesis engine, SVG renderer, animation player or UI component.
+- A dependency-free, allowlisted HTML fragment renderer now maps validated envelopes to the draft SVG assets; it is not a full application UI or browser integration.
+- This is not an audio synthesis engine, animation controller or production asset host.
 - It does not create, store or approve voice presets, visual master assets or brand canon.
 - It does not execute tools or grant capabilities.
 - Entity IDs and visual/audio direction remain provisional until owner ratification (WP-003 / SAEQE-DEC-0006).
-- Actual audio rendering, visual rendering, accessibility review on devices and creative approval remain WP-007/WP-008.
+- Browser/device rendering, assistive-technology review, actual audio synthesis, and creative approval remain WP-007/WP-008.
 
 ## Verification
 
