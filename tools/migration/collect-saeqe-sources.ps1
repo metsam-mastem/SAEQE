@@ -13,6 +13,12 @@ foreach ($Name in $Repos) {
   Write-Host "==> Mirror: $Name"
   if (Test-Path $Mirror) { git -C $Mirror remote update --prune } else { git clone --mirror $Url $Mirror }
   if ($LASTEXITCODE -ne 0) { throw "Mirror clone/update failed: $Name" }
+  git -C $Mirror show-ref --quiet
+  if ($LASTEXITCODE -ne 0) {
+    "EMPTY_REPOSITORY" | Set-Content "$Out/$Name.EMPTY.txt"
+    "" | Set-Content "$Out/$Name.refs.txt"
+    continue
+  }
   git -C $Mirror lfs fetch --all origin
   if ($LASTEXITCODE -ne 0) { throw "LFS fetch failed: $Name" }
   git -C $Mirror bundle create "$Out/bundles/$Name.bundle" --all
@@ -31,4 +37,7 @@ Get-ChildItem "$Out" -File -Recurse | Where-Object { $_.Name -ne "SHA256SUMS.txt
   Get-FileHash -Algorithm SHA256 |
   ForEach-Object { "$($_.Hash)  $($_.Path)" } |
   Set-Content "$Out/SHA256SUMS.txt"
-Write-Host "Collection complete: $Out"
+$Archive = "$Out.zip"
+Compress-Archive -Path "$Out/*" -DestinationPath $Archive -Force
+Get-FileHash $Archive -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $($_.Path)" } | Set-Content "$Archive.sha256"
+Write-Host "Collection complete: $Archive"
