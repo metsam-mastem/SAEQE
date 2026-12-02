@@ -54,6 +54,15 @@ class NexusRuntimeTests(unittest.TestCase):
         session = self.runtime.sessions.get_session(mission["session_id"], allowed_scopes={("project", "P-1")})
         self.assertEqual(session["state"], "completed")
 
+    def test_mission_can_be_cancelled_before_execution(self):
+        mission = self.create_mission()
+        mission = self.runtime.transition_mission(
+            self.principal, mission["mission_id"], expected_version=1, target_state="cancelled",
+        )
+        self.assertEqual(mission["state"], "cancelled")
+        session = self.runtime.sessions.get_session(mission["session_id"], allowed_scopes={("project", "P-1")})
+        self.assertEqual(session["state"], "completed")
+
     def test_stale_mission_version_is_rejected(self):
         mission = self.create_mission()
         self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=1, target_state="proposed")
