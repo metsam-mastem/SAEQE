@@ -20,13 +20,15 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #17 — ratify SAEQE as the unified platform identity; 0be0ea36fbb96b39201b572a86761edb9acf7e11.
 - PR #24 — integrate SAEQE Memory & Continuity local vertical slice; merge 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887.
 - PR #26 — persist context packets, invalidate stale local snapshots and add atomic memory supersession; merge 572cb85218d5899f7f29e15254531ed995746f29.
+- PR #28 — add MemoryPrincipal, ScopeAuthorizer protocol and MemoryService application boundary; merge 08741d22e88c4ae1890f5441c771ea906af2c2d3.
 
 ### Validation
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
 - Entity schema remains a proposed interface; entity runtime validation and integration tests remain outstanding.
 - Memory schema and SQLite library merged via PR #24; run #46848902618 passed (10 unit tests).
-- Persistent context packets and atomic supersession merged via PR #26; run #46849369730 passed (13 unit tests, 85 local links, 11 SVG assets, 2 JSON Schemas). Production authorization integration remains pending.
+- Persistent context packets and atomic supersession merged via PR #26; run #46849369730 passed (13 unit tests, 85 local links, 11 SVG assets, 2 JSON Schemas).
+- Trusted-principal service boundary merged via PR #28; run #46849747930 passed (16 unit tests, 85 local links, 11 SVG assets, 2 JSON Schemas). Core authentication and HTTP API remain outstanding.
 - PR #17 is a strategic decision record only; no NEXUS source code, data, assets, credentials, runtime or deployment are claimed as migrated.
 
 ### Outstanding
