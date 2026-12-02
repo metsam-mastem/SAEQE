@@ -27,6 +27,12 @@
 | WP-021 | P1 | IN PROGRESS | Constituent identity and domain alignment: KAAVAAK, SHEED, HAA-D-3 | Federated SoS contracts and independent repo ownership | KAAVAAK PR #1 merged; SHEED PR #1 merged; HAA-D-3 PR #22 pending full Quality Gate; Blender 5 compatibility fix PR #23 in progress |
 | WP-022 | P2 | BLOCKED | Verify canonical JARYAN repository and bind Flow identity to its source of truth | Accessible canonical repository URL and permissions | JARYAN is the controlled Flow concept; JRYAN/-JRYAN placeholders are not authoritative; do not create a duplicate until the canonical repository is verified |
 
+## Federated integration contract package (PR #35)
+- Added four JSON Schema Draft 2020-12 contracts: constituent manifest, capability manifest, evidence record and integration envelope.
+- Added synthetic examples plus addressing, lifecycle, version compatibility and security-boundary guidance.
+- PR #35 merged at 0996d101e98c19a6f8d7c2f7bc958ac380f46a7d; CI run #46852667958 passed.
+- Contract declarations are not runtime integrations or conformance evidence; package baseline remains subject to owner review.
+
 ## ASD-STE100 detailed learning map (PR #31)
 - Added a rule-by-rule learning aid covering all 53 writing rules and eight general recommendations in original paraphrase.
 - Added navigation from the Engineering Standards Library index.
