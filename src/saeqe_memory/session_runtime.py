@@ -35,7 +35,7 @@ class SessionValidationError(SessionRuntimeError):
 
 _STATES = {"created", "active", "paused", "blocked", "completed"}
 _TRANSITIONS = {
-    "created": {"active", "blocked"},
+    "created": {"active", "blocked", "completed"},
     "active": {"paused", "blocked", "completed"},
     "paused": {"active", "blocked", "completed"},
     "blocked": {"active", "paused", "completed"},
