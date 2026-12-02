@@ -74,10 +74,10 @@ class EntityPresentationRuntimeTests(unittest.TestCase):
             self.build(text=None)
 
     def test_state_transitions_are_host_owned_and_do_not_confirm_tools(self):
-        envelope = self.build(state="thinking")
+        envelope = self.build(state="thinking", tool_action_ids=[], tool_result_confirmed=False)
         active = self.runtime.transition(envelope, "tool_active")
         self.assertEqual(active["state"], "tool_active")
-        self.assertTrue(active["disclosure"]["tool_result_confirmed"])
+        self.assertFalse(active["disclosure"]["tool_result_confirmed"])
         with self.assertRaises(EntityEnvelopeError):
             self.runtime.transition(active, "success")
 
