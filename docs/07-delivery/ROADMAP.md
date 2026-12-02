@@ -42,10 +42,15 @@
 - [x] Integrate the SAEQE Memory & Continuity local persistence slice (ADR-004 / PR #24).
 - [x] Add persistent context packets and atomic supersession (PR #26).
 - [x] Add trusted-principal MemoryService and ScopeAuthorizer boundary (PR #28).
-- [x] Implement local authenticated Memory API resource-server slice with signed Core-token verification and exact scope claims (WP-015; PR #38; CI #46853412723).\n- [ ] Connect the actual Core issuer, revocation/key rotation, TLS and production rate limiting (WP-015).
-- [x] Implement local scoped session/task-resumption checkpoint state machine (WP-016; PR #34; CI #46852093614).\n- [ ] Integrate session runtime with authenticated Core identity and NEXUS mission lifecycle (WP-015 / WP-023).
-- [x] Implement AES-256-GCM encrypted SQLite snapshot backup, integrity verification and atomic restore (WP-017; PR #41; CI #46853885663, 38 tests).\n- [x] Implement explicit retention preview/dry-run, atomic version-checked deletion and local backup invalidation guard (WP-017; PR #44; CI #46854241400, 45 tests).\n- [ ] Encrypt the live database; implement KMS/key rotation, off-site backup/replica/export/cache deletion and disaster-recovery drill (WP-017).
-- [x] Add local trusted-token verification and authenticated memory API resource server (PR #38; CI #46853412723).\n- [ ] Integrate with deployed Core identity issuer and production key lifecycle.
+- [x] Implement local authenticated Memory API resource-server slice with signed Core-token verification and exact scope claims (WP-015; PR #38; CI #46853412723).
+- [ ] Connect the actual Core issuer, revocation/key rotation, TLS and production rate limiting (WP-015).
+- [x] Implement local scoped session/task-resumption checkpoint state machine (WP-016; PR #34; CI #46852093614).
+- [ ] Integrate session runtime with authenticated Core identity and NEXUS mission lifecycle (WP-015 / WP-023).
+- [x] Implement AES-256-GCM encrypted SQLite snapshot backup, integrity verification and atomic restore (WP-017; PR #41; CI #46853885663, 38 tests).
+- [x] Implement explicit retention preview/dry-run, atomic version-checked deletion and local backup invalidation guard (WP-017; PR #44; CI #46854241400, 45 tests).
+- [ ] Encrypt the live database; implement KMS/key rotation, off-site backup/replica/export/cache deletion and disaster-recovery drill (WP-017).
+- [x] Add local trusted-token verification and authenticated memory API resource server (PR #38; CI #46853412723).
+- [ ] Integrate with deployed Core identity issuer and production key lifecycle.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
 - [ ] Implement Core-backed authorization and login/token/session verification.
 - [ ] Implement authenticated HTTP API and agent/session task-resumption state machine.
@@ -57,7 +62,16 @@
 - [ ] Complete threat model, tenant isolation, consent and data lifecycle design.
 - [ ] Approve measurable product wedge and MVP acceptance criteria.
 
-## NEXUS runtime work package\n- [x] Capture founding NEXUS configuration and source-of-truth clarification from conversation.\n- [x] Define SAEQE/NEXUS ownership, trust boundary and autonomy policy.\n- [x] Add federated integration contracts and synthetic fixtures (PR #35; CI #46852667958).\n- [x] Add local session checkpoint persistence primitive (PR #34; CI #46852093614).\n- [ ] Implement authenticated NEXUS service adapter and agent/persona registry.\n- [ ] Implement mission planner/executor and capability gateway with policy enforcement.\n- [ ] Demonstrate one self-hosted end-to-end mission and restart/resumption test.\n\n## M2 — UX and technical proof
+## NEXUS runtime work package
+- [x] Capture founding NEXUS configuration and source-of-truth clarification from conversation.
+- [x] Define SAEQE/NEXUS ownership, trust boundary and autonomy policy.
+- [x] Add federated integration contracts and synthetic fixtures (PR #35; CI #46852667958).
+- [x] Add local session checkpoint persistence primitive (PR #34; CI #46852093614).
+- [ ] Implement authenticated NEXUS service adapter and agent/persona registry.
+- [ ] Implement mission planner/executor and capability gateway with policy enforcement.
+- [ ] Demonstrate one self-hosted end-to-end mission and restart/resumption test.
+
+## M2 — UX and technical proof
 - [ ] Prototype unified workspace, context capture, memory inspection and agent session lifecycle.
 - [ ] Validate domain model and API contracts against the chosen vertical slice.
 - [ ] Build retrieval evaluation dataset from synthetic/consented data.
@@ -65,11 +79,15 @@
 - [ ] Validate policy, approval, audit and bounded agent capability enforcement.
 
 ## M3 — Unified MVP implementation
-- [x] Implement authenticated memory API, metadata/search/export and context packet persistence (PR #38; CI #108).\n- [x] Implement authenticated NEXUS agent/mission API and local app bootstrap (PR #46–#49; CI #124/#126/#130).\n- [ ] Add source ingestion/import and decision/task resource endpoints.
+- [x] Implement authenticated memory API, metadata/search/export and context packet persistence (PR #38; CI #108).
+- [x] Implement authenticated NEXUS agent/mission API and local app bootstrap (PR #46–#49; CI #124/#126/#130).
+- [ ] Add source ingestion/import and decision/task resource endpoints.
 - [x] Implement agent/persona registry, mission lifecycle and linked session state machine (PR #46/#47; CI #124).
 - [ ] Add audit trail, consent enforcement and user-controlled retention.
-- [x] Add provider-neutral OpenAI-compatible model adapter interface and plan-drafting path (PR #46; CI #122).\n- [ ] Configure and validate an actual model provider and operational budget.
-- [x] Add automated tests and reproducible loopback local setup (PR #49; CI #130, 65 tests).\n- [ ] Complete hardened self-hosted packaging, monitoring, rate limits, backup policy and deployment/rollback drills.
+- [x] Add provider-neutral OpenAI-compatible model adapter interface and plan-drafting path (PR #46; CI #122).
+- [ ] Configure and validate an actual model provider and operational budget.
+- [x] Add automated tests and reproducible loopback local setup (PR #49; CI #130, 65 tests).
+- [ ] Complete hardened self-hosted packaging, monitoring, rate limits, backup policy and deployment/rollback drills.
 - [ ] Run usability tests with target users.
 
 ## M4 — Controlled pilot
