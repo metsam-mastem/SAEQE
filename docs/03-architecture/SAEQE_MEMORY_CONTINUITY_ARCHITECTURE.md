@@ -52,6 +52,7 @@ The initial Python package at src/saeqe_memory/ provides:
 - SQLite persistence and deterministic initialization.
 - Record shape and enum validation.
 - Explicit exact-scope grants on create, read, search, export and delete.
+- MemoryService facade that resolves grants through a ScopeAuthorizer from a trusted MemoryPrincipal; callers do not pass arbitrary scope sets.
 - Immutable record ownership scope (moving scope requires a new record).
 - Active-record text search bounded to authorized scopes.
 - Content-minimized audit events for create/update/delete/supersede.
@@ -59,7 +60,7 @@ The initial Python package at src/saeqe_memory/ provides:
 - Persistent context-packet snapshots with exact-scope read authorization.
 - Atomic record supersession with provenance links; invalidate stored snapshots when a source record is updated, superseded or deleted.
 
-This is a local library primitive only. It is not an HTTP service, identity provider, multi-tenant production database, encrypted vault, sync engine, vector search service or full retention/deletion orchestrator. Callers must obtain grants from a trusted authorization layer; this package does not authenticate users.
+This is a local library primitive only. It is not an HTTP service, identity provider, multi-tenant production database, encrypted vault, sync engine, vector search service or full retention/deletion orchestrator. The MemoryService expects a principal created by a trusted host authentication layer and resolves grants through a Core-backed ScopeAuthorizer. The package does not implement login, token verification or session authentication.
 
 ## 6. Security and privacy invariants
 
@@ -100,7 +101,7 @@ The future API may expose versioned operations for record create/read/search/cor
 
 - SQLite is suitable for a local single-process demonstrator, not concurrent multi-tenant deployment.
 - No encryption-at-rest or key-management mechanism is provided.
-- No authentication, HTTP API, sync, backup, restore, retention scheduler or deletion propagation is provided.
+- No login/token verification, HTTP API, sync, backup, restore, retention scheduler or external deletion propagation is provided.
 - Audit diagnostics are an internal method and must not be exposed unauthenticated.
 - Search currently matches the statement field, not body or embeddings.
 - Schema format assertions are checked by CI with a format checker; the runtime validates core shape and timestamps.
