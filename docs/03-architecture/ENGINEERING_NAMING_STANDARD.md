@@ -2,7 +2,7 @@
 
 **Document ID:** SAEQE-DOC-STD-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED — owner ratification required  
+**Status:** APPROVED FOR BASELINE DEVELOPMENT — delegated project authority, 2026-12-02  
 **Owner:** SAEQE project owner  
 **Date:** 2026-12-02
 
@@ -148,7 +148,11 @@ Implementation sequence:
 5. Add automated pull-request checks.
 6. Audit exceptions and non-conformities.
 
-## 15. Change history
+## 15. System-of-Systems extension
+
+This document governs SAEQE product-local naming. Cross-project integration artifacts, SoS requirements, interfaces, configuration items, controlled documents and shared terminology additionally follow [SAEQE System-of-Systems Engineering Naming and Documentation Rules](../09-system-of-systems/ENGINEERING_NAMING_AND_DOCUMENTATION_RULES.md). The SoS extension supplements this document; it does not authorize mass renaming of existing repositories or reuse of SAEQE identifiers inside constituent systems. Each constituent system retains its own identifier namespace unless an interface contract explicitly defines a shared identifier.
+
+## 16. Change history
 
 | Version | Date | Change |
 |---|---|---|

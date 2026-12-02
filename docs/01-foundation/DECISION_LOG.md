@@ -11,6 +11,7 @@ This log records material project decisions. Proposed entries are not approvals.
 | SAEQE-DEC-0005 | 2026-12-02 | Treat the first lightning/signal logo as exploratory only. | CONFIRMED | Asset is explicitly labeled not approved. |
 | SAEQE-DEC-0006 | 2026-12-02 | Adopt lightning phenomena as the exclusive visual ontology for SAEQE characters; use human-like intelligible speech with distinct electrical/thunder sound identities. | PROPOSED | Owner gave explicit creative direction; exact roster, names, roles, final art and voice presets await ratification. |
 | SAEQE-DEC-0007 | 2026-12-02 | Adopt a project control center, canonical task register, quality gates and evidence-based completion lifecycle. | PROPOSED | Operating policy added; owner may amend governance. |
+| SAEQE-DEC-0008 | 2026-12-02 | Establish a federated System-of-Systems integration baseline under SAEQE while preserving independent constituent repository ownership and lifecycles. | CONFIRMED | Authorized by the owner's explicit cross-project integration directive; see `docs/09-system-of-systems/` and PR #20. No repository consolidation or blanket source-code migration is authorized. |
 
 ## How to add a decision
 Append a row with a unique ID, date, concise statement, status, and rationale. For substantive decisions, create a separate decision record with options, evidence, consequences, and approver. Never delete superseded entries.

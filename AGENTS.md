@@ -10,11 +10,12 @@ Read in this order:
 3. `docs/01-foundation/GOVERNANCE.md`
 4. `docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md`
 5. The relevant domain document and current decision records.
+6. For cross-project integration work, `docs/09-system-of-systems/README.md` and its controlled document set.
 
 Repository records outrank chat recollections. If two authoritative records conflict, stop the affected work, report the conflict, and request or record a decision. Never silently choose one.
 
 ## 3. Project isolation
-Do not import scope, architecture, names, branding, assets, milestones, credentials, or assumptions from JARYAN, NEXUS, EKTA, or another project. Cross-project reuse requires an explicit integration record defining purpose, interfaces, ownership, data boundaries, and approval.
+Do not import scope, architecture, names, branding, assets, milestones, credentials, or assumptions from JARYAN, NEXUS, EKTA, or another project. Cross-project reuse is permitted only within the explicitly authorized System-of-Systems scope defined in `docs/09-system-of-systems/`. Every integration requires a record defining purpose, interfaces, ownership, data boundaries, provenance, security scope and approval. Constituent repositories remain independently governed; this repository does not authorize direct changes to their source code, data or release settings.
 
 ## 4. Epistemic labels
 Use these labels consistently:
