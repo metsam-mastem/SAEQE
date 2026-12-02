@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Merged safe SAEQE entity HTML rendering (PR #60; 83 tests) and SVG safety/accessibility gates (PR #59).
+
 - Added safe entity-envelope-to-HTML rendering with fixed SVG asset allowlists, escaped text, live-region semantics and reduced-motion static fallback.
 - Hardened entity-envelope validation against malformed unhashable identity/state/modality values.
 - Added SVG accessibility, external-reference safety, reduced-motion and asset-manifest integrity gates.
