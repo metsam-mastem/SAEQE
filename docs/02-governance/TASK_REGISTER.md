@@ -98,3 +98,17 @@
 
 ## Completion evidence
 For every item moved to DONE, record merge commit, test run URL or explicit manual evidence. Do not infer completion from an issue being closed or a branch existing.
+
+
+## Monorepo migration work package
+
+| ID | Priority | Status | Work item | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| WP-024 | P1 | IN PROGRESS | Convert SAEQE from submodule superproject to a history-preserving monorepo | MIG-001 charter; source mirrors; license/security/LFS audit | Migration charter, collection guide, registry and Bash/PowerShell collection scripts committed on branch `docs/monorepo-migration-charter`; source imports, per-project verification, submodule removal and upstream retirement remain NOT RUN |
+
+### Migration governance
+- `SAEQE-MIG-001` defines the monorepo decision, directory model, staged migration, evidence requirements and deletion gate.
+- `SAEQE-MIG-002` defines local mirror/bundle/LFS collection and recovery.
+- `tools/migration/collect-saeqe-sources.sh` and `.ps1` collect all refs and Git LFS payloads; they require local Git/Git LFS and the user's authenticated GitHub identity.
+- Current repository inventory is a snapshot, not an authorization to delete. SHEED currently reports repository size 0, conflicting with the previous workspace registry; investigate before import.
+- No upstream repository has been deleted or archived by this work package.
