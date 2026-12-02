@@ -85,7 +85,24 @@
 4. Resolve the authoritative JARYAN repository; do not create a duplicate placeholder.
 5. Begin HAA-D-3 D1 machine-readable case, occurrence and evidence contracts with synthetic fixtures and schema tests.
 
-## NEXUS executable vertical slice delivery\n- PR #46 merged at `2d03b3f4b248522513a56883556108f7aed3eba5`: scoped agent/persona registry, mission state machine, bounded memory.search, provider-neutral model adapter and plan drafting.\n- PR #47 merged at `9671b8e3fb6bc2a445a231419f674c650efc2cf5`: mission/session state transitions share one SQLite transaction; rollback verified.\n- PR #48 merged at `ffd211a7ba6340b1c5ec8eea0250a23191e23bf6`: authenticated WSGI routes for agents, missions, planning, memory search and events.\n- PR #49 merged at `7e2c86d38edf68aa3fcaaff8e8b3214bb4b65ede`: local app factory, loopback runner and quickstart. CI #130 passed 65 tests.\n- No live Core issuer, approval provider, model endpoint, external channel or production host is connected.\n\n## Data lifecycle delivery\n- PR #41: encrypted SQLite backup/restore; CI #46853885663 passed 38 tests.\n- PR #44: retention policy preview/dry-run, explicit backup invalidation guard, atomic conditional deletion and local backup snapshot invalidation; CI #46854241400 passed 45 tests.\n- The current backup invalidator covers one configured local directory only. Live DB encryption, external backup locations, replicas, exports, caches, KMS/rotation and DR remain unverified.\n\n## Authenticated Memory API delivery\n- PR #38 merged at `88aa6ed6e9b7168a5a50196e272bd7c4c977f1eb`; CI #46853412723 passed (32 tests).\n- Added signed Core-token verification, verified principal creation, exact signed scope grants and WSGI resource endpoints.\n- This is a resource-server adapter, not an identity provider. The trusted Core issuer, revocation/key rotation, TLS, rate limits and production operations remain unverified.\n\n## NEXUS platform boundary and source disposition
+## NEXUS executable vertical slice delivery
+- PR #46 merged at `2d03b3f4b248522513a56883556108f7aed3eba5`: scoped agent/persona registry, mission state machine, bounded memory.search, provider-neutral model adapter and plan drafting.
+- PR #47 merged at `9671b8e3fb6bc2a445a231419f674c650efc2cf5`: mission/session state transitions share one SQLite transaction; rollback verified.
+- PR #48 merged at `ffd211a7ba6340b1c5ec8eea0250a23191e23bf6`: authenticated WSGI routes for agents, missions, planning, memory search and events.
+- PR #49 merged at `7e2c86d38edf68aa3fcaaff8e8b3214bb4b65ede`: local app factory, loopback runner and quickstart. CI #130 passed 65 tests.
+- No live Core issuer, approval provider, model endpoint, external channel or production host is connected.
+
+## Data lifecycle delivery
+- PR #41: encrypted SQLite backup/restore; CI #46853885663 passed 38 tests.
+- PR #44: retention policy preview/dry-run, explicit backup invalidation guard, atomic conditional deletion and local backup snapshot invalidation; CI #46854241400 passed 45 tests.
+- The current backup invalidator covers one configured local directory only. Live DB encryption, external backup locations, replicas, exports, caches, KMS/rotation and DR remain unverified.
+
+## Authenticated Memory API delivery
+- PR #38 merged at `88aa6ed6e9b7168a5a50196e272bd7c4c977f1eb`; CI #46853412723 passed (32 tests).
+- Added signed Core-token verification, verified principal creation, exact signed scope grants and WSGI resource endpoints.
+- This is a resource-server adapter, not an identity provider. The trusted Core issuer, revocation/key rotation, TLS, rate limits and production operations remain unverified.
+
+## NEXUS platform boundary and source disposition
 - Formal SAEQE–NEXUS relationship: `platform`.
 - SAEQE owns human identity, consent, canonical memory, policy, permissions and canonical audit.
 - NEXUS owns agent/persona profiles, missions, sessions and execution lifecycle, consuming only scoped SAEQE grants and context packets.
