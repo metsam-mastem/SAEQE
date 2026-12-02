@@ -1,46 +1,47 @@
 # SAEQE Active Context Snapshot
 
-**Snapshot ID:** SAEQE-CTX-2026-12-02-09  
+**Snapshot ID:** SAEQE-CTX-2026-12-02-10  
 **Updated:** 2026-12-02  
 **Repository:** metsam-mastem/SAEQE  
 **Canonical branch:** main  
-**Current milestone:** M0 — project control and lightning-entity creative foundation
+**Working branch:** integration/saeqe-memory-continuity-v2  
+**Current milestone:** M1 — integrated architecture and first local Memory & Continuity vertical slice
 
-## Confirmed delivery
-- PR #13 merged at 8bcd8b1b6ec4799322c6ab7e8bbd92b9f7bf970e: four exploratory 10-state SVG sheets; visual state specification; voice proof-of-concept plan; proposed entity runtime contract; README, task register, active context, changelog and asset manifest updates.
-- PR #14 merged at 8776a6ce7d758bb557a1632cd2fd50125f6f0bd2: JSON Schema draft 2020-12 for entity envelope v1.0, linked from the contract and README.
-- Quality runs #46832156912 and #46832294264 passed.
-- Four entity studies and four ten-state sheets are repository-authored exploratory SVG assets. They are not approved public brand assets.
-- PR #1 is closed and unmerged. Both SAEQE–NEXUS historical branches remain. Issue #8 was corrected to remove stale status and unverified approval/ahead-behind claims.
-- Names, roles, final artwork and sound implementation remain proposals pending owner ratification.
-- No production app, agent runtime, voice model, DSP engine or deployment is implemented.
+## Confirmed canonical baseline
+- SAEQE is the sole product identity and governance authority.
+- System-of-Systems architecture preserves constituent repository ownership and release lifecycles.
+- SAEQE-ADR-003 controls semantic naming and knowledge navigation.
+- Current integration decision: SAEQE-ADR-004; MKP is design provenance only, not a second product or database.
 
-## Active creative direction
-All SAEQE characters are non-human lightning / thunderstorm / electrical-discharge entities. No human, humanoid, robot, animal, face, portrait, body, limbs, costume or actor likeness. They speak in natural human language with human-like intelligibility and distinct electrical/thunder sound identities.
+## Memory & Continuity delivery in the current branch
+- Added ADR-004 and the Memory & Continuity architecture.
+- Added Memory Record JSON Schema v1.0 and synthetic fixture.
+- Implemented a Python SQLite library in src/saeqe_memory/.
+- Implemented exact-scope create/read/update/search/export/delete, immutable record ownership scope, content-minimized audit metadata and authorized context-packet assembly.
+- Added unit tests for cross-project isolation, validation, scope immutability, export, delete and context-packet filtering.
+- Extended GitHub Actions to run unit tests, JSON Schema format/contract checks, Markdown local-link checks and SVG XML checks.
+- Current branch changes are unmerged. CI must pass before integration.
 
-Exploratory roster: VOLT (guide/synthesis), ARC (discovery), TEMPEST (critique), ECHO (continuity). Names and roles are proposals.
+## Explicit non-claims
+- No production HTTP API, identity provider, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
+- The SQLite library is a local demonstrator; allowed-scope grants must come from a trusted host authorization layer.
+- No vector or graph retrieval runtime; search is literal statement matching only.
+- No private chat exports, personal data or credentials imported into Git.
+- No production app or autonomous agent execution is claimed.
 
-## Canonical new specifications
-- docs/03-architecture/ENTITY_RUNTIME_CONTRACT.md
-- docs/03-architecture/schemas/entity-envelope-1.0.schema.json
-- docs/04-brand/ENTITY_STATE_SYSTEM.md
-- docs/04-brand/VOICE_PROOF_OF_CONCEPT.md
-- assets/brand/characters/*-state-sheet.svg
-
-## Not implemented / not verified
-- No production application, agent runtime, schema validator, voice model, DSP engine, recorded voice sample or deployment.
-- No final entity roster, names, roles, artwork, brand or audio direction ratified.
-- Cinematic PNG generated in conversation is not verified as a repository asset; do not claim it is committed.
-- No customer interviews, market validation, legal/trademark screening or pricing validation.
-- No production privacy/security controls or deployment verified.
+## Active work
+- WP-014: complete CI/review and integrate the local memory slice.
+- WP-011: build the broader unified SAEQE vertical slice after authenticated scope resolution exists.
+- WP-013: NEXUS source inventory remains blocked until its authoritative source repository is identified.
+- Creative canon, voice renders and customer discovery remain separate workstreams.
 
 ## Immediate next actions
-1. Implement schema validation and contract tests.
-2. Resolve issue #8 only after verifying exact cross-project scope and owner authorization.
-3. Resolve issue #7 and ratify SAEQE-DEC-0006.
-4. Select an authorized audio toolchain, render samples and run the listening evaluation.
-5. Complete icon/poster exports, motion-reduced variants and asset metadata.
-6. Select and validate one user segment and context-continuity MVP workflow.
+1. Inspect CI results for the current PR head and repair every failure.
+2. Review scope authorization, schema/runtime parity and data lifecycle limitations.
+3. Merge only after required checks pass; re-read canonical main and record the merge SHA.
+4. Implement trusted Core authorization and HTTP API boundary.
+5. Persist context packets and task-resumption state.
+6. Define encryption, retention, backup/restore and deletion propagation before any sensitive-data pilot.
 
 ## Handoff rule
-Read AGENTS.md, this snapshot, the project control center and task register first. Re-fetch main and inspect current PRs/issues before acting. Never treat a proposal as approval or an unmerged branch as delivered.
+Read AGENTS.md, this snapshot, the Project Control Center, Task Register, ADR-004 and Memory & Continuity Architecture first. Re-fetch main and current PR state before acting. A branch or passing test does not imply a production release.
