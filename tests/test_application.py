@@ -13,7 +13,7 @@ class ApplicationFactoryTests(unittest.TestCase):
                 "SAEQE_DB_PATH": str(Path(temp) / "runtime.sqlite3"),
                 "SAEQE_CORE_ISSUER": "https://core.test",
                 "SAEQE_MEMORY_AUDIENCE": "saeqe-memory",
-                "SAEQE_CORE_HS256_SECRET": "0123456789abcdef0123456789abcdef",
+                "SAEQE_CORE_HS256_SECRET": "too-short",
             })
             environ = {
                 "REQUEST_METHOD": "GET", "PATH_INFO": "/healthz", "QUERY_STRING": "",
