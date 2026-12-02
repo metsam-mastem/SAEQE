@@ -1,0 +1,53 @@
+name: Monorepo migration tooling validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/14-monorepo-migration/**"
+      - "tools/migration/**"
+      - ".github/workflows/migration-tooling.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/14-monorepo-migration/**"
+      - "tools/migration/**"
+      - ".github/workflows/migration-tooling.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-bash-and-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bash collector syntax
+        run: bash -n tools/migration/collect-saeqe-sources.sh
+      - name: Validate migration receipt schema JSON
+        run: python -m json.tool docs/14-monorepo-migration/schemas/migration-receipt.v1.schema.json > /dev/null
+      - name: Validate required migration package files
+        run: |
+          test -s docs/14-monorepo-migration/README.md
+          test -s docs/14-monorepo-migration/SAEQE-MIG-001-MONOREPO-MIGRATION-CHARTER.md
+          test -s docs/14-monorepo-migration/SAEQE-MIG-002-REPOSITORY-COLLECTION-GUIDE.md
+          test -s docs/14-monorepo-migration/REGISTRY.md
+          test -s tools/migration/collect-saeqe-sources.ps1
+          test -s tools/migration/collect-saeqe-sources.sh
+
+  validate-powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell collector
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path "tools/migration/collect-saeqe-sources.ps1"),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+          }

@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saeqe.dev/schemas/migration-receipt.v1.schema.json",
+  "title": "SAEQE Source Migration Receipt",
+  "description": "Evidence record for importing one source repository into the SAEQE monorepo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_repository",
+    "source_head",
+    "destination_path",
+    "migration_method",
+    "status",
+    "checks",
+    "recorded_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "source_visibility": {
+      "enum": [
+        "public",
+        "private",
+        "internal",
+        "unknown"
+      ]
+    },
+    "source_default_branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "target"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "branch",
+              "tag",
+              "other"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "destination_path": {
+      "type": "string",
+      "pattern": "^projects/[a-z0-9][a-z0-9-]*/?$"
+    },
+    "migration_method": {
+      "enum": [
+        "git-subtree",
+        "git-filter-repo",
+        "git-fast-export-import",
+        "content-only",
+        "other"
+      ]
+    },
+    "status": {
+      "enum": [
+        "NOT STARTED",
+        "INVENTORIED",
+        "AUDITING",
+        "READY",
+        "IMPORTED",
+        "VERIFIED",
+        "BLOCKED",
+        "RETIRED"
+      ]
+    },
+    "import_commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "lfs": {
+      "type": "object",
+      "required": [
+        "present",
+        "objects_verified"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "objects_verified": {
+          "type": "boolean"
+        },
+        "object_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "review_status"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "NOT REVIEWED",
+            "CLEAR",
+            "RESTRICTED",
+            "BLOCKED",
+            "OWNER REVIEW"
+          ]
+        },
+        "license_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "object",
+      "required": [
+        "content_inventory",
+        "history",
+        "refs",
+        "security_scan",
+        "license_review",
+        "project_tests",
+        "clean_clone",
+        "recovery_bundle"
+      ],
+      "properties": {
+        "content_inventory": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "history": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "refs": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "security_scan": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "license_review": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "project_tests": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "clean_clone": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        },
+        "recovery_bundle": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT RUN",
+            "BLOCKED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
