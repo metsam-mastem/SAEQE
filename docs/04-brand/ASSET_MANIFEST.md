@@ -14,6 +14,10 @@
 | AST-006 | assets/brand/characters/tempest-entity-study.svg | SVG | TEMPEST entity study | Exploratory | Repository-authored vector concept; not approved |
 | AST-007 | assets/brand/characters/echo-entity-study.svg | SVG | ECHO entity study | Exploratory | Repository-authored vector concept; not approved |
 | AST-008 | Pending Git asset | PNG | Cinematic lightning world key art generated 2026-12-02 | GENERATED / NOT IN GIT | Generated in this conversation; repository copy pending optimization and metadata |
+| AST-009 | assets/brand/characters/volt-state-sheet.svg | SVG | VOLT ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
+| AST-010 | assets/brand/characters/arc-state-sheet.svg | SVG | ARC ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
+| AST-011 | assets/brand/characters/tempest-state-sheet.svg | SVG | TEMPEST ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
+| AST-012 | assets/brand/characters/echo-state-sheet.svg | SVG | ECHO ten-state sheet | Exploratory | Repository-authored vector concept; not approved |
 
 ## Required metadata
 
@@ -23,10 +27,10 @@ Every asset records ID/path, editable master/export formats, subject/entity IDs,
 
 | Entity | Master silhouette | State sheet | Icon | Poster/key art | Voice sample |
 |---|---|---|---|---|---|
-| VOLT | [SVG study](../../assets/brand/characters/volt-entity-study.svg) | TODO | TODO | TODO | TODO |
-| ARC | [SVG study](../../assets/brand/characters/arc-entity-study.svg) | TODO | TODO | TODO | TODO |
-| TEMPEST | [SVG study](../../assets/brand/characters/tempest-entity-study.svg) | TODO | TODO | TODO | TODO |
-| ECHO | [SVG study](../../assets/brand/characters/echo-entity-study.svg) | TODO | TODO | TODO | TODO |
+| VOLT | [SVG study](../../assets/brand/characters/volt-entity-study.svg) | [10-state SVG](../../assets/brand/characters/volt-state-sheet.svg) | TODO | TODO | TODO |
+| ARC | [SVG study](../../assets/brand/characters/arc-entity-study.svg) | [10-state SVG](../../assets/brand/characters/arc-state-sheet.svg) | TODO | TODO | TODO |
+| TEMPEST | [SVG study](../../assets/brand/characters/tempest-entity-study.svg) | [10-state SVG](../../assets/brand/characters/tempest-state-sheet.svg) | TODO | TODO | TODO |
+| ECHO | [SVG study](../../assets/brand/characters/echo-entity-study.svg) | [10-state SVG](../../assets/brand/characters/echo-state-sheet.svg) | TODO | TODO | TODO |
 
 ## Rights and publication
 
