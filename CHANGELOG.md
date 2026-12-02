@@ -24,9 +24,10 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #24 — integrate SAEQE Memory & Continuity local vertical slice; merge 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887.
 - PR #26 — persist context packets, invalidate stale local snapshots and add atomic memory supersession; merge 572cb85218d5899f7f29e15254531ed995746f29.
 - PR #28 — add MemoryPrincipal, ScopeAuthorizer protocol and MemoryService application boundary; merge 08741d22e88c4ae1890f5441c771ea906af2c2d3.
+- PR #29 — add engineering standards library, package manifest schema/example and CI validators; merge bde3665f7f1ec9bc2f898f85bed083ddccf37280.
 
 ### Validation
-- Engineering standards PR #29 passed GitHub Actions run #46850459928: memory unit tests, Markdown links, SVG XML, existing JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures all passed. Owner ratification of the proposed standards baseline remains pending.
+- Engineering standards PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280. Final-head GitHub Actions run #46850701009 passed: memory unit tests, Markdown links, SVG XML, JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures.
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
 - Entity schema remains a proposed interface; entity runtime validation and integration tests remain outstanding.
@@ -36,7 +37,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #17 is a strategic decision record only; no NEXUS source code, data, assets, credentials, runtime or deployment are claimed as migrated.
 
 ### Outstanding
-- Review and approve the Engineering Standards Library; PR #25 is superseded by PR #29. No ASD certification or conformity claim is made.
+- Owner ratification of the proposed Engineering Standards Library baseline remains pending. PR #25 is closed as superseded by PR #29. No ASD certification or conformity claim is made.
 - Locate and inventory the authoritative NEXUS source repository and create a capability migration ledger.
 - Owner ratification of the proposed lightning roster and creative canon (separate decision).
 - Complete final icon/poster exports, motion samples, voice renders, schema validator and asset metadata.
