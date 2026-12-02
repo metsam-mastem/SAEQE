@@ -73,25 +73,25 @@ def validate_record(record: dict[str, Any]) -> None:
         raise ValidationError(f"unexpected fields: {sorted(record.keys() - allowed)}")
     if not isinstance(record["record_id"], str) or not record["record_id"].strip():
         raise ValidationError("record_id must be a non-empty string")
-    if record["record_type"] not in _RECORD_TYPES:
+    if not isinstance(record["record_type"], str) or record["record_type"] not in _RECORD_TYPES:
         raise ValidationError("unsupported record_type")
     scope = record["scope"]
     if not isinstance(scope, dict) or set(scope) != {"kind", "id"}:
         raise ValidationError("scope must contain exactly kind and id")
-    if scope["kind"] not in _SCOPE_KINDS or not isinstance(scope["id"], str) or not scope["id"]:
+    if not isinstance(scope["kind"], str) or scope["kind"] not in _SCOPE_KINDS or not isinstance(scope["id"], str) or not scope["id"]:
         raise ValidationError("invalid scope")
     if not isinstance(record["statement"], str) or not record["statement"].strip():
         raise ValidationError("statement must be non-empty")
-    if record["epistemic_status"] not in _EPISTEMIC:
+    if not isinstance(record["epistemic_status"], str) or record["epistemic_status"] not in _EPISTEMIC:
         raise ValidationError("invalid epistemic_status")
-    if record["lifecycle_status"] not in _LIFECYCLE:
+    if not isinstance(record["lifecycle_status"], str) or record["lifecycle_status"] not in _LIFECYCLE:
         raise ValidationError("invalid lifecycle_status")
     if not isinstance(record["provenance"], list) or not record["provenance"]:
         raise ValidationError("at least one provenance item is required")
     for source in record["provenance"]:
         if not isinstance(source, dict) or not {"source_type", "source_id", "observed_at"} <= source.keys():
             raise ValidationError("provenance requires source_type, source_id and observed_at")
-        if source["source_type"] not in _PROVENANCE_TYPES or not isinstance(source["source_id"], str) or not source["source_id"]:
+        if not isinstance(source["source_type"], str) or source["source_type"] not in _PROVENANCE_TYPES or not isinstance(source["source_id"], str) or not source["source_id"]:
             raise ValidationError("invalid provenance source")
         _parse_timestamp(source["observed_at"], "provenance.observed_at")
     for field in ("created_at", "updated_at"):
@@ -253,7 +253,7 @@ class MemoryStore:
             "packet_id": f"CTX-{uuid4().hex}",
             "packet_version": 1,
             "generated_at": datetime.now().astimezone().isoformat(),
-            "scope_grants": [{"kind": kind, "id": scope_id} for kind, scope_id in sorted(set(allowed_scopes))],
+            "scope_grants": [{"kind": kind, "id": scope_id} for kind, scope_id in sorted(grants)],
             "record_ids": [item["record_id"] for item in selected],
             "records": selected,
             "next_action": next_action.strip(),
