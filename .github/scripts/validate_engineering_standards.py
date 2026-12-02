@@ -23,12 +23,12 @@ def main():
                 continue
             if path.name == "README.md":
                 continue
-            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+)*", path.name):
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)*", path.name):
                 fail(f"{path.relative_to(ROOT)}: new standards filename must use lowercase kebab-case")
         ids = {}
         for path in sorted(STD.glob("*.md")):
             source = path.read_text(encoding="utf-8")
-            match = re.search(r"^\\*\\*Document ID:\\*\\*\\s*(SAEQE-[A-Z0-9-]+)\\s*$", source, re.MULTILINE)
+            match = re.search(r"^\*\*Document ID:\*\*\s*(SAEQE-[A-Z0-9-]+)\s*$", source, re.MULTILINE)
             if not match:
                 fail(f"{path.relative_to(ROOT)}: missing controlled Document ID")
                 continue
@@ -59,7 +59,7 @@ def main():
     print(f"Engineering standards: {len(list(STD.glob('*.md')))} Markdown guides; {len(ids)} unique IDs")
     print("Package manifest schema and example checked")
     if errors:
-        print("\\n".join(f"ERROR: {item}" for item in errors))
+        print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
     print("Engineering standards checks passed")
     return 0
