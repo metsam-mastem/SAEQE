@@ -29,6 +29,9 @@ for name in "${REPOS[@]}"; do
   git -C "$mirror" rev-parse --verify HEAD > "$OUT/$name.head.txt" 2>/dev/null || true
 done
 
+# The verified bundles plus separate LFS payloads are sufficient for reconstruction.
+# Drop duplicate bare mirrors from the transfer archive to reduce upload size.
+rm -rf "$OUT/mirrors"
 find "$OUT" -type f ! -name SHA256SUMS.txt ! -name "*.tar.gz" -print0 | sort -z | xargs -0 sha256sum > "$OUT/SHA256SUMS.txt"
 PARENT="$(dirname "$OUT")"
 BASE="$(basename "$OUT")"

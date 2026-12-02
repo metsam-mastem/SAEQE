@@ -33,6 +33,9 @@ foreach ($Name in $Repos) {
   git -C $Mirror show-ref | Out-File "$Out/$Name.refs.txt" -Encoding utf8
   git -C $Mirror rev-parse --verify HEAD 2>$null | Out-File "$Out/$Name.head.txt" -Encoding utf8
 }
+# Verified bundles plus separate LFS payloads are sufficient for reconstruction.
+# Remove duplicate bare mirrors from the transfer archive to reduce upload size.
+Remove-Item "$Out/mirrors" -Recurse -Force
 Get-ChildItem "$Out" -File -Recurse | Where-Object { $_.Name -ne "SHA256SUMS.txt" } |
   Get-FileHash -Algorithm SHA256 |
   ForEach-Object { "$($_.Hash)  $($_.Path)" } |

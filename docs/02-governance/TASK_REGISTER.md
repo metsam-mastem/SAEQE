@@ -123,7 +123,7 @@ For every item moved to DONE, record merge commit, test run URL or explicit manu
 
 | ID | Priority | Status | Work item | Dependencies | Acceptance / evidence |
 |---|---|---|---|---|---|
-| WP-024 | P1 | IN PROGRESS | Convert SAEQE from submodule superproject to a history-preserving monorepo | MIG-001 charter; source mirrors; license/security/LFS audit | Migration charter, collection guide, registry and Bash/PowerShell collection scripts committed on branch `docs/monorepo-migration-charter-v2`; source imports, per-project verification, submodule removal and upstream retirement remain NOT RUN |
+| WP-024 | P1 | IN PROGRESS — BASELINE VERIFIED | Convert SAEQE from submodule superproject to a history-preserving monorepo | MIG-001 charter; source mirrors; license/security/LFS audit | PR #55 merged at `70fa5c8a0ceb72a492147f05f8f083bb754776b8`; CI #46857314944 and #46857315147 PASS. Charter, collection guide, register, receipt schema and collectors are on main. Source mirror execution, source imports, per-project verification, submodule removal and upstream retirement remain NOT RUN |
 
 ### Migration governance
 - `SAEQE-MIG-001` defines the monorepo decision, directory model, staged migration, evidence requirements and deletion gate.
@@ -131,3 +131,11 @@ For every item moved to DONE, record merge commit, test run URL or explicit manu
 - `tools/migration/collect-saeqe-sources.sh` and `.ps1` collect all refs and Git LFS payloads; they require local Git/Git LFS and the user's authenticated GitHub identity.
 - GitHub size metadata for SHEED reports 0, but its branches, commit and tree API return valid source content; treat size as unreliable metadata and rely on refs/tree evidence.
 - No upstream repository has been deleted or archived by this work package.
+
+
+### WP-024 baseline evidence (PR #55)
+- PR #55 merged at `70fa5c8a0ceb72a492147f05f8f083bb754776b8`.
+- Existing repository quality workflow #46857314944 passed.
+- New migration tooling workflow #46857315147 passed: Bash syntax, migration receipt JSON, required package files and PowerShell parser.
+- These checks validate documentation/schema/script syntax only. They do not execute authenticated remote mirroring, validate Git LFS completeness, import source repositories, or verify project builds.
+- The active next action is source collection using the committed PowerShell or Bash collector, then import from verified mirrors.
