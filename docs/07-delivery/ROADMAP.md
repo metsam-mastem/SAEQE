@@ -42,10 +42,10 @@
 - [x] Integrate the SAEQE Memory & Continuity local persistence slice (ADR-004 / PR #24).
 - [x] Add persistent context packets and atomic supersession (PR #26).
 - [x] Add trusted-principal MemoryService and ScopeAuthorizer boundary (PR #28).
-- [ ] Implement Core login/token/session verification and authenticated Memory API (WP-015).
+- [x] Implement local authenticated Memory API resource-server slice with signed Core-token verification and exact scope claims (WP-015; PR #38; CI #46853412723).\n- [ ] Connect the actual Core issuer, revocation/key rotation, TLS and production rate limiting (WP-015).
 - [x] Implement local scoped session/task-resumption checkpoint state machine (WP-016; PR #34; CI #46852093614).\n- [ ] Integrate session runtime with authenticated Core identity and NEXUS mission lifecycle (WP-015 / WP-023).
-- [ ] Implement production encryption, retention, backup/restore and backup-aware deletion (WP-017).
-- [ ] Add trusted Core authorization and authenticated memory API.
+- [ ] Implement encrypted primary storage, encrypted backup/restore, retention and backup-aware deletion (WP-017).
+- [x] Add local trusted-token verification and authenticated memory API resource server (PR #38; CI #46853412723).\n- [ ] Integrate with deployed Core identity issuer and production key lifecycle.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
 - [ ] Implement Core-backed authorization and login/token/session verification.
 - [ ] Implement authenticated HTTP API and agent/session task-resumption state machine.
