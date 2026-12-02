@@ -37,6 +37,11 @@
 
 ## M1 — Product discovery and unified architecture
 - [x] Integrate the SAEQE Memory & Continuity local persistence slice (ADR-004 / PR #24).
+- [x] Add persistent context packets and atomic supersession (PR #26).
+- [x] Add trusted-principal MemoryService and ScopeAuthorizer boundary (PR #28).
+- [ ] Implement Core login/token/session verification and authenticated Memory API (WP-015).
+- [ ] Implement session/task-resumption state machine (WP-016).
+- [ ] Implement production encryption, retention, backup/restore and backup-aware deletion (WP-017).
 - [ ] Add trusted Core authorization and authenticated memory API.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
 - [ ] Implement Core-backed authorization and login/token/session verification.

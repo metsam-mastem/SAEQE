@@ -21,6 +21,14 @@
 | WP-015 | P1 | READY | Core identity, scope authorization and authenticated Memory API | WP-014; host identity provider decision | Server-verified principal; Core-backed ScopeAuthorizer; authenticated endpoints; positive/negative cross-scope integration tests; no client-supplied grants |
 | WP-016 | P1 | READY | Session continuity and task-resumption runtime | WP-014; WP-015 | Versioned session state machine; persist task checkpoint and next action; resume after restart; source-linked packet; measurable resumption acceptance test |
 | WP-017 | P1 | READY | Production data lifecycle and privacy controls | WP-015; deployment topology decision | Encryption/key ownership; retention policy; backup/restore; export; deletion propagation across packets, backups, exports and indexes; auditable tests |
+| WP-018 | P1 | IN REVIEW | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Standards review and owner approval | PR #29; six controlled guides, package manifest schema/example, CI validator and root navigation; pending CI and review evidence before approval |
+
+## Engineering standards delivery (PR #29)
+- Six controlled guides use lowercase kebab-case paths and unique SAEQE document IDs.
+- Added a package manifest JSON Schema and explicitly synthetic example.
+- Added CI checks for standards file naming, document ID uniqueness, schema validity and negative fixtures.
+- ASD-STE100 content is an original implementation handbook. The official dictionary and full normative text are not republished.
+- Status remains IN REVIEW until the pull request workflow and review gates pass.
 
 ## Verified delivery evidence
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887: Memory & Continuity schema v1.0, SQLite store, exact-scope operations and initial context packet assembly.
@@ -48,12 +56,11 @@
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
 
 ## Next execution order
-1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Implement the Core-backed ScopeAuthorizer and trusted login/token/session verification; never accept caller-supplied grants as identity proof.
-3. Implement authenticated HTTP API using MemoryService.
-3. Persist context packets and task-resumption state; implement correction/supersession workflows.
-4. Define retention, encryption, backup/restore and backup-aware deletion semantics.
-5. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
+1. Execute WP-015: select and implement the host identity adapter, Core-backed ScopeAuthorizer and authenticated Memory API.
+2. Execute WP-016: implement the session/task-resumption state machine on persisted context packets.
+3. Execute WP-017: define and test encryption, retention, backup/restore and backup-aware deletion.
+4. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
+5. Continue WP-013 only when the authoritative NEXUS source repository is identified; preserve the federated SoS boundary.
 6. Validate one customer segment and establish release criteria.
 
 ## Completion evidence

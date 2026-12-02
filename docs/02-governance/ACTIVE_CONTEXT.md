@@ -36,14 +36,17 @@
 ## Active work
 - WP-014: VERIFIED — local memory slice merged and CI passed.
 - WP-011: build the broader unified SAEQE vertical slice after authenticated scope resolution exists.
+- WP-015: READY — Core authentication, scope authorization and authenticated Memory API.
+- WP-016: READY — session continuity and task-resumption state machine.
+- WP-017: READY — production data lifecycle, encryption, retention, backup/restore and deletion propagation.
 - WP-013: NEXUS source inventory remains blocked until its authoritative source repository is identified.
 - Creative canon, voice renders and customer discovery remain separate workstreams.
 
 ## Immediate next actions
-1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Implement Core-backed ScopeAuthorizer plus login/token/session verification and authenticated HTTP API.
-3. Implement agent/session task-resumption state machine.
-4. Define encryption, retention, backup/restore and backup-aware deletion propagation before any sensitive-data pilot.
+1. Execute WP-015: implement Core-backed identity verification, ScopeAuthorizer and authenticated Memory API.
+2. Execute WP-016: implement agent/session task-resumption state machine.
+3. Execute WP-017: implement encryption, retention, backup/restore and backup-aware deletion propagation.
+4. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
 5. Continue NEXUS migration inventory only when its authoritative source repository is identified.
 
 ## Handoff rule

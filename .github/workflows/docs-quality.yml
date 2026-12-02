@@ -48,3 +48,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate documentation, SVG and JSON Schema contracts
         run: python .github/scripts/validate_docs.py
+      - name: Validate engineering standards and package metadata
+        run: python .github/scripts/validate_engineering_standards.py
