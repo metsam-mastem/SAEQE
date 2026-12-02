@@ -56,6 +56,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 46. [Encrypted Backup and Restore Baseline](docs/03-architecture/ENCRYPTED_BACKUP_RESTORE.md)
 47. [Data Retention and Backup-Aware Deletion](docs/03-architecture/DATA_RETENTION_AND_BACKUP_DELETION.md)
 48. [NEXUS Runtime Implementation](docs/03-architecture/NEXUS_RUNTIME_IMPLEMENTATION.md)
+49. [Local Self-Hosted Runtime Quickstart](docs/07-delivery/LOCAL_SELF_HOSTED_QUICKSTART.md)
 
 ## Unified product domains
 
