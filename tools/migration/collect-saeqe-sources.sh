@@ -6,7 +6,7 @@ OUT="${1:-saeqe-source-migration}"
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
 mkdir -p "$OUT/mirrors" "$OUT/bundles" "$OUT/lfs"
-REPOS=("1" "4" "KAAVAAK" "HAA-D-3" "SHEED" "SssssssskiLLL" "STD" "VINT" "Dev-Factory-" "Atomic-Z-Customi-Z" "Project-Harvester-" "EKTA" "GTC" "3DCAP" "CORE-ON" "SAEQE")
+REPOS=("1" "4" "KAAVAAK" "HAA-D-3" "SHEED" "SssssssskiLLL" "STD" "VINT" "Dev-Factory-" "Atomic-Z-Customi-Z" "Project-Harvester-" "EKTA" "GTC" "3DCAP" "CORE-ON" "2" "3" "HTH" "H2H" "-JRYAN" "JRYAN" "RISMAAAN" "KAAVAAK-" "RaYa" "SAEQE")
 
 command -v git >/dev/null || { echo "ERROR: git is required"; exit 1; }
 git lfs version >/dev/null 2>&1 || { echo "ERROR: Git LFS is required"; exit 1; }
