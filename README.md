@@ -7,8 +7,8 @@
 
 SAEQE is the single chosen identity, product and platform for the integrated human–AI ecosystem. It unifies continuity, knowledge, agent/persona runtime, orchestration, tools, channels, execution and governance under one roadmap and control plane.
 
-> **Current milestone:** M0 — project foundation and integrated platform direction.  
-> **Implementation status:** architecture, documentation and concept assets; no production runtime is claimed.
+> **Current milestone:** M1 — integrated architecture and first local Memory & Continuity vertical slice.  
+> **Implementation status:** architecture, documentation, concept assets and a local SQLite memory library; no production service or multi-user runtime is claimed.
 
 ## Start here
 
@@ -20,33 +20,36 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 6. [Decision Log](docs/01-foundation/DECISION_LOG.md)
 7. [SAEQE-ADR-001 — Unified Identity & Platform](docs/08-decisions/SAEQE-ADR-001-unified-identity-platform.md)
 8. [SAEQE-ADR-003 — Semantic Naming and Knowledge Architecture](docs/08-decisions/SAEQE-ADR-003-semantic-naming-and-knowledge-architecture.md)
-9. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)
-10. [Engineering Naming Standard](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
-11. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
-12. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
-13. [Lightning Entity Identity System](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
-14. [Character Catalog](docs/04-brand/CHARACTER_CATALOG.md)
-15. [Voice and Thunder Sound Design](docs/04-brand/VOICE_SOUND_DESIGN.md)
-16. [Entity Visual State System](docs/04-brand/ENTITY_STATE_SYSTEM.md)
-17. [Voice Proof of Concept](docs/04-brand/VOICE_PROOF_OF_CONCEPT.md)
-18. [Entity Runtime Contract v1.0](docs/03-architecture/ENTITY_RUNTIME_CONTRACT.md)
-19. [Entity Envelope JSON Schema v1.0](docs/03-architecture/schemas/entity-envelope-1.0.schema.json)
-20. [Brand Asset Manifest](docs/04-brand/ASSET_MANIFEST.md)
-21. [Governance Policy](docs/01-foundation/GOVERNANCE.md)
-22. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
-23. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
-24. [Data Model](docs/03-architecture/DATA_MODEL.md)
-25. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
-26. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
-27. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
-28. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
-29. [Business Model](docs/05-business/BUSINESS_MODEL.md)
-30. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
-31. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
-32. [Glossary](docs/06-knowledge/GLOSSARY.md)
-33. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
-34. [AI Agent Instructions](AGENTS.md)
-35. [Contribution Guide](CONTRIBUTING.md)
+9. [SAEQE-ADR-004 — Memory & Continuity Integration](docs/08-decisions/SAEQE-ADR-004-memory-continuity-integration.md)
+10. [SAEQE Memory & Continuity Architecture](docs/03-architecture/SAEQE_MEMORY_CONTINUITY_ARCHITECTURE.md)
+11. [Memory Record JSON Schema v1.0](docs/03-architecture/schemas/memory-record-1.0.schema.json)
+12. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)
+13. [Engineering Naming Standard](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
+14. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
+15. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
+16. [Lightning Entity Identity System](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
+17. [Character Catalog](docs/04-brand/CHARACTER_CATALOG.md)
+18. [Voice and Thunder Sound Design](docs/04-brand/VOICE_SOUND_DESIGN.md)
+19. [Entity Visual State System](docs/04-brand/ENTITY_STATE_SYSTEM.md)
+20. [Voice Proof of Concept](docs/04-brand/VOICE_PROOF_OF_CONCEPT.md)
+21. [Entity Runtime Contract v1.0](docs/03-architecture/ENTITY_RUNTIME_CONTRACT.md)
+22. [Entity Envelope JSON Schema v1.0](docs/03-architecture/schemas/entity-envelope-1.0.schema.json)
+23. [Brand Asset Manifest](docs/04-brand/ASSET_MANIFEST.md)
+24. [Governance Policy](docs/01-foundation/GOVERNANCE.md)
+25. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
+26. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
+27. [Data Model](docs/03-architecture/DATA_MODEL.md)
+28. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
+29. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
+30. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
+31. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
+32. [Business Model](docs/05-business/BUSINESS_MODEL.md)
+33. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
+34. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
+35. [Glossary](docs/06-knowledge/GLOSSARY.md)
+36. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
+37. [AI Agent Instructions](AGENTS.md)
+38. [Contribution Guide](CONTRIBUTING.md)
 39. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
 40. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
 
@@ -96,6 +99,8 @@ Pull requests must meet the Project Control Center quality gates. GitHub Actions
 .
 ├── .github/
 ├── assets/
+├── src/saeqe_memory/
+├── tests/
 └── docs/
     ├── 01-foundation/
     ├── 02-governance/
