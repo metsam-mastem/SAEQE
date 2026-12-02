@@ -16,6 +16,11 @@ for name in "${REPOS[@]}"; do
   mirror="$OUT/mirrors/$name.git"
   echo "==> Mirror: $name"
   if [ -d "$mirror" ]; then git -C "$mirror" remote update --prune; else git clone --mirror "$url" "$mirror"; fi
+  if ! git -C "$mirror" show-ref --quiet; then
+    printf "EMPTY_REPOSITORY\\n" > "$OUT/$name.EMPTY.txt"
+    : > "$OUT/$name.refs.txt"
+    continue
+  fi
   git -C "$mirror" lfs fetch --all origin
   git -C "$mirror" bundle create "$OUT/bundles/$name.bundle" --all
   git -C "$mirror" bundle verify "$OUT/bundles/$name.bundle"
