@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from saeqe_memory import MemoryPrincipal, MemoryService, MemoryStore
+from saeqe_memory import AccessDenied, MemoryPrincipal, MemoryService, MemoryStore
 from saeqe_memory.nexus_runtime import CapabilityDenied, MissionConflict, NexusRuntime
 
 
@@ -40,7 +40,7 @@ class NexusRuntimeTests(unittest.TestCase):
     def test_agent_profile_is_persisted_and_scope_protected(self):
         agent = self.runtime.get_agent(self.principal, "agent-1")
         self.assertEqual(agent["persona"]["role"], "researcher")
-        with self.assertRaises(Exception):
+        with self.assertRaises(AccessDenied):
             self.runtime.get_agent(MemoryPrincipal("other"), "agent-1")
 
     def test_mission_lifecycle_and_session_are_linked(self):
@@ -92,13 +92,20 @@ class NexusRuntimeTests(unittest.TestCase):
         self.assertEqual(len(result["query_sha256"]), 64)
 
     def test_unknown_capability_cannot_be_invoked(self):
-        mission = self.create_mission(["shell.exec"])
-        mission = self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=1, target_state="proposed")
-        mission = self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=2, target_state="authorized")
-        mission = self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=3, target_state="queued")
-        mission = self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=4, target_state="running")
+        runtime = NexusRuntime(self.db, scope_authorizer=self.authorizer, memory_service=self.memory,
+                               approval_verifier=lambda principal, approval, capabilities: True)
+        runtime.initialize()
+        runtime.register_agent(self.principal, agent_id="agent-shell", scope=("project", "P-1"),
+                               display_name="Agent Shell", persona={})
+        mission = runtime.create_mission(self.principal, mission_id="mission-shell", agent_id="agent-shell",
+                                         scope=("project", "P-1"), objective="Run shell",
+                                         capabilities=["shell.exec"])
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=1, target_state="proposed")
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=2, target_state="authorized", approval_id="APR-TEST")
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=3, target_state="queued")
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=4, target_state="running")
         with self.assertRaises(CapabilityDenied):
-            self.runtime.execute_memory_search(self.principal, mission["mission_id"], query="x")
+            runtime.execute_memory_search(self.principal, mission["mission_id"], query="x")
 
     def test_mission_events_are_auditable_and_content_minimized(self):
         mission = self.create_mission()
