@@ -1,7 +1,7 @@
 # Engineering Naming and Documentation Rules
 
 **Document ID:** SAEQE-DOC-NAM-0002  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Status:** APPROVED FOR BASELINE DEVELOPMENT — 2026-12-02
 
 ## 1. Objectives
@@ -45,7 +45,7 @@ New codes require a dictionary entry and rationale.
 - Do not embed mutable version numbers in filenames unless multiple controlled baselines must coexist.
 - Keep stable document IDs inside metadata.
 - Preserve established paths; rename only through an approved migration with link repair.
-- Use README.md as the entry point for a directory or component.
+- Use README.md as the entry point to a directory or component.
 - Keep source documents separate from generated output.
 
 ## 6. Document metadata
@@ -67,8 +67,13 @@ Epistemic status: CONFIRMED, PROPOSED, ASSUMPTION, UNKNOWN, BLOCKED, SUPERSEDED.
 - Comments explain rationale and constraints, not obvious code.
 - Public APIs require compatibility and deprecation policies.
 
-## 8. Technical information modularity
-Adopt the useful S1000D-inspired principle of self-contained information units with stable identity, applicability, revision, references and reuse metadata. This is a local information architecture decision, not an implementation or compliance claim for S1000D.
+## 8. Aerospace technical-information practices
+- Use ATA iSpec 2200 only for aviation maintenance information structures and ATA system numbering where applicable.
+- Treat ATA Spec 100 as a legacy reference, not a current default.
+- Use S1000D data-module principles only where the project needs modular technical publications with applicability, status, provenance and controlled reuse. Full S1000D adoption requires its own issue baseline, business rules, schemas and publication workflow.
+- Use ASD-STE100 Issue 9 for applicable English technical procedures where controlled-language writing is required. Do not claim ASD-STE100 compliance for Persian text.
+- Use AS9100 quality-management practices only where an organizational QMS scope is explicitly established.
+- Never apply aviation-specific codes to unrelated software concepts merely for appearance.
 
 ## 9. Traceability
 Need → Requirement → Architecture Element → Interface / CI → Implementation → Test → Evidence → Release.
@@ -77,3 +82,6 @@ Changes to names, identifiers, schemas or interfaces require impact analysis. Re
 
 ## 10. Prohibited practices
 No metaphorical names in functional technical namespaces; no ambiguous acronyms without dictionary entries; no recycled identifiers; no filenames as the only version/status source; no standards-compliance claims without objective evidence; no unreviewed mass renaming.
+
+## 11. System-of-Systems boundary
+This document governs SAEQE integration artifacts. Each constituent repository retains its own namespace, coding standard, document control and release lifecycle. Shared identifiers are used only when an interface contract explicitly defines them.
