@@ -44,7 +44,7 @@
 - [x] Add trusted-principal MemoryService and ScopeAuthorizer boundary (PR #28).
 - [x] Implement local authenticated Memory API resource-server slice with signed Core-token verification and exact scope claims (WP-015; PR #38; CI #46853412723).\n- [ ] Connect the actual Core issuer, revocation/key rotation, TLS and production rate limiting (WP-015).
 - [x] Implement local scoped session/task-resumption checkpoint state machine (WP-016; PR #34; CI #46852093614).\n- [ ] Integrate session runtime with authenticated Core identity and NEXUS mission lifecycle (WP-015 / WP-023).
-- [ ] Implement encrypted primary storage, encrypted backup/restore, retention and backup-aware deletion (WP-017).
+- [x] Implement AES-256-GCM encrypted SQLite snapshot backup, integrity verification and atomic restore (WP-017; PR #41; CI #46853885663, 38 tests).\n- [x] Implement explicit retention preview/dry-run, atomic version-checked deletion and local backup invalidation guard (WP-017; PR #44; CI #46854241400, 45 tests).\n- [ ] Encrypt the live database; implement KMS/key rotation, off-site backup/replica/export/cache deletion and disaster-recovery drill (WP-017).
 - [x] Add local trusted-token verification and authenticated memory API resource server (PR #38; CI #46853412723).\n- [ ] Integrate with deployed Core identity issuer and production key lifecycle.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
 - [ ] Implement Core-backed authorization and login/token/session verification.

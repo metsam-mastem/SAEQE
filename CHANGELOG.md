@@ -50,3 +50,8 @@ All notable project changes are recorded here. Release numbering remains provisi
 - No production application, voice model, DSP implementation, recorded voice sample or runtime audio engine has been implemented.
 - Concept SVG assets and specifications are exploratory, not approved public brand assets.
 - Historical SAEQE–NEXUS integration branches remain preserved; PR #1 is closed unmerged and must not be used as a bulk merge mechanism.
+
+## 2026-12-02 — Memory API and data lifecycle
+- Added authenticated scoped Memory API resource-server boundary (PR #38; CI #46853412723).
+- Added encrypted SQLite backup/restore and guarded retention lifecycle primitives (PR #41 and PR #44; CI #46853885663 / #46854241400).
+- Added NEXUS conversation-source architecture and migration ledger (PR #36; CI #46853011575).
