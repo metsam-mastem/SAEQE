@@ -1,0 +1,19 @@
+{
+  "contract_version": "1.0",
+  "evidence_id": "evidence:example/ci-run-001",
+  "subject_id": "cap:repo:example/engineering-atlas/catalog-search",
+  "activity": "test",
+  "result": "not_run",
+  "observed_at": "2026-12-02T00:00:00Z",
+  "producer": "synthetic-fixture",
+  "method": "Synthetic fixture; no test was executed.",
+  "evidence": [
+    {
+      "kind": "repository_path",
+      "reference": "examples/README.md"
+    }
+  ],
+  "limitations": [
+    "This is example data, not evidence of an actual test run."
+  ]
+}
