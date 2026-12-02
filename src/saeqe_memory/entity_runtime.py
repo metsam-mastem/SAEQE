@@ -41,17 +41,19 @@ class EntityPresentationRuntime:
             raise EntityEnvelopeError("text fallback is required")
         if isinstance(intensity, bool) or not isinstance(intensity, (int, float)) or not math.isfinite(intensity):
             raise EntityEnvelopeError("intensity must be a finite number")
+        if modality is not None and (not isinstance(modality, list) or any(not isinstance(item, str) for item in modality)):
+            raise EntityEnvelopeError("modality must be an array of strings")
         normalized_modalities = ["text"]
         for item in modality or []:
             if item in MODALITIES and item not in normalized_modalities:
                 normalized_modalities.append(item)
         sources = self._string_list(source_ids or [], "source_ids")
         actions = self._string_list(tool_action_ids or [], "tool_action_ids")
-        safe_entity = entity_id if entity_id in ENTITY_IDS else "system"
-        safe_state = state if state in ENTITY_STATES else "idle"
+        safe_entity = entity_id if isinstance(entity_id, str) and entity_id in ENTITY_IDS else "system"
+        safe_state = state if isinstance(state, str) and state in ENTITY_STATES else "idle"
         audio_enabled = "audio" in normalized_modalities
         visual_enabled = "visual" in normalized_modalities
-        return {
+        envelope = {
             "schema_version": self.schema_version,
             "entity_id": safe_entity,
             "turn_id": turn_id,
@@ -69,6 +71,7 @@ class EntityPresentationRuntime:
                 "tool_result_confirmed": bool(tool_result_confirmed and actions),
             },
         }
+        return self.validate(envelope)
 
     def degrade(
         self, envelope: dict[str, Any], *, audio_available: bool = True,
@@ -97,6 +100,26 @@ class EntityPresentationRuntime:
         if "text" not in result["modality"]:
             result["modality"].insert(0, "text")
         return result
+
+    def transition(self, envelope: dict[str, Any], target_state: str) -> dict[str, Any]:
+        """Apply a host-owned presentation state transition; never imply task completion."""
+        current = self.validate(envelope)
+        transitions = {
+            "idle": {"listening", "thinking", "offline"},
+            "listening": {"thinking", "paused", "warning", "error", "offline", "idle"},
+            "thinking": {"speaking", "tool_active", "warning", "error", "paused", "offline"},
+            "speaking": {"idle", "warning", "error", "paused", "offline"},
+            "tool_active": {"thinking", "warning", "error", "paused", "offline"},
+            "success": {"idle"},
+            "warning": {"thinking", "speaking", "paused", "offline", "idle"},
+            "error": {"idle", "thinking", "offline"},
+            "paused": {"idle", "listening", "thinking", "offline"},
+            "offline": {"idle"},
+        }
+        if target_state not in ENTITY_STATES or target_state not in transitions[current["state"]]:
+            raise EntityEnvelopeError(f"invalid presentation state transition: {current['state']} -> {target_state}")
+        result = {**current, "state": target_state}
+        return self.validate(result)
 
     def validate(self, envelope: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(envelope, dict):
