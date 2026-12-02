@@ -17,10 +17,11 @@
 | WP-011 | P1 | READY | Unified SAEQE vertical slice | WP-004; contracts; privacy gates | One user/workspace, one agent persona, one model adapter, one internal task capability, scoped memory, policy gate and auditable session |
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 | WP-013 | P1 | BLOCKED | NEXUS source inventory and migration ledger | Authoritative source repository URL/access | Locate all repos/branches/assets/dependencies/licenses/data stores; classify adopt/adapt/replace/archive/reject with provenance |
-| WP-014 | P1 | IN PROGRESS | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | SQLite store, schema validation, authorized CRUD/search/export/delete, audit and context packet; CI must pass; production identity integration remains separate |
+| WP-014 | P1 | VERIFIED | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887; CI #46848902618 passed (10 unit tests, 82 local links, 11 SVG, 2 schemas). Production identity integration remains separate |
 
 ## Verified delivery evidence
-- Memory & Continuity implementation branch: schema v1.0, SQLite store, scope-bound operations, context packet assembly, unit tests and CI quality workflow are in the current PR; status remains IN PROGRESS until CI passes and review is complete.
+- PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887: Memory & Continuity schema v1.0, SQLite store, exact-scope operations, context packet assembly and tests.
+- GitHub Actions run #46848902618 passed: 10 Python tests; 60 Markdown files / 82 local links; 11 SVG files; 2 JSON Schemas.
 - PR #2: lightning entity identity system.
 - PR #3: project control, task register, asset manifest and CI.
 - PR #4: verified M0 progress and evidence.
@@ -42,13 +43,12 @@
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
 
 ## Next execution order
-1. Complete WP-014 CI and review; reconcile any failures before merge.
-2. Add authenticated API/authorization adapter; never accept caller-supplied grants as identity proof.
-3. Implement context-packet persistence, task-resumption state and correction/supersession flows.
+1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
+2. Add authenticated Core authorization and HTTP API; never accept caller-supplied grants as identity proof.
+3. Persist context packets and task-resumption state; implement correction/supersession workflows.
 4. Define retention, encryption, backup/restore and backup-aware deletion semantics.
-5. Build the unified SAEQE vertical slice (WP-011) around one user/workspace and one provider adapter.
-6. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
-7. Validate one customer segment and establish release criteria.
+5. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
+6. Validate one customer segment and establish release criteria.
 
 ## Completion evidence
 For every item moved to DONE, record merge commit, test run URL or explicit manual evidence. Do not infer completion from an issue being closed or a branch existing.
