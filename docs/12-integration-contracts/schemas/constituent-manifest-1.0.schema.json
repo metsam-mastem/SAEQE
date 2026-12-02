@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saeqe.dev/contracts/constituent-manifest-1.0.schema.json",
+  "title": "SAEQE Constituent Repository Manifest v1.0",
+  "description": "Declares identity and governance metadata for an independently governed repository. A declaration is not runtime conformance evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "repository_id",
+    "display_name",
+    "canonical_uri",
+    "owner",
+    "domain",
+    "lifecycle",
+    "authority",
+    "data_classification",
+    "status"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0"
+    },
+    "repository_id": {
+      "type": "string",
+      "pattern": "^repo:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "canonical_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identifier"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "person",
+            "team",
+            "organization"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contact_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "lifecycle": {
+      "enum": [
+        "proposed",
+        "active",
+        "maintenance",
+        "deprecated",
+        "archived",
+        "unknown"
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_of_truth",
+        "release_authority"
+      ],
+      "properties": {
+        "source_of_truth": {
+          "const": "this_repository"
+        },
+        "release_authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "governance_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "data_classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "status": {
+      "enum": [
+        "declared",
+        "verified",
+        "suspended",
+        "retired"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^cap:.+/.+$"
+      },
+      "uniqueItems": true
+    },
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_at",
+        "recorded_by"
+      ],
+      "properties": {
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_snapshot": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
