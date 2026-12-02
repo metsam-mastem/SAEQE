@@ -66,6 +66,13 @@ class EncryptedBackupTests(unittest.TestCase):
         with self.assertRaises(BackupError):
             self.manager.verify_backup(outside)
 
+    def test_invalidate_all_removes_local_encrypted_snapshots(self):
+        first = self.manager.create_backup()
+        second = self.manager.create_backup()
+        removed = self.manager.invalidate_all()
+        self.assertEqual(set(removed), {Path(first.path).name, Path(second.path).name})
+        self.assertEqual(list(self.backups.glob("*.sqlite3.aesgcm")), [])
+
     def test_backup_artifact_has_checksum_and_restrictive_permissions(self):
         artifact = self.manager.create_backup()
         self.assertEqual(len(artifact.encrypted_sha256), 64)
