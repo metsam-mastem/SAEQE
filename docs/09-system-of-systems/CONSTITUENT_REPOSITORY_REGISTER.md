@@ -1,7 +1,7 @@
 # Constituent Repository Register — Initial Discovery Snapshot
 
 **Document ID:** SAEQE-DOC-REG-0001  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Status:** INITIAL DISCOVERY — README-LEVEL CONTENT AUDIT  
 **Snapshot date:** 2026-12-02  
 **Source:** Connected GitHub account repository listing, repository metadata and selected README/root inspections
@@ -26,9 +26,9 @@ A README-level inspection is not a full code, license, CI, branch, issue, releas
 | RISMAAAN | Public | Empty repository response | EMPTY / NO CONTENT AT INSPECTION |
 | SAEQE | Public | README, charter, architecture, naming standard and governance inspected | Selected System-of-Systems integration host and Human–AI continuity platform |
 | KAAVAAK- | Public | Empty repository response | EMPTY / NO CONTENT AT INSPECTION |
-| KAAVAAK | Public | English/Persian README, catalogue and governance directories inspected | Aerospace & Aviation Knowledge Atlas; domain-specific standards/source reference system |
-| HAA-D-3 | Public | README and repository structure inspected | Neural Odyssey; interdisciplinary research, mathematical models and reproducible creative/scientific production |
-| SHEED | Public | Empty repository response | EMPTY / NO CONTENT AT INSPECTION |
+| KAAVAAK | Public | English/Persian README, catalogue, governance, source-scouting workflow and discovery queue inspected; PR #1 merged | KAAVAAK (کاوک), small explorer/scout; Aerospace & Aviation Knowledge Atlas and authoritative-source discovery system |
+| HAA-D-3 | Public | README, domain docs and repository structure inspected; incident-learning realignment PR #22 pending CI/merge | Owner-directed target: accident and incident learning; existing Neural Odyssey implementation preserved as legacy until migration is validated |
+| SHEED | Public | README, charter, CONOPS, architecture, assurance and roadmap merged in PR #1 | Illumination system: sunlight, radiance, explanation, visualisation and insight; documentation foundation only, runtime NOT IMPLEMENTED |
 | SssssssskiLLL | Public | README and docs/research/sources structure inspected | Repository Intelligence Archive; comparative upstream source and evidence research |
 | RaYa | Public | Empty repository response | EMPTY / NO CONTENT AT INSPECTION |
 | STD | Public | README inspected | Studio & Technical Direction; local-first media and technical production workbench |
@@ -48,7 +48,7 @@ A README-level inspection is not a full code, license, CI, branch, issue, releas
 
 ### Knowledge, semantics and standards
 - EKTA — general engineering knowledge and methods.
-- KAAVAAK — aerospace/aviation domain taxonomy, standards and official source registry.
+- KAAVAAK — aerospace/aviation knowledge atlas plus source-scouting and official-source qualification workflow.
 - GTC — device, component and repair knowledge.
 - CORE-ON — independent religious-text research domain with stricter source and editorial controls.
 - Repository 4 / SSG — symbolic knowledge graph and visual projection/reconstruction model.
