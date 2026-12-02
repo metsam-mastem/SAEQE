@@ -63,6 +63,23 @@ class NexusRuntimeTests(unittest.TestCase):
         session = self.runtime.sessions.get_session(mission["session_id"], allowed_scopes={("project", "P-1")})
         self.assertEqual(session["state"], "completed")
 
+    def test_missing_linked_session_rolls_back_mission_transition(self):
+        mission = self.create_mission()
+        mission = self.runtime.transition_mission(self.principal, mission["mission_id"],
+                                                 expected_version=1, target_state="proposed")
+        mission = self.runtime.transition_mission(self.principal, mission["mission_id"],
+                                                 expected_version=2, target_state="authorized")
+        mission = self.runtime.transition_mission(self.principal, mission["mission_id"],
+                                                 expected_version=3, target_state="queued")
+        with self.runtime._connect() as db:
+            db.execute("DELETE FROM task_sessions WHERE session_id=?", (mission["session_id"],))
+        with self.assertRaises(MissionConflict):
+            self.runtime.transition_mission(self.principal, mission["mission_id"],
+                                            expected_version=4, target_state="running")
+        unchanged = self.runtime.get_mission(self.principal, mission["mission_id"])
+        self.assertEqual(unchanged["state"], "queued")
+        self.assertEqual(unchanged["version"], 4)
+
     def test_stale_mission_version_is_rejected(self):
         mission = self.create_mission()
         self.runtime.transition_mission(self.principal, mission["mission_id"], expected_version=1, target_state="proposed")
