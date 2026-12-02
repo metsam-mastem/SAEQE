@@ -1,0 +1,19 @@
+{
+  "contract_version": "1.0",
+  "message_id": "msg-example-001",
+  "message_type": "task.submit",
+  "producer": "repo:example/source-system",
+  "consumer": "repo:example/target-system",
+  "occurred_at": "2026-12-02T00:00:00Z",
+  "correlation_id": "corr-example-001",
+  "classification": "public",
+  "policy_context": {
+    "purpose": "synthetic contract illustration",
+    "retention_class": "ephemeral"
+  },
+  "payload": {
+    "task_type": "catalog.lookup",
+    "query": "example only"
+  },
+  "evidence_refs": []
+}
