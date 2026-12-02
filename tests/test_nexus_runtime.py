@@ -107,6 +107,29 @@ class NexusRuntimeTests(unittest.TestCase):
         with self.assertRaises(CapabilityDenied):
             runtime.execute_memory_search(self.principal, mission["mission_id"], query="x")
 
+    def test_model_adapter_drafts_plan_without_executing_tools(self):
+        class FakeModel:
+            def complete(self, messages, *, max_tokens=1024, temperature=0.2):
+                self.messages = messages
+                return "1. Search authorized context. 2. Summarize evidence."
+        model = FakeModel()
+        runtime = NexusRuntime(self.db, scope_authorizer=self.authorizer,
+                               memory_service=self.memory, model_adapter=model)
+        runtime.initialize()
+        runtime.register_agent(self.principal, agent_id="agent-plan", scope=("project", "P-1"),
+                               display_name="Planner", persona={"role": "planner"})
+        mission = runtime.create_mission(self.principal, mission_id="mission-plan", agent_id="agent-plan",
+                                         scope=("project", "P-1"), objective="Plan a context review",
+                                         capabilities=["memory.search"])
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=1,
+                                             target_state="proposed")
+        mission = runtime.transition_mission(self.principal, mission["mission_id"], expected_version=2,
+                                             target_state="authorized")
+        result = runtime.draft_mission_plan(self.principal, mission["mission_id"])
+        self.assertFalse(result["execution_performed"])
+        self.assertEqual(result["plan"], "1. Search authorized context. 2. Summarize evidence.")
+        self.assertEqual(model.messages[0]["role"], "system")
+
     def test_mission_events_are_auditable_and_content_minimized(self):
         mission = self.create_mission()
         events = self.runtime.mission_events(self.principal, mission["mission_id"])
