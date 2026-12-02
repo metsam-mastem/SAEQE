@@ -79,7 +79,7 @@ class EntityPresentationRuntimeTests(unittest.TestCase):
         self.assertEqual(active["state"], "tool_active")
         self.assertFalse(active["disclosure"]["tool_result_confirmed"])
         with self.assertRaises(EntityEnvelopeError):
-            self.runtime.transition(active, "success")
+            self.runtime.transition(active, "listening")
 
     def test_invalid_modality_shape_is_rejected(self):
         with self.assertRaises(EntityEnvelopeError):
