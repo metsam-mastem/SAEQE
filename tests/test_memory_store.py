@@ -127,5 +127,51 @@ class MemoryStoreTests(unittest.TestCase):
         self.store.put(record("MEM-G", "global", "USER-1"), allowed_scopes={("global", "USER-1")})
 
 
+
+class FakeScopeAuthorizer:
+    def __init__(self, grants):
+        self.grants = grants
+
+    def scopes_for(self, principal):
+        return self.grants.get(principal.subject_id, set())
+
+
+class MemoryServiceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.store = MemoryStore(Path(self.temp.name) / "memory.sqlite3")
+        self.store.initialize()
+        from saeqe_memory import MemoryPrincipal, MemoryService
+        self.MemoryPrincipal = MemoryPrincipal
+        self.service = MemoryService(
+            self.store,
+            FakeScopeAuthorizer({
+                "alice": {("project", "PRJ-1")},
+                "bob": {("project", "PRJ-2")},
+                "unscoped": set(),
+            }),
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_service_resolves_scope_grants_from_authenticated_principal(self):
+        principal = self.MemoryPrincipal(subject_id="alice")
+        self.service.put_record(principal, record("MEM-SVC", "project", "PRJ-1", "trusted scope"))
+        result = self.service.get_record(principal, "MEM-SVC")
+        self.assertEqual(result["statement"], "trusted scope")
+
+    def test_service_denies_other_principal_without_scope_access(self):
+        alice = self.MemoryPrincipal(subject_id="alice")
+        bob = self.MemoryPrincipal(subject_id="bob")
+        self.service.put_record(alice, record("MEM-SVC", "project", "PRJ-1", "private scope"))
+        with self.assertRaises(AccessDenied):
+            self.service.get_record(bob, "MEM-SVC")
+
+    def test_service_rejects_principal_without_any_scope_grant(self):
+        principal = self.MemoryPrincipal(subject_id="unscoped")
+        with self.assertRaises(AccessDenied):
+            self.service.search(principal, "anything")
+
 if __name__ == "__main__":
     unittest.main()
