@@ -147,6 +147,16 @@ class SQLiteBackupManager:
         except (OSError, sqlite3.Error) as exc:
             raise BackupError("restore failed") from exc
 
+    def invalidate_all(self) -> list[str]:
+        """Delete every encrypted snapshot in this configured directory."""
+        self.backup_directory.mkdir(parents=True, exist_ok=True)
+        removed: list[str] = []
+        for path in self.backup_directory.glob("*.sqlite3.aesgcm"):
+            if path.is_file() or path.is_symlink():
+                path.unlink()
+                removed.append(path.name)
+        return removed
+
     def _owned_backup_path(self, backup_path: str | Path) -> Path:
         root = self.backup_directory.resolve()
         path = Path(backup_path).resolve()
