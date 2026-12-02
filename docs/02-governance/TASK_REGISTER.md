@@ -17,12 +17,13 @@
 | WP-011 | P1 | READY | Unified SAEQE vertical slice | WP-004; contracts; privacy gates | One user/workspace, one agent persona, one model adapter, one internal task capability, scoped memory, policy gate and auditable session |
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 | WP-013 | P1 | BLOCKED | NEXUS source inventory and migration ledger | Authoritative source repository URL/access | Locate all repos/branches/assets/dependencies/licenses/data stores; classify adopt/adapt/replace/archive/reject with provenance |
-| WP-014 | P1 | VERIFIED | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887; PR #26 merged at 572cb85218d5899f7f29e15254531ed995746f29; CI #46849369730 passed (13 tests, 85 links, 11 SVG, 2 schemas). Production identity integration remains separate |
+| WP-014 | P1 | VERIFIED | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | PR #24 / #26 / #28 merged; latest PR #28 merge 08741d22e88c4ae1890f5441c771ea906af2c2d3; CI #46849747930 passed (16 tests, 85 links, 11 SVG, 2 schemas). Production login/token verification and HTTP API remain separate |
 
 ## Verified delivery evidence
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887: Memory & Continuity schema v1.0, SQLite store, exact-scope operations and initial context packet assembly.
 - PR #26 merged at 572cb85218d5899f7f29e15254531ed995746f29: persistent context packets, packet invalidation and atomic supersession.
-- GitHub Actions run #46849369730 passed: 13 Python tests; 60 Markdown files / 85 local links; 11 SVG files; 2 JSON Schemas.
+- PR #28 merged at 08741d22e88c4ae1890f5441c771ea906af2c2d3: trusted-principal service facade and Core ScopeAuthorizer protocol.
+- GitHub Actions run #46849747930 passed: 16 Python tests; 60 Markdown files / 85 local links; 11 SVG files; 2 JSON Schemas.
 - PR #2: lightning entity identity system.
 - PR #3: project control, task register, asset manifest and CI.
 - PR #4: verified M0 progress and evidence.
@@ -45,7 +46,8 @@
 
 ## Next execution order
 1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Add authenticated Core authorization and HTTP API; never accept caller-supplied grants as identity proof.
+2. Implement the Core-backed ScopeAuthorizer and trusted login/token/session verification; never accept caller-supplied grants as identity proof.
+3. Implement authenticated HTTP API using MemoryService.
 3. Persist context packets and task-resumption state; implement correction/supersession workflows.
 4. Define retention, encryption, backup/restore and backup-aware deletion semantics.
 5. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
