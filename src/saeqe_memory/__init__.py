@@ -7,10 +7,11 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
-from typing import Any, Iterable
+from typing import Any, Iterable, Protocol
 
 
 class MemoryErrorBase(Exception):
@@ -382,3 +383,60 @@ class MemoryStore:
         with self._connect() as db:
             rows = db.execute("SELECT record_id, scope_kind, scope_id, actor_id, action, occurred_at FROM memory_audit ORDER BY event_id").fetchall()
         return [dict(row) for row in rows]
+
+
+@dataclass(frozen=True)
+class MemoryPrincipal:
+    """Authenticated subject supplied by a trusted host; never deserialize from request data."""
+    subject_id: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.subject_id, str) or not self.subject_id.strip():
+            raise ValidationError("principal subject_id must be non-empty")
+
+
+class ScopeAuthorizer(Protocol):
+    """Host/Core adapter that resolves exact grants for an authenticated principal."""
+
+    def scopes_for(self, principal: MemoryPrincipal) -> Iterable[tuple[str, str]]:
+        ...
+
+
+class MemoryService:
+    """Application boundary that resolves grants; callers never pass scope sets directly."""
+
+    def __init__(self, store: MemoryStore, authorizer: ScopeAuthorizer):
+        self.store = store
+        self.authorizer = authorizer
+
+    def _grants(self, principal: MemoryPrincipal) -> set[tuple[str, str]]:
+        if not isinstance(principal, MemoryPrincipal):
+            raise AccessDenied("trusted authenticated principal required")
+        grants = set(self.authorizer.scopes_for(principal))
+        if not grants:
+            raise AccessDenied("principal has no memory scope grants")
+        return grants
+
+    def put_record(self, principal: MemoryPrincipal, record: dict[str, Any]) -> None:
+        self.store.put(record, allowed_scopes=self._grants(principal), actor_id=principal.subject_id)
+
+    def get_record(self, principal: MemoryPrincipal, record_id: str) -> dict[str, Any]:
+        return self.store.get(record_id, allowed_scopes=self._grants(principal))
+
+    def search(self, principal: MemoryPrincipal, query: str, *, limit: int = 20) -> list[dict[str, Any]]:
+        return self.store.search(query, allowed_scopes=self._grants(principal), limit=limit)
+
+    def export(self, principal: MemoryPrincipal) -> list[dict[str, Any]]:
+        return self.store.export_records(allowed_scopes=self._grants(principal))
+
+    def delete_record(self, principal: MemoryPrincipal, record_id: str) -> None:
+        self.store.delete(record_id, allowed_scopes=self._grants(principal), actor_id=principal.subject_id)
+
+    def create_context_packet(self, principal: MemoryPrincipal, *, next_action: str, limit: int = 50) -> dict[str, Any]:
+        return self.store.create_context_packet(allowed_scopes=self._grants(principal), next_action=next_action, limit=limit)
+
+    def get_context_packet(self, principal: MemoryPrincipal, packet_id: str) -> dict[str, Any]:
+        return self.store.get_context_packet(packet_id, allowed_scopes=self._grants(principal))
+
+    def supersede(self, principal: MemoryPrincipal, old_record_id: str, new_record: dict[str, Any]) -> dict[str, Any]:
+        return self.store.supersede(old_record_id, new_record, allowed_scopes=self._grants(principal), actor_id=principal.subject_id)
