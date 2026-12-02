@@ -1,0 +1,99 @@
+{
+  "registry_id": "SAEQE-REG-REPOSITORY-ROLES-0001",
+  "version": "1.0.0",
+  "status": "INITIAL_DISCOVERY_SNAPSHOT",
+  "owner": "SAEQE System-of-Systems Governance",
+  "repositories": [
+    {
+      "slug": "SAEQE",
+      "role": "system-of-systems-host-and-lightning-continuity-platform",
+      "status": "CONFIRMED_HOST"
+    },
+    {
+      "slug": "EKTA",
+      "role": "general-engineering-knowledge-atlas",
+      "status": "CONFIRMED_ROLE"
+    },
+    {
+      "slug": "KAAVAAK",
+      "role": "aviation-aerospace-knowledge-atlas-and-scouting",
+      "status": "CONFIRMED_ROLE"
+    },
+    {
+      "slug": "4",
+      "role": "symbolic-systems-grammar-and-knowledge-graph",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "Project-Harvester-",
+      "role": "source-discovery-and-intake",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "SssssssskiLLL",
+      "role": "repository-intelligence-and-source-research",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "GTC",
+      "role": "device-component-and-repair-knowledge",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "CORE-ON",
+      "role": "bounded-source-grounded-research-library",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "Dev-Factory-",
+      "role": "local-first-software-development-factory",
+      "status": "PRELIMINARY_PRIVATE"
+    },
+    {
+      "slug": "1",
+      "role": "sovereign-workbench-ugi-and-os",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "JARYAN",
+      "role": "flow-orchestration-workbench-concept",
+      "status": "UNVERIFIED_REPOSITORY"
+    },
+    {
+      "slug": "SHEED",
+      "role": "illumination-visualisation-and-insight",
+      "status": "RESERVED_NOT_IMPLEMENTED"
+    },
+    {
+      "slug": "HAA-D-3",
+      "role": "accident-incident-investigation-and-learning",
+      "status": "OWNER_DIRECTED_MAPPING_LEGACY_CONTENT_REVIEW_REQUIRED"
+    },
+    {
+      "slug": "Atomic-Z-Customi-Z",
+      "role": "android-first-3d-vehicle-customisation",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "3DCAP",
+      "role": "offline-first-3d-capture-and-spatial-data",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "STD",
+      "role": "studio-and-technical-media-production",
+      "status": "PRELIMINARY"
+    },
+    {
+      "slug": "VINT",
+      "role": "media-reel-intelligence",
+      "status": "ROOT_ONLY_AUDIT_REQUIRED"
+    },
+    {
+      "slug": "HAD3",
+      "role": "candidate-alias-of-HAA-D-3",
+      "status": "UNKNOWN_ALIAS_NOT_A_VERIFIED_REPOSITORY"
+    }
+  ],
+  "boundary": "Each repository remains independently governed. This registry does not authorize source migration, shared databases or release coupling."
+}

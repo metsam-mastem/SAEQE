@@ -1,0 +1,105 @@
+{
+  "registry_id": "SAEQE-REG-SEMANTIC-LEXICON-0001",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "terms": [
+    {
+      "token": "JARYAN",
+      "persian": "جریان",
+      "gloss": "flow orchestration",
+      "status": "OWNER_DIRECTED",
+      "scope": "work and state orchestration"
+    },
+    {
+      "token": "RISMAN",
+      "persian": "ریسمان",
+      "gloss": "persistent continuity threadline",
+      "status": "OWNER_DIRECTED",
+      "scope": "cross-context continuity relation"
+    },
+    {
+      "token": "NAKH",
+      "persian": "نخ",
+      "gloss": "atomic thread relation",
+      "status": "OWNER_DIRECTED",
+      "scope": "minimal typed relation"
+    },
+    {
+      "token": "MADAR",
+      "persian": "مدار",
+      "gloss": "bounded circuit or subgraph",
+      "status": "OWNER_DIRECTED",
+      "scope": "bounded execution topology"
+    },
+    {
+      "token": "QATRE",
+      "persian": "قطره",
+      "gloss": "atomic knowledge or evidence item",
+      "status": "OWNER_DIRECTED",
+      "scope": "provenance-bearing record"
+    },
+    {
+      "token": "KOLAF",
+      "persian": "کلاف",
+      "gloss": "curated bundle of related threads and drops",
+      "status": "OWNER_DIRECTED",
+      "scope": "versioned knowledge bundle"
+    },
+    {
+      "token": "ZANJIREH",
+      "persian": "زنجیره",
+      "gloss": "ordered dependency or evidence chain",
+      "status": "OWNER_DIRECTED",
+      "scope": "ordered sequence"
+    },
+    {
+      "token": "MAKHZAN",
+      "persian": "مخزن",
+      "gloss": "governed repository or vault",
+      "status": "OWNER_DIRECTED",
+      "scope": "durable storage boundary"
+    },
+    {
+      "token": "MANBA",
+      "persian": "منبع",
+      "gloss": "source of evidence or data",
+      "status": "OWNER_DIRECTED",
+      "scope": "origin and provenance"
+    },
+    {
+      "token": "KAAVAAK",
+      "persian": "کاوک",
+      "gloss": "small explorer or scout",
+      "status": "OWNER_DIRECTED",
+      "scope": "discovery and reconnaissance"
+    },
+    {
+      "token": "SHEED",
+      "persian": "شید",
+      "gloss": "illumination and insight",
+      "status": "OWNER_DIRECTED",
+      "scope": "visualisation and explanation"
+    },
+    {
+      "token": "SAEQE",
+      "persian": "صاعقه",
+      "gloss": "lightning, rapid recall and continuity",
+      "status": "OWNER_DIRECTED",
+      "scope": "platform identity and memory metaphor"
+    },
+    {
+      "token": "HAA-D-3",
+      "persian": "حادثه",
+      "gloss": "accident and incident learning domain",
+      "status": "OWNER_DIRECTED_MAPPING",
+      "scope": "incident investigation and learning"
+    },
+    {
+      "token": "HAD3",
+      "persian": "حادثه",
+      "gloss": "candidate alias of HAA-D-3",
+      "status": "UNKNOWN_ALIAS",
+      "scope": "alias pending repository and identity verification"
+    }
+  ]
+}
