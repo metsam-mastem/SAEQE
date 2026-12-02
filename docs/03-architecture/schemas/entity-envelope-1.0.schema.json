@@ -1,44 +1,134 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://saeqe.example/schemas/entity-envelope-1.0.json",
+  "$id": "urn:saeqe:schema:entity-envelope:1.0",
   "title": "SAEQE Entity Runtime Envelope",
   "description": "Proposed validation contract. This schema does not implement a runtime or grant capabilities.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "entity_id", "turn_id", "state", "intensity", "modality", "content", "provenance", "disclosure"],
+  "required": [
+    "schema_version",
+    "entity_id",
+    "turn_id",
+    "state",
+    "intensity",
+    "modality",
+    "content",
+    "provenance",
+    "disclosure"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0" },
-    "entity_id": { "type": "string", "enum": ["volt", "arc", "tempest", "echo", "system"] },
-    "turn_id": { "type": "string", "minLength": 1, "maxLength": 256 },
-    "state": { "type": "string", "enum": ["idle", "listening", "thinking", "speaking", "tool_active", "success", "warning", "error", "paused", "offline"] },
-    "intensity": { "type": "number", "minimum": 0, "maximum": 1 },
-    "modality": { "type": "array", "uniqueItems": true, "items": { "type": "string", "enum": ["text", "audio", "visual"] } },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entity_id": {
+      "type": "string",
+      "enum": [
+        "volt",
+        "arc",
+        "tempest",
+        "echo",
+        "system"
+      ]
+    },
+    "turn_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "listening",
+        "thinking",
+        "speaking",
+        "tool_active",
+        "success",
+        "warning",
+        "error",
+        "paused",
+        "offline"
+      ]
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "modality": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "audio",
+          "visual"
+        ]
+      }
+    },
     "content": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["text"],
+      "required": [
+        "text"
+      ],
       "properties": {
-        "text": { "type": "string" },
-        "audio_preset_id": { "type": ["string", "null"] },
-        "visual_state_id": { "type": ["string", "null"] }
+        "text": {
+          "type": "string"
+        },
+        "audio_preset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visual_state_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_ids", "tool_action_ids"],
+      "required": [
+        "source_ids",
+        "tool_action_ids"
+      ],
       "properties": {
-        "source_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-        "tool_action_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "tool_action_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
       }
     },
     "disclosure": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["audio_generated", "tool_result_confirmed"],
+      "required": [
+        "audio_generated",
+        "tool_result_confirmed"
+      ],
       "properties": {
-        "audio_generated": { "type": "boolean" },
-        "tool_result_confirmed": { "type": "boolean" }
+        "audio_generated": {
+          "type": "boolean"
+        },
+        "tool_result_confirmed": {
+          "type": "boolean"
+        }
       }
     }
   }
