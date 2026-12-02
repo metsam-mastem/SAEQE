@@ -132,7 +132,12 @@ class EntityPresentationRuntime:
             raise EntityEnvelopeError("envelope fields do not match schema v1.0")
         if envelope["schema_version"] != self.schema_version:
             raise EntityEnvelopeError("unsupported schema version")
-        if envelope["entity_id"] not in ENTITY_IDS or envelope["state"] not in ENTITY_STATES:
+        if (
+            not isinstance(envelope["entity_id"], str)
+            or envelope["entity_id"] not in ENTITY_IDS
+            or not isinstance(envelope["state"], str)
+            or envelope["state"] not in ENTITY_STATES
+        ):
             raise EntityEnvelopeError("unknown entity or state")
         if not isinstance(envelope["intensity"], (int, float)) or isinstance(envelope["intensity"], bool) or not 0 <= envelope["intensity"] <= 1:
             raise EntityEnvelopeError("intensity is outside 0..1")
@@ -140,7 +145,10 @@ class EntityPresentationRuntime:
             raise EntityEnvelopeError("invalid turn_id")
         if not isinstance(envelope["modality"], list) or not envelope["modality"] or "text" not in envelope["modality"]:
             raise EntityEnvelopeError("text modality is mandatory")
-        if len(set(envelope["modality"])) != len(envelope["modality"]) or any(item not in MODALITIES for item in envelope["modality"]):
+        if (
+            any(not isinstance(item, str) or item not in MODALITIES for item in envelope["modality"])
+            or len(set(envelope["modality"])) != len(envelope["modality"])
+        ):
             raise EntityEnvelopeError("invalid modality list")
         content = envelope["content"]
         if not isinstance(content, dict) or set(content) != {"text", "audio_preset_id", "visual_state_id"} or not isinstance(content["text"], str):
