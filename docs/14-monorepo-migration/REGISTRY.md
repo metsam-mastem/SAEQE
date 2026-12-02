@@ -20,14 +20,14 @@
 | GTC | projects/gtc | non-zero repository size | INVENTORIED | Determine exact device/gadget knowledge scope |
 | 3DCAP | projects/3dcap | non-zero repository size | INVENTORIED | Preserve offline-first spatial capture scope |
 | CORE-ON | projects/core-on | non-zero repository size | INVENTORIED | Preserve Quran/research editorial integrity boundaries |
-| 2 | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
-| 3 | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
-| HTH | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
-| H2H | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
-| -JRYAN | TBD | current repository size 0 | BLOCKED | Empty; not authoritative JARYAN identity |
-| JRYAN | TBD | current repository size 0 | BLOCKED | Empty; not authoritative JARYAN identity |
-| RISMAAAN | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
-| KAAVAAK- | TBD | current repository size 0 | BLOCKED | Empty; not canonical KAAVAAK repository |
-| RaYa | TBD | current repository size 0 | BLOCKED | Empty; purpose not yet verified |
+| 2 | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
+| 3 | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
+| HTH | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
+| H2H | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
+| -JRYAN | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | not authoritative JARYAN identity; mirror collector now enumerates refs before classifying empty |
+| JRYAN | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | not authoritative JARYAN identity; mirror collector now enumerates refs before classifying empty |
+| RISMAAAN | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
+| KAAVAAK- | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | not canonical KAAVAAK repository; mirror collector now enumerates refs before classifying empty |
+| RaYa | TBD | prior inspection reported no default-branch content / repository size 0; all refs and branches still require verification | INVENTORIED | purpose not yet verified; mirror collector now enumerates refs before classifying empty |
 
 SAEQE itself remains the root repository and is not imported into a nested directory.
