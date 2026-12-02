@@ -21,14 +21,14 @@
 | WP-015 | P1 | READY | Core identity, scope authorization and authenticated Memory API | WP-014; host identity provider decision | Server-verified principal; Core-backed ScopeAuthorizer; authenticated endpoints; positive/negative cross-scope integration tests; no client-supplied grants |
 | WP-016 | P1 | READY | Session continuity and task-resumption runtime | WP-014; WP-015 | Versioned session state machine; persist task checkpoint and next action; resume after restart; source-linked packet; measurable resumption acceptance test |
 | WP-017 | P1 | READY | Production data lifecycle and privacy controls | WP-015; deployment topology decision | Encryption/key ownership; retention policy; backup/restore; export; deletion propagation across packets, backups, exports and indexes; auditable tests |
-| WP-018 | P1 | IN REVIEW | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Standards review and owner approval | PR #29; six controlled guides, package manifest schema/example, CI validator and root navigation; pending CI and review evidence before approval |
+| WP-018 | P1 | IN REVIEW | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Standards review and owner approval | PR #29; six controlled guides, package manifest schema/example, CI validator and root navigation; CI #46850459928 passed; owner ratification of the proposed standards baseline remains pending |
 
 ## Engineering standards delivery (PR #29)
 - Six controlled guides use lowercase kebab-case paths and unique SAEQE document IDs.
 - Added a package manifest JSON Schema and explicitly synthetic example.
 - Added CI checks for standards file naming, document ID uniqueness, schema validity and negative fixtures.
 - ASD-STE100 content is an original implementation handbook. The official dictionary and full normative text are not republished.
-- Status remains IN REVIEW until the pull request workflow and review gates pass.
+- GitHub Actions run #46850459928 passed all workflow steps. WP-018 remains IN REVIEW only for owner ratification of the proposed policy baseline.
 
 ## Verified delivery evidence
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887: Memory & Continuity schema v1.0, SQLite store, exact-scope operations and initial context packet assembly.

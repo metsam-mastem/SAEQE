@@ -26,7 +26,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #28 — add MemoryPrincipal, ScopeAuthorizer protocol and MemoryService application boundary; merge 08741d22e88c4ae1890f5441c771ea906af2c2d3.
 
 ### Validation
-- Engineering standards PR #29: validation pending; do not claim package metadata or document-ID CI checks passed until its workflow run succeeds.
+- Engineering standards PR #29 passed GitHub Actions run #46850459928: memory unit tests, Markdown links, SVG XML, existing JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures all passed. Owner ratification of the proposed standards baseline remains pending.
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
 - Entity schema remains a proposed interface; entity runtime validation and integration tests remain outstanding.
