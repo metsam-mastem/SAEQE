@@ -22,11 +22,12 @@
 - Extended GitHub Actions to run unit tests, JSON Schema format/contract checks, Markdown local-link checks and SVG XML checks.
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887.
 - PR #26 merged at 572cb85218d5899f7f29e15254531ed995746f29.
-- GitHub Actions run #46848902618 passed the initial slice (10 tests); run #46849369730 passed the expanded lifecycle slice (13 tests, 60 Markdown files / 85 local links, 11 SVG files and 2 JSON Schemas).
+- PR #28 merged at 08741d22e88c4ae1890f5441c771ea906af2c2d3; MemoryService now resolves exact scope grants through a Core ScopeAuthorizer adapter from a trusted principal.
+- GitHub Actions run #46848902618 passed the initial slice (10 tests); run #46849369730 passed the lifecycle slice (13 tests); run #46849747930 passed the trusted-principal service boundary (16 tests, 60 Markdown files / 85 local links, 11 SVG files and 2 JSON Schemas).
 - Historical PR #19 is closed as superseded; its branch is retained for provenance.
 
 ## Explicit non-claims
-- No production HTTP API, identity provider, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
+- No production login/token verification, HTTP API, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
 - The SQLite library is a local demonstrator; allowed-scope grants must come from a trusted host authorization layer.
 - No vector or graph retrieval runtime; search is literal statement matching only.
 - No private chat exports, personal data or credentials imported into Git.
@@ -40,7 +41,7 @@
 
 ## Immediate next actions
 1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Implement trusted Core authorization and authenticated HTTP API boundary.
+2. Implement Core-backed ScopeAuthorizer plus login/token/session verification and authenticated HTTP API.
 3. Implement agent/session task-resumption state machine.
 4. Define encryption, retention, backup/restore and backup-aware deletion propagation before any sensitive-data pilot.
 5. Continue NEXUS migration inventory only when its authoritative source repository is identified.
