@@ -18,6 +18,9 @@
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 | WP-013 | P1 | BLOCKED | NEXUS source inventory and migration ledger | Authoritative source repository URL/access | Locate all repos/branches/assets/dependencies/licenses/data stores; classify adopt/adapt/replace/archive/reject with provenance |
 | WP-014 | P1 | VERIFIED | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | PR #24 / #26 / #28 merged; latest PR #28 merge 08741d22e88c4ae1890f5441c771ea906af2c2d3; CI #46849747930 passed (16 tests, 85 links, 11 SVG, 2 schemas). Production login/token verification and HTTP API remain separate |
+| WP-015 | P1 | READY | Core identity, scope authorization and authenticated Memory API | WP-014; host identity provider decision | Server-verified principal; Core-backed ScopeAuthorizer; authenticated endpoints; positive/negative cross-scope integration tests; no client-supplied grants |
+| WP-016 | P1 | READY | Session continuity and task-resumption runtime | WP-014; WP-015 | Versioned session state machine; persist task checkpoint and next action; resume after restart; source-linked packet; measurable resumption acceptance test |
+| WP-017 | P1 | READY | Production data lifecycle and privacy controls | WP-015; deployment topology decision | Encryption/key ownership; retention policy; backup/restore; export; deletion propagation across packets, backups, exports and indexes; auditable tests |
 
 ## Verified delivery evidence
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887: Memory & Continuity schema v1.0, SQLite store, exact-scope operations and initial context packet assembly.
