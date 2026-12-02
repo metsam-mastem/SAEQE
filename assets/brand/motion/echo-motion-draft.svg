@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="t d">
+<title id="t">ECHO resonant wavefront motion — draft</title><desc id="d">Slow recurring contours around a stable electrical channel. Reduced-motion mode is static; no flashes.</desc>
+<style>.pulse{animation:soft 5.5s ease-in-out infinite}@keyframes soft{0%,100%{opacity:.82}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}}</style>
+<g class="pulse" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M450 95v150l75 80-75 85v190l60 75-60 130" stroke="#65f0d0" stroke-width="24"/><path d="M350 150Q210 450 350 750M550 150q140 300 0 600M275 90Q70 450 275 810M625 90q205 360 0 720" stroke="#2fb7a2" stroke-width="11"/><path d="M450 95v150l75 80-75 85v190l60 75-60 130" stroke="#effffb" stroke-width="5"/></g></svg>
