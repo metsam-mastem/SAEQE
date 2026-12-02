@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://saeqe.dev/schemas/memory-record-1.0.schema.json",
+  "$id": "memory-record-1.0.schema.json",
   "title": "SAEQE Memory Record",
   "description": "Portable envelope for a scoped, typed SAEQE context or memory record. Proposed contract; not yet enforced by a runtime.",
   "type": "object",
