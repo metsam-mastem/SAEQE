@@ -1,7 +1,7 @@
 # SAEQE Data Model — MVP Draft
 
 **Document ID:** SAEQE-ENG-001  
-**Status:** PROPOSED — validate before implementation
+**Status:** PROPOSED — local Memory & Continuity slice implemented; production model remains open
 
 ## 1. Modeling principles
 - Stable identifiers; never use titles as primary keys.
@@ -44,18 +44,25 @@
 - content_hash
 - trust_notes
 
-### ContextItem
-- id
-- project_id
+### ContextItem (canonical envelope)
+- id / record_id (stable)
+- scope_kind (global / workspace / project / session / knowledge)
+- scope_id (exact owning identity)
 - source_id (nullable)
-- item_type
-- title
+- item_type / record_type
+- title / statement
 - body
 - epistemic_status
+- lifecycle_status
+- provenance[]
 - version
-- created_at
-- updated_at
+- created_at / updated_at
+- valid_from / valid_until (nullable)
+- confidence / limitations (optional)
 - supersedes_id (nullable)
+- generated lineage (optional)
+
+A MemoryRecord is a ContextItem selected for continuity use, not a duplicate canonical entity. The portable contract is the Memory Record JSON Schema v1.0. The current SQLite library persists this envelope and enforces exact scope grants at its service boundary.
 
 ### Decision
 - id
@@ -92,7 +99,7 @@
 
 ### AuditEvent
 - id
-- workspace_id
+- workspace_id / scope_kind / scope_id
 - actor_type
 - actor_id (nullable)
 - action
@@ -101,6 +108,8 @@
 - occurred_at
 - outcome
 - metadata (redacted; no secrets)
+
+The local memory slice records create/update/delete metadata without copying record content into the audit table.
 
 ## 3. Relationships
 - Workspace 1:N Project

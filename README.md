@@ -8,7 +8,7 @@
 SAEQE is the single chosen identity, product and platform for the integrated human–AI ecosystem. It unifies continuity, knowledge, agent/persona runtime, orchestration, tools, channels, execution and governance under one roadmap and control plane.
 
 > **Current milestone:** M0 — project foundation and integrated platform direction.  
-> **Implementation status:** architecture, documentation and concept assets; no production runtime is claimed.
+> **Implementation status:** architecture, documentation and concept assets; a local memory vertical slice is in development; no production runtime is claimed.
 
 ## Start here
 
@@ -97,6 +97,8 @@ Pull requests must meet the Project Control Center quality gates. GitHub Actions
 .
 ├── .github/
 ├── assets/
+├── src/
+├── tests/
 └── docs/
     ├── 01-foundation/
     ├── 02-governance/

@@ -17,9 +17,11 @@
 | WP-011 | P1 | READY | Unified SAEQE vertical slice | WP-004; contracts; privacy gates | One user/workspace, one agent persona, one model adapter, one internal task capability, scoped memory, policy gate and auditable session |
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 | WP-013 | P1 | BLOCKED | NEXUS source inventory and migration ledger | Authoritative source repository URL/access | Locate all repos/branches/assets/dependencies/licenses/data stores; classify adopt/adapt/replace/archive/reject with provenance |
-| WP-014 | P1 | IN REVIEW | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Standards review and owner approval | Six controlled documents; root navigation and changelog updated; review links, metadata and CI evidence before approval |
+| WP-014 | P1 | IN PROGRESS | SAEQE Memory & Continuity local vertical slice | ADR-004; schema; exact-scope security model | SQLite store, schema validation, authorized CRUD/search/export/delete, audit and context packet; CI must pass; production identity integration remains separate |
+| WP-015 | P1 | IN REVIEW | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Standards review and owner approval | Six controlled documents, root navigation and changelog updated; PR #25; CI and technical review evidence required before approval |
 
 ## Verified delivery evidence
+- Memory & Continuity implementation branch: schema v1.0, SQLite store, scope-bound operations, context packet assembly, unit tests and CI quality workflow are in the current PR; status remains IN PROGRESS until CI passes and review is complete.
 - PR #2: lightning entity identity system.
 - PR #3: project control, task register, asset manifest and CI.
 - PR #4: verified M0 progress and evidence.
@@ -33,23 +35,23 @@
 - PR #15 merged at b904c006eedd01d6dd9f9d39712824d260c71fcb: delivery register/context/roadmap synchronization.
 - PR #16 merged at 84c49b93a977322e082c821f03f20ba89a4bbc15: PR #15 and CI evidence synchronization.
 - PR #17 merged at 0be0ea36fbb96b39201b572a86761edb9acf7e11: owner-approved SAEQE unified identity and platform decision.
-- Quality runs #46832156912, #46832294264 and #46832472913 passed; latest main run #46832518810 succeeded.
+- PR #25: engineering standards library, open for review; commit 68af8d78ad9edc9e7686e6d91e6964046ddb8185.
+- Quality runs #46832156912, #46832294264 and #46832472913 passed; latest main run #46832518810 succeeded before PR #25.
 
 ## Active blockers and approvals
 - **WP-003 / Issue #7:** exact roster, names and roles await separate owner creative ratification. The lightning-only/non-human requirement and natural intelligible speech with electrical/thunder timbre are explicit.
 - **WP-004 / Issue #8:** strategic unification is approved. Historical PR #1 remains closed/unmerged; both divergent integration branches are preserved and must not be merged wholesale.
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
-- **WP-014:** standards content is on a focused review branch; do not mark approved or claim ASD-STE100 conformity until the review and evidence gates are complete.
+- **WP-015:** standards content is on PR #25; do not mark approved or claim ASD-STE100 conformity until review and evidence gates are complete.
 
 ## Next execution order
-1. Review and approve WP-014 standards documents; add automated metadata, identifier and package checks.
-2. Locate and inventory the authoritative NEXUS repository/source (WP-013).
-3. Produce a capability-by-capability migration ledger with provenance, license, privacy and security checks.
-4. Define/version contracts for identity, consent, agent/persona, sessions, memory, tool invocation, policy, approvals and audit.
-5. Implement schema validation and contract tests without granting persona identities tool permissions.
-6. Build the unified SAEQE vertical slice (WP-011).
-7. Complete creative ratification, voice evaluation and final visual exports.
-8. Validate one user segment and establish release criteria.
+1. Complete WP-015 review and CI; reconcile any failures before merge.
+2. Add authenticated API/authorization adapter for memory; never accept caller-supplied grants as identity proof.
+3. Implement context-packet persistence, task-resumption state and correction/supersession flows.
+4. Define retention, encryption, backup/restore and backup-aware deletion semantics.
+5. Build the unified SAEQE vertical slice (WP-011) around one user/workspace and one provider adapter.
+6. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
+7. Validate one customer segment and establish release criteria.
 
 ## Completion evidence
 For every item moved to DONE, record merge commit, test run URL or explicit manual evidence. Do not infer completion from an issue being closed or a branch existing.

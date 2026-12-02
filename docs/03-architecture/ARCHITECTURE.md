@@ -50,3 +50,10 @@ Security, privacy, availability, portability, explainability, retrieval quality,
 
 ## Unresolved engineering decisions
 Authentication, authorization model, encryption/key management, database, vector index, event model, sync/conflict resolution, connector protocol, model routing, evaluation datasets, backup/restore, and deployment topology.
+
+
+## Memory & Continuity implementation baseline
+
+SAEQE Memory & Continuity is a cross-domain capability owned by Core (identity/consent/scope grants), Knowledge (canonical ContextItems, provenance and retrieval), Agents (session references and task resumption), Governance (policy/audit/lifecycle) and Experience (inspection/correction/export controls). MKP is provenance only, not a separate product or database.
+
+The logical scopes are global, workspace, project, session and knowledge. They are authorization partitions, not independent stores. The portable contract is Memory Record JSON Schema v1.0. The current local Python implementation uses SQLite and exact-scope grants for CRUD, search, export, delete, audit metadata and context-packet assembly. It does not provide authentication, HTTP API, encryption, multi-user tenancy, sync or backup-aware deletion. See [SAEQE Memory & Continuity Architecture](SAEQE_MEMORY_CONTINUITY_ARCHITECTURE.md) and [SAEQE-ADR-004](../08-decisions/SAEQE-ADR-004-memory-continuity-integration.md).
