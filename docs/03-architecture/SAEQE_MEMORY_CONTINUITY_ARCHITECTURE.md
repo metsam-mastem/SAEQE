@@ -54,8 +54,10 @@ The initial Python package at src/saeqe_memory/ provides:
 - Explicit exact-scope grants on create, read, search, export and delete.
 - Immutable record ownership scope (moving scope requires a new record).
 - Active-record text search bounded to authorized scopes.
-- Content-minimized audit events for create/update/delete.
+- Content-minimized audit events for create/update/delete/supersede.
 - Authorized JSON-compatible record export.
+- Persistent context-packet snapshots with exact-scope read authorization.
+- Atomic record supersession with provenance links; invalidate stored snapshots when a source record is updated, superseded or deleted.
 
 This is a local library primitive only. It is not an HTTP service, identity provider, multi-tenant production database, encrypted vault, sync engine, vector search service or full retention/deletion orchestrator. Callers must obtain grants from a trusted authorization layer; this package does not authenticate users.
 
@@ -90,8 +92,8 @@ The future API may expose versioned operations for record create/read/search/cor
 | G2 Persistence | SQLite create/read/update/delete/export slice | IMPLEMENTED; CI pending |
 | G3 Authorization | Exact-scope positive/negative tests | IMPLEMENTED in local library; production identity integration pending |
 | G4 Retrieval | Authorized text search and source-visible results | BASIC SLICE IMPLEMENTED |
-| G5 Continuity | Context packet assembly and task resumption | NOT IMPLEMENTED |
-| G6 Lifecycle | Correction/supersession, backup-aware deletion and retention tests | PARTIAL / NOT IMPLEMENTED |
+| G5 Continuity | Persisted context packets, source membership and task handoff | LOCAL SLICE IMPLEMENTED; task-resumption state machine NOT IMPLEMENTED |
+| G6 Lifecycle | Correction/supersession, local packet invalidation, backup-aware deletion and retention tests | LOCAL SUPERSESSION / INVALIDATION IMPLEMENTED; backup-aware deletion NOT IMPLEMENTED |
 | G7 Pilot | User testing, retrieval quality, latency, cost and trust measures | NOT STARTED |
 
 ## 10. Known limitations
