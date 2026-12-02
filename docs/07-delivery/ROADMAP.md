@@ -13,11 +13,14 @@
 - [x] Synchronize README navigation, active context, changelog and decision log (PR #3 / #4 / #6 / #9).
 - [x] Add automated local-link and SVG validation; representative runs succeeded (#46767845292, #46768251612, #46768909901).
 - [x] Add proposed engineering naming standard (PR #5); technical dictionaries await ratification.
-- [x] Close stale PR #1 without merge; preserve branch history and create reconciliation issue #8.
+- [x] Close PR #1 unmerged; preserve both integration branches and update issue #8 with verified status.
 - [x] Add four individual editable SVG entity studies (PR #10).
+- [x] Add four 10-state SVG sheets and visual state specification (PR #13).
+- [x] Add proposed runtime contract and JSON Schema v1.0 (PR #13 / #14).
+- [x] Add voice proof-of-concept plan and evaluation gates (PR #13).
 - [ ] Reconcile the v2 integration branch and exact platform scope under issue #8.
 - [ ] Owner ratification of lightning roster, names, roles, visual and voice direction (issue #7).
-- [ ] Complete asset manifest and provenance for every published concept/export.
+- [ ] Complete asset manifest provenance and final exports for every published concept.
 
 **M0 exit gate:** no broken canonical links; automated quality check green; all active work has an ID, owner, priority, acceptance criteria and next action; open PRs/branches are merged, superseded, or blocked with a recorded reason.
 
@@ -56,11 +59,11 @@
 - [ ] Approve license, terms, support model, and release criteria.
 
 ## Parallel creative workstream (after owner approval)
-- [ ] Four entity state sheets and icon crops.
-- [ ] Motion/state library with reduced-motion variants.
-- [ ] Voice proof-of-concept and listening evaluation.
-- [ ] Entity runtime/state contract and disclosure policy.
-- [ ] Brand system, typography, UI theme, iconography, posters and exports.
+- [ ] Final icon crops and monochrome fallback.
+- [ ] Motion samples and reduced-motion exports.
+- [ ] Voice sample generation and listening evaluation.
+- [ ] Runtime schema validator and integration tests.
+- [ ] Final posters, typography, UI theme, asset provenance and release metadata.
 
 ## Work-in-progress policy
 Maintain one primary milestone and a small active work-in-progress limit. New ideas go to a backlog; they do not silently displace current acceptance criteria.

@@ -8,17 +8,21 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Proposed entity runtime contract v1.0 with state envelope, capability boundary, fallbacks and acceptance tests.
 - Entity visual state system covering ten shared states, motion/accessibility constraints and production deliverables.
 - Voice proof-of-concept plan with four provisional sound directions, signal-chain proposal, safety guardrails and evaluation gates.
+- JSON Schema draft 2020-12 for the proposed entity envelope v1.0.
 
 ### Merged
-- Prior merged PRs and validation history are recorded in the canonical Task Register and prior changelog entries.
+- PR #13 — visual state sheets, runtime contract and voice proof plan; 8bcd8b1b6ec4799322c6ab7e8bbd92b9f7bf970e.
+- PR #14 — entity envelope JSON Schema; 8776a6ce7d758bb557a1632cd2fd50125f6f0bd2.
 
 ### Validation
-- New state-sheet SVGs and Markdown links must pass the repository GitHub Actions workflow before merge.
+- Run #46832156912 passed: Markdown local links and SVG XML.
+- Run #46832294264 passed: Markdown local links and SVG XML.
+- The schema is a proposed interface; runtime validation and integration tests remain unimplemented.
 
 ### Outstanding
 - Owner ratification of the proposed lightning roster and creative canon.
-- Reconcile SAEQE–NEXUS platform decision and branch history under issue #8 after fresh status verification.
-- Complete final icon/poster exports, motion samples, voice renders, schema implementation and asset metadata.
+- Reconcile SAEQE–NEXUS platform decision and branch history under issue #8; PR #1 is closed unmerged and historical branches remain.
+- Complete final icon/poster exports, motion samples, voice renders, schema validator and asset metadata.
 - Product discovery, customer evidence and first vertical-slice implementation.
 
 ### Notes
