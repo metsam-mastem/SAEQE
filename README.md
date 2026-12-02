@@ -18,44 +18,49 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 5. [Roadmap](docs/07-delivery/ROADMAP.md)
 6. [Decision Log](docs/01-foundation/DECISION_LOG.md)
 7. [SAEQE-ADR-001 — Unified Identity & Platform](docs/08-decisions/SAEQE-ADR-001-unified-identity-platform.md)
-8. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)
-9. [Engineering Naming Standard — proposed](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
-10. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
-11. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
-12. [Lightning Entity Identity System](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
-13. [Character Catalog](docs/04-brand/CHARACTER_CATALOG.md)
-14. [Voice and Thunder Sound Design](docs/04-brand/VOICE_SOUND_DESIGN.md)
-15. [Entity Visual State System](docs/04-brand/ENTITY_STATE_SYSTEM.md)
-16. [Voice Proof of Concept](docs/04-brand/VOICE_PROOF_OF_CONCEPT.md)
-17. [Entity Runtime Contract v1.0](docs/03-architecture/ENTITY_RUNTIME_CONTRACT.md)
-18. [Entity Envelope JSON Schema v1.0](docs/03-architecture/schemas/entity-envelope-1.0.schema.json)
-19. [Brand Asset Manifest](docs/04-brand/ASSET_MANIFEST.md)
-20. [Lightning Entity Atlas — SVG](assets/brand/characters/saeqe-lightning-atlas.svg)
-21. [World Poster — SVG](assets/brand/posters/saeqe-lightning-world-poster.svg)
-22. [Governance Policy](docs/01-foundation/GOVERNANCE.md)
-23. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
-24. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
-25. [Data Model](docs/03-architecture/DATA_MODEL.md)
-26. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
-27. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
-28. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
-29. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
-30. [Business Model](docs/05-business/BUSINESS_MODEL.md)
-31. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
-32. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
-33. [Glossary](docs/06-knowledge/GLOSSARY.md)
-34. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
-35. [AI Agent Instructions](AGENTS.md)
-36. [Contribution Guide](CONTRIBUTING.md)
+8. [SAEQE-ADR-002 — Memory & Continuity Integration](docs/08-decisions/SAEQE-ADR-002-mkp-memory-continuity-integration.md)
+9. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)
+10. [SAEQE Memory & Continuity Architecture](docs/03-architecture/SAEQE_MEMORY_CONTINUITY_ARCHITECTURE.md)
+11. [Memory Record JSON Schema v1.0 — proposed](docs/03-architecture/schemas/memory-record-1.0.schema.json)
+12. [Engineering Naming Standard — proposed](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
+13. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
+14. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
+15. [Lightning Entity Identity System](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
+16. [Character Catalog](docs/04-brand/CHARACTER_CATALOG.md)
+17. [Voice and Thunder Sound Design](docs/04-brand/VOICE_SOUND_DESIGN.md)
+18. [Entity Visual State System](docs/04-brand/ENTITY_STATE_SYSTEM.md)
+19. [Voice Proof of Concept](docs/04-brand/VOICE_PROOF_OF_CONCEPT.md)
+20. [Entity Runtime Contract v1.0](docs/03-architecture/ENTITY_RUNTIME_CONTRACT.md)
+21. [Entity Envelope JSON Schema v1.0](docs/03-architecture/schemas/entity-envelope-1.0.schema.json)
+22. [Brand Asset Manifest](docs/04-brand/ASSET_MANIFEST.md)
+23. [Lightning Entity Atlas — SVG](assets/brand/characters/saeqe-lightning-atlas.svg)
+24. [World Poster — SVG](assets/brand/posters/saeqe-lightning-world-poster.svg)
+25. [Governance Policy](docs/01-foundation/GOVERNANCE.md)
+26. [Context Continuity Protocol](docs/02-governance/CONTEXT_CONTINUITY_PROTOCOL.md)
+27. [Product Requirements](docs/03-architecture/PRODUCT_REQUIREMENTS_v0.1.md)
+28. [Data Model](docs/03-architecture/DATA_MODEL.md)
+29. [API Contracts](docs/03-architecture/API_CONTRACTS.md)
+30. [Security and Privacy Threat Model](docs/03-architecture/SECURITY_PRIVACY_THREAT_MODEL.md)
+31. [Brand Strategy](docs/04-brand/BRAND_STRATEGY.md)
+32. [Design System](docs/04-brand/DESIGN_SYSTEM.md)
+33. [Business Model](docs/05-business/BUSINESS_MODEL.md)
+34. [Research and Validation Plan](docs/05-business/RESEARCH_AND_VALIDATION_PLAN.md)
+35. [Knowledge Model](docs/06-knowledge/KNOWLEDGE_MODEL.md)
+36. [Glossary](docs/06-knowledge/GLOSSARY.md)
+37. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
+38. [AI Agent Instructions](AGENTS.md)
+39. [Contribution Guide](CONTRIBUTING.md)
 
 ## Unified product domains
 
-- **SAEQE Core:** human identity, workspaces, projects, consent, canonical context and memory.
-- **SAEQE Knowledge:** ingestion, retrieval, provenance, knowledge graph, correction, export and deletion.
-- **SAEQE Agents:** agent/persona identity, sessions, interaction state and bounded execution (capabilities previously explored under NEXUS).
+- **SAEQE Core:** human identity, workspaces, projects, consent, canonical context and user-controlled global memory.
+- **SAEQE Knowledge:** ingestion, typed context/memory records, retrieval, provenance, knowledge graph, correction, export and deletion.
+- **SAEQE Agents:** agent/persona identity, sessions, interaction state, context packets and bounded execution (capabilities previously explored under NEXUS).
 - **SAEQE Orchestration:** model/provider adapters, tools, plugins, workflows, budgets and capability registry.
-- **SAEQE Experience:** unified workspace, chat, task/timeline views and channel adapters.
-- **SAEQE Governance:** policy, approval, privacy, security, audit and data lifecycle.
+- **SAEQE Experience:** unified workspace, chat, task/timeline views and memory inspection/correction surfaces.
+- **SAEQE Governance:** policy, approval, privacy, security, audit, retention and data lifecycle.
+
+Memory & Continuity is a cross-domain capability, not a separate product or database. It uses four logical scopes (global, workspace/project, session, and knowledge/evidence) under shared provenance, policy and lifecycle controls. See [SAEQE-ADR-002](docs/08-decisions/SAEQE-ADR-002-mkp-memory-continuity-integration.md) and the [Memory & Continuity Architecture](docs/03-architecture/SAEQE_MEMORY_CONTINUITY_ARCHITECTURE.md).
 
 These are modular domains inside one SAEQE product—not separate brands or unrestricted shared databases. See [SAEQE-ADR-001](docs/08-decisions/SAEQE-ADR-001-unified-identity-platform.md).
 
@@ -67,6 +72,7 @@ All SAEQE characters are non-human lightning / thunderstorm / electrical-dischar
 
 - SAEQE is the sole chosen product identity and governance authority.
 - NEXUS is integrated as capability domains; historical NEXUS terminology is retained only for provenance and migration records.
+- MKP is design provenance for SAEQE Memory & Continuity, not a second product or repository.
 - Historical branches are not merged wholesale. Accepted capabilities are inventoried and ported through fresh, reviewable pull requests.
 - Integration does not authorize secrets, private chat exports, personal data or unlicensed assets in Git.
 - Preserve provenance, bounded contexts, least privilege, human approvals and audit.
