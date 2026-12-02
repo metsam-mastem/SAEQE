@@ -14,7 +14,8 @@
 - Task: actionable unit of work.
 - Risk: uncertain event with potential impact.
 - Experiment: test designed to reduce uncertainty.
-- Context packet: session handoff record.
+- Context packet: versioned session handoff record with source record IDs and next action.
+- Memory ContextItem: typed, scoped record selected for continuity retrieval; not a second canonical entity.
 - Asset: design, code, document, or media artifact.
 
 ## Required metadata (minimum)
@@ -22,7 +23,8 @@
 - Title
 - Object type
 - Project/workspace scope
-- Status / epistemic label
+- Exact scope kind and scope ID
+- Separate epistemic and lifecycle labels
 - Created and updated timestamps
 - Source/provenance
 - Owner or responsible actor where applicable
@@ -49,5 +51,8 @@
 - Cross-project relationships require explicit authorization.
 - Conflicting sources should be represented, not flattened into a fabricated consensus.
 
+## Memory & Continuity implementation baseline
+The portable contract is [Memory Record JSON Schema v1.0](../03-architecture/schemas/memory-record-1.0.schema.json). The local Python slice uses SQLite, exact-scope grants, provenance, active-record text search, export, delete, audit metadata and context-packet assembly. A memory record is a scoped ContextItem; do not create a second canonical record store.
+
 ## Future implementation
-Consider JSON Schema for portable records and a relational store for transactional integrity. A graph index may be added only if relationship queries justify its operational cost.
+Add authenticated Core authorization, API contracts, persistent context packets, source ingestion, correction/supersession workflows, retention, encryption, backup/restore and deletion propagation. A graph or vector index may be added only if measured evaluation justifies its operational cost.

@@ -47,8 +47,8 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 33. [Manifesto and Philosophy](docs/01-foundation/MANIFESTO.md)
 34. [AI Agent Instructions](AGENTS.md)
 35. [Contribution Guide](CONTRIBUTING.md)
-36. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
-37. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
+39. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
+40. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
 
 ## Unified product domains
 
