@@ -65,11 +65,11 @@
 - [ ] Validate policy, approval, audit and bounded agent capability enforcement.
 
 ## M3 — Unified MVP implementation
-- [ ] Implement authenticated memory API, import, metadata, search, context packet persistence and decision/task records.
-- [ ] Implement agent/persona registry and session state machine.
+- [x] Implement authenticated memory API, metadata/search/export and context packet persistence (PR #38; CI #108).\n- [x] Implement authenticated NEXUS agent/mission API and local app bootstrap (PR #46–#49; CI #124/#126/#130).\n- [ ] Add source ingestion/import and decision/task resource endpoints.
+- [x] Implement agent/persona registry, mission lifecycle and linked session state machine (PR #46/#47; CI #124).
 - [ ] Add audit trail, consent enforcement and user-controlled retention.
-- [ ] Add one model adapter and one optional provider/tool adapter.
-- [ ] Add automated tests and reproducible local setup.
+- [x] Add provider-neutral OpenAI-compatible model adapter interface and plan-drafting path (PR #46; CI #122).\n- [ ] Configure and validate an actual model provider and operational budget.
+- [x] Add automated tests and reproducible loopback local setup (PR #49; CI #130, 65 tests).\n- [ ] Complete hardened self-hosted packaging, monitoring, rate limits, backup policy and deployment/rollback drills.
 - [ ] Run usability tests with target users.
 
 ## M4 — Controlled pilot
