@@ -40,7 +40,7 @@ class MemoryAPITests(unittest.TestCase):
         store.initialize()
         self.service = MemoryService(store, VerifiedClaimsScopeAuthorizer())
         auth = HMACBearerAuthenticator(secret=SECRET, issuer="https://core.test", audience="saeqe-memory")
-        self.app = MemoryAPI(self.service, auth)
+        self.app = MemoryAPI(self.service, auth, max_body_bytes=512)
         self.authorization = "Bearer " + token()
 
     def tearDown(self):
