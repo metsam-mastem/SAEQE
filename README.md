@@ -53,7 +53,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 ## Unified product domains
 
 - **SAEQE Core:** human identity, workspaces, projects, consent, canonical context and memory.
-- **SAEQE Knowledge:** ingestion, retrieval, provenance, knowledge graph, correction, export and deletion.
+- **SAEQE Knowledge:** ingestion, typed ContextItems, Memory & Continuity, retrieval, provenance, knowledge graph, correction, export and deletion.
 - **SAEQE Agents:** agent/persona identity, sessions, interaction state and bounded execution.
 - **SAEQE Orchestration:** model/provider adapters, tools, plugins, workflows, budgets and capability registry.
 - **SAEQE Experience:** unified workspace, chat, task/timeline views and channel adapters.
@@ -88,7 +88,7 @@ All SAEQE characters are non-human lightning / thunderstorm / electrical-dischar
 
 ## Quality and delivery
 
-Pull requests must meet the Project Control Center quality gates. GitHub Actions validates local Markdown links and SVG XML. No task is DONE until its acceptance criteria and evidence are recorded in the Task Register.
+Pull requests must meet the Project Control Center quality gates. GitHub Actions runs the Python memory-store tests and validates local Markdown links, SVG XML and JSON Schema contracts. No task is DONE until its acceptance criteria and evidence are recorded in the Task Register.
 
 ## Repository map
 
