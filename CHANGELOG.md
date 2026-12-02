@@ -1,4 +1,8 @@
-# Changelog
+## Unreleased
+
+- Added safe entity-envelope-to-HTML rendering with fixed SVG asset allowlists, escaped text, live-region semantics and reduced-motion static fallback.
+- Hardened entity-envelope validation against malformed unhashable identity/state/modality values.
+- Added SVG accessibility, external-reference safety, reduced-motion and asset-manifest integrity gates.
 
 All notable project changes are recorded here. Release numbering remains provisional until a release policy is ratified.
 
