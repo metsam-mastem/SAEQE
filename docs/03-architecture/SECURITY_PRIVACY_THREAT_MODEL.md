@@ -29,6 +29,7 @@ Treat imported content and model outputs as untrusted input. Instructions found 
 | Global-memory overreach | User-level context silently exposed to every workspace | Require explicit global-scope grant; never inherit global access implicitly |
 | Scope-confusion / record relocation | Record moved across project boundaries without review | Make record owning scope immutable; create a derived record with provenance instead |
 | Context-packet over-collection | Handoff packet includes unrelated or unauthorized records | Build packets only from server-resolved authorized scopes; include source record IDs |
+| Stale context-packet snapshot | Updated or deleted memory persists in a saved local handoff | Invalidate local packet snapshots when source records are updated, superseded or deleted; separately cover exports/backups in production |
 | Audit-content leakage | Sensitive memory copied into audit logs | Store identifiers and action metadata only; never raw statement/body content |
 | Prompt injection in imported content | Agent performs unintended actions | Treat retrieved text as data; isolate instructions; no external actions in MVP |
 | Credential exposure | Account/provider compromise | Secret manager or environment injection; never commit secrets |
