@@ -93,27 +93,29 @@ class MemoryAPI:
                     return self._respond(start_response, "201 Created", {"mission": mission})
                 if path.startswith("/api/v1/missions/"):
                     parts = [unquote(part) for part in path.split("/") if part]
-                    if len(parts) >= 3:
-                        mission_id = parts[2]
-                        if method == "GET" and len(parts) == 3:
+                    if len(parts) >= 4:
+                        mission_id = parts[3]
+                        if method == "GET" and len(parts) == 4:
                             return self._respond(start_response, "200 OK", {"mission": self.nexus_runtime.get_mission(principal, mission_id)})
-                        if method == "GET" and len(parts) == 4 and parts[3] == "events":
+                        if method == "GET" and len(parts) == 5 and parts[4] == "events":
                             return self._respond(start_response, "200 OK", {"events": self.nexus_runtime.mission_events(principal, mission_id)})
-                        if method == "POST" and len(parts) == 4 and parts[3] == "transition":
+                        if method == "POST" and len(parts) == 5 and parts[4] == "transition":
                             payload = self._read_json(environ)
                             mission = self.nexus_runtime.transition_mission(
                                 principal, mission_id, expected_version=payload.get("expected_version"),
                                 target_state=payload.get("target_state"), approval_id=payload.get("approval_id"),
                             )
                             return self._respond(start_response, "200 OK", {"mission": mission})
-                        if method == "POST" and len(parts) == 4 and parts[3] == "plan":
+                        if method == "POST" and len(parts) == 5 and parts[4] == "plan":
                             self._read_json(environ)
                             plan = self.nexus_runtime.draft_mission_plan(principal, mission_id)
                             return self._respond(start_response, "200 OK", {"plan": plan})
-                        if method == "POST" and len(parts) == 6 and parts[3:5] == ["capabilities", "memory.search"]:
+                        if method == "POST" and len(parts) == 6 and parts[4:6] == ["capabilities", "memory.search"]:
                             payload = self._read_json(environ)
+                            if not isinstance(payload.get("query"), str) or not payload["query"].strip():
+                                return self._respond(start_response, "400 Bad Request", {"error": "query_required"})
                             result = self.nexus_runtime.execute_memory_search(
-                                principal, mission_id, query=payload.get("query"), limit=payload.get("limit", 10),
+                                principal, mission_id, query=payload["query"], limit=payload.get("limit", 10),
                             )
                             return self._respond(start_response, "200 OK", {"result": result})
             return self._respond(start_response, "404 Not Found", {"error": "not_found"})
