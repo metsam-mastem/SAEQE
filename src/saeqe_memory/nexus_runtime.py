@@ -209,6 +209,18 @@ class NexusRuntime:
         expected_version: int, target_state: str, approval_id: str | None = None,
     ) -> dict[str, Any]:
         grants = self._grants(principal)
+        session_targets = {
+            "running": "active", "paused": "paused", "blocked": "blocked",
+            "succeeded": "completed", "failed": "completed",
+            "cancelled": "completed", "expired": "completed",
+        }
+        session_transitions = {
+            "created": {"active", "blocked", "completed"},
+            "active": {"paused", "blocked", "completed"},
+            "paused": {"active", "blocked", "completed"},
+            "blocked": {"active", "paused", "completed"},
+            "completed": set(),
+        }
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT * FROM nexus_missions WHERE mission_id=?", (mission_id,)).fetchone()
@@ -229,26 +241,39 @@ class NexusRuntime:
                 if not self.approval_verifier(principal, approval_id, elevated):
                     raise CapabilityDenied("approval verifier rejected requested capabilities")
             now = _now()
+            session_target = session_targets.get(target_state)
+            if session_target:
+                session = db.execute(
+                    "SELECT * FROM task_sessions WHERE session_id=?", (row["session_id"],)
+                ).fetchone()
+                if session is None:
+                    raise MissionConflict("linked session is missing; mission transition rolled back")
+                if (session["scope_kind"], session["scope_id"]) != scope:
+                    raise MissionConflict("linked session scope does not match mission scope")
+                if session_target != session["state"]:
+                    if session_target not in session_transitions.get(session["state"], set()):
+                        raise MissionConflict(
+                            f"invalid linked session transition: {session['state']} -> {session_target}"
+                        )
+                    checkpoint = json.loads(session["checkpoint_json"])
+                    checkpoint.update({"mission_id": mission_id, "mission_state": target_state})
+                    updated = db.execute(
+                        """UPDATE task_sessions SET state=?, version=?, next_action=?,
+                           checkpoint_json=?, updated_at=? WHERE session_id=? AND version=?""",
+                        (session_target, session["version"] + 1, f"Mission {target_state}",
+                         json.dumps(checkpoint, sort_keys=True), now, row["session_id"], session["version"]),
+                    )
+                    if updated.rowcount != 1:
+                        raise MissionConflict("linked session changed; mission transition rolled back")
             version = expected_version + 1
-            db.execute(
+            updated = db.execute(
                 "UPDATE nexus_missions SET state=?, version=?, approval_id=?, updated_at=? WHERE mission_id=? AND version=?",
                 (target_state, version, approval_id or row["approval_id"], now, mission_id, expected_version),
             )
+            if updated.rowcount != 1:
+                raise MissionConflict("mission changed during transition")
             self._event(db, mission_id, "mission.state_changed",
                         {"from": current, "to": target_state, "version": version, "approval_id": approval_id})
-            session_id = row["session_id"]
-        # Session is persisted in the same SQLite file. Update it after mission transaction.
-        session_target = {"running": "active", "paused": "paused", "blocked": "blocked",
-                          "succeeded": "completed", "failed": "completed",
-                          "cancelled": "completed", "expired": "completed"}.get(target_state)
-        if session_target:
-            session = self.sessions.get_session(session_id, allowed_scopes=grants)
-            if session["state"] != session_target:
-                self.sessions.checkpoint(
-                    session_id, allowed_scopes=grants, expected_version=session["version"],
-                    state=session_target, next_action=f"Mission {target_state}",
-                    checkpoint={"mission_id": mission_id, "mission_state": target_state},
-                )
         return self.get_mission(principal, mission_id)
 
     def draft_mission_plan(self, principal: MemoryPrincipal, mission_id: str) -> dict[str, Any]:

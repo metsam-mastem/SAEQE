@@ -31,7 +31,7 @@
 - No production agent UI, channel adapter, messaging integration or webhook verification.
 - No general arbitrary tool execution, shell access, browser automation or unrestricted autonomy.
 - No deployed Core identity issuer or production approval service.
-- Mission row and session checkpoint updates are persisted in the same SQLite file but are not yet one atomic cross-table transaction; recovery/reconciliation tests are required before production.
+- Mission state and linked session checkpoint updates share one SQLite transaction; a missing or stale linked session rolls back the mission transition.
 - No model provider has been configured or production-tested by this repository change.
 - No self-hosted container/package, monitoring, rate limiting, backup policy or production runbook is included.
 
