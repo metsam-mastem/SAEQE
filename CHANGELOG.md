@@ -28,7 +28,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #29 — add engineering standards library, package manifest schema/example and CI validators; merge bde3665f7f1ec9bc2f898f85bed083ddccf37280.
 
 ### Validation
-- PR #31 adds the rule map and navigation; CI validation pending at this changelog baseline.
+- PR #31 merged at a261d3e89e9585a1166eac724ca6094387a234d9; GitHub Actions run #46851270887 passed all checks for the rule map and navigation.
 - Engineering standards PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280. Final-head GitHub Actions run #46850701009 passed: memory unit tests, Markdown links, SVG XML, JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures.
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.

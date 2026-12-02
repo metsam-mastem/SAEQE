@@ -31,7 +31,7 @@
 - Added a rule-by-rule learning aid covering all 53 writing rules and eight general recommendations in original paraphrase.
 - Added navigation from the Engineering Standards Library index.
 - Does not reproduce the normative dictionary, full official rule wording or official examples.
-- Status remains IN REVIEW until CI and expert review complete.
+- PR #31 merged at a261d3e89e9585a1166eac724ca6094387a234d9; CI #46851270887 passed. Independent technical and language review remains pending.
 
 ## Engineering standards delivery (PR #29)
 - Six controlled guides use lowercase kebab-case paths and unique SAEQE document IDs.

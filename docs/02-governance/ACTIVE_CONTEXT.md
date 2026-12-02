@@ -35,9 +35,9 @@
 - ASD content is original implementation guidance. The official dictionary and full normative text are not republished; no ASD endorsement or certification is claimed.
 
 ## ASD-STE100 knowledge companion
-- PR #31 adds an original rule-by-rule learning map for all 53 Issue 9 writing rules and eight general recommendations.
-- The map is a non-normative training aid. The official dictionary and full normative text remain with ASD.
-- CI and technical/language review are required before WP-019 can be marked verified.
+- PR #31 merged at a261d3e89e9585a1166eac724ca6094387a234d9; it adds an original rule-by-rule learning map for all 53 Issue 9 writing rules and eight general recommendations.
+- GitHub Actions run #46851270887 passed. The map is a non-normative training aid. The official dictionary and full normative text remain with ASD.
+- Independent technical and language review remains pending for WP-019.
 
 ## Semantic naming and knowledge architecture on canonical main
 - SAEQE-ADR-003 / DEC-0009 establish the owner-directed Persian–Latin–English lexicon: JARYAN/Flow, RISMAN/Threadline, NAKH/Thread, MADAR/Circuit, QATRE/atomic evidence, KOLAF/Skein, ZANJIREH/Chain, MAKHZAN/Repository, MANBA/Source, KAAVAAK/Scout, SHEED/Sunlight/Radiance and SAEQE/Lightning.
