@@ -34,7 +34,7 @@ A level is a classification aid, not a claim that the system has already impleme
 |---|---|---|---|
 | SAEQE | System-of-Systems host; lightning/continuity platform | L0 / L1 governance, integration, memory and orchestration | CONFIRMED as integration host; runtime not claimed |
 | EKTA | General engineering knowledge atlas | L1 specialist knowledge | CONFIRMED role from repository README |
-| KAAVAAK | Aviation/aerospace knowledge atlas and scout/source registry | L1 specialist knowledge + discovery | CONFIRMED repository exists; domain role confirmed |
+| KAAVAAK | Small explorer/scout; aerospace/aeronautics knowledge atlas and source discovery | L1 specialist knowledge + L2 discovery | Foundation and source-scouting workflow merged; runtime not claimed |
 | 4 | SSG — Symbolic Systems Grammar; graph-first semantic model | L1 knowledge/semantic infrastructure | Preliminary; integration contract required |
 | Project-Harvester- | Source discovery and archive intake | L1/L2 discovery | Preliminary; no automatic source trust |
 | SssssssskiLLL | Repository intelligence archive and comparative upstream research | L1 research/source intelligence | Preliminary; provenance required |
@@ -43,7 +43,7 @@ A level is a classification aid, not a claim that the system has already impleme
 | Dev-Factory- | Local-first software development factory | L1 execution infrastructure | Private repository; independent lifecycle |
 | 1 | SOVEREIGN Workbench: UGI and SOVEREIGN OS engines | L1 development/workbench | Keep engine boundaries and integration contract |
 | JARYAN | Flow/workbench concept for work orchestration | L1 flow/execution | Project/repository mapping UNVERIFIED in current inventory; JRYAN variants must not be conflated |
-| SHEED | Illumination, visualisation, explanation and insight | L1/L2 experience/observability | Semantic reservation only; repository was empty at last inspection |
+| SHEED | Sunlight/radiance, illumination, visualisation, explanation and insight | L1/L2 experience/observability | Foundation documentation merged; runtime NOT IMPLEMENTED |
 | HAA-D-3 | Accident/incident learning and causal investigation | L1 specialist safety/assurance knowledge | Owner-directed semantic mapping; legacy README label “Neural Odyssey” requires content reconciliation; acronym unknown |
 | HAD3 | Reserved alias/spelling for HAA-D-3 semantic family | Alias registry only | No distinct repository verified |
 | Atomic-Z-Customi-Z | Android-first 3D vehicle customisation workbench | L1 engineering/production | Independent product and release lifecycle |

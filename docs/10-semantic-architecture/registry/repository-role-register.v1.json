@@ -16,8 +16,8 @@
     },
     {
       "slug": "KAAVAAK",
-      "role": "aviation-aerospace-knowledge-atlas-and-scouting",
-      "status": "CONFIRMED_ROLE"
+      "role": "aerospace-aviation-knowledge-atlas-and-source-scout",
+      "status": "FOUNDATION_AND_SCOUTING_WORKFLOW_MERGED"
     },
     {
       "slug": "4",
@@ -61,8 +61,8 @@
     },
     {
       "slug": "SHEED",
-      "role": "illumination-visualisation-and-insight",
-      "status": "RESERVED_NOT_IMPLEMENTED"
+      "role": "sunlight-illumination-visualisation-and-insight-system",
+      "status": "FOUNDATION_DOCS_MERGED_RUNTIME_NOT_IMPLEMENTED"
     },
     {
       "slug": "HAA-D-3",

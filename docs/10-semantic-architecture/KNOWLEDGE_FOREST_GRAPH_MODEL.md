@@ -62,6 +62,52 @@ SAEQE_FOREST
 
 This is a target taxonomy, not evidence that every branch is implemented.
 
+
+## 3A. Federated semantic graph — reference projection
+
+```mermaid
+flowchart TD
+    FOREST["SAEQE FOREST<br/>Federated system landscape"]
+    SAEQE["SAEQE / صاعقه<br/>Continuity, memory, governance"]
+    JARYAN["JARYAN / جریان<br/>Flow orchestration"]
+    MADAR["MADAR / مدار<br/>Bounded circuit or subgraph"]
+    KAVAAK["KAAVAAK / کاوک<br/>Scout and source discovery"]
+    MANBA["MANBA / منبع<br/>Authoritative source"]
+    QATRE["QATRE / قطره<br/>Atomic evidence or knowledge"]
+    KOLAF["KOLAF / کلاف<br/>Curated bundle"]
+    MAKHZAN["MAKHZAN / مخزن<br/>Governed repository"]
+    ZANJIREH["ZANJIREH / زنجیره<br/>Ordered event/evidence chain"]
+    RISMAN["RISMAN / ریسمان<br/>Continuity threadline"]
+    NAKH["NAKH / نخ<br/>Atomic typed relation"]
+    SHEED["SHEED / شید<br/>Sunlight, radiance, insight"]
+    EKTA["EKTA<br/>General engineering atlas"]
+    AERO["KAAVAAK ATLAS<br/>Aerospace knowledge"]
+    GTC["GTC<br/>Device and repair knowledge"]
+    HAA["HAA-D-3<br/>Accident and incident learning"]
+    SSG["SSG / Repository 4<br/>Symbolic graph model"]
+
+    FOREST --> SAEQE
+    SAEQE --> JARYAN
+    JARYAN --> MADAR
+    KAVAAK --> MANBA
+    MANBA --> QATRE
+    QATRE --> KOLAF
+    KOLAF --> MAKHZAN
+    QATRE --> ZANJIREH
+    ZANJIREH --> RISMAN
+    QATRE -. typed relation .-> NAKH
+    MADAR -. bounded topology .-> NAKH
+    SAEQE --> MAKHZAN
+    SAEQE --> SHEED
+    SHEED --> EKTA
+    SHEED --> AERO
+    SHEED --> GTC
+    SHEED --> HAA
+    SSG -. semantic projection .-> FOREST
+```
+
+**Interpretation:** arrows represent candidate data/coordination relationships, not deployed integrations. Solid lines are conceptual data/flow paths; dotted lines are typed semantic or projection relationships. Every real connection requires a versioned contract, owner, provenance, access policy and verification evidence.
+
 ## 4. Typed graph model
 
 Minimum node classes:
