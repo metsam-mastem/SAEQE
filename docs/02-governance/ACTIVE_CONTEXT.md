@@ -66,9 +66,9 @@
 - WP-022: BLOCKED — canonical JARYAN repository identity not verified.
 - WP-011: build the broader unified SAEQE vertical slice after authenticated scope resolution exists.
 - WP-015: READY — Core authentication, scope authorization and authenticated Memory API.
-- WP-016: READY — session continuity and task-resumption state machine.
+- WP-016: VERIFIED — PR #34 merged at `ae7a769b23b51df6ba08c049a26b082818c3483d`; CI #46852093614 passed; local scoped checkpoint runtime implemented. Authenticated Core integration remains separate.
 - WP-017: READY — production data lifecycle, encryption, retention, backup/restore and deletion propagation.
-- WP-013: NEXUS source inventory remains blocked until its authoritative source repository is identified.
+- WP-013: VERIFIED for available conversation-level source inventory. User clarified NEXUS has no repository; source is a recent conversation. See ADR-005 and the NEXUS migration ledger. No code/artifact migration is claimed.
 - Creative canon, voice renders and customer discovery remain separate workstreams.
 
 ## Immediate next actions
@@ -84,6 +84,15 @@
 3. Refresh the SAEQE constituent register with the merged HAA-D-3 domain baseline.
 4. Resolve the authoritative JARYAN repository; do not create a duplicate placeholder.
 5. Begin HAA-D-3 D1 machine-readable case, occurrence and evidence contracts with synthetic fixtures and schema tests.
+
+## NEXUS platform boundary and source disposition
+- Formal SAEQE–NEXUS relationship: `platform`.
+- SAEQE owns human identity, consent, canonical memory, policy, permissions and canonical audit.
+- NEXUS owns agent/persona profiles, missions, sessions and execution lifecycle, consuming only scoped SAEQE grants and context packets.
+- NEXUS founding inputs captured: virtual-person runtime, all-purpose mission, high autonomy with risk-tiered controls, self-hosted target, and charter/architecture/technical specification/execution plan/testable MVP deliverables.
+- No NEXUS GitHub repository or source artifacts exist in the available source context. The conversation-level inventory is complete; code, assets, dependencies, licenses, database and deployment migration are not applicable until actual artifacts are supplied.
+- PR #34 merged at `ae7a769b23b51df6ba08c049a26b082818c3483d`; CI run #46852093614 passed. This delivers a local session checkpoint primitive, not a complete NEXUS runtime.
+- PR #35 merged at `0996d101e98c19a6f8d7c2f7bc958ac380f46a7d`; CI run #46852667958 passed. Federated contract schemas and synthetic fixtures are on main.
 
 ## Handoff rule
 Read AGENTS.md, this snapshot, the Project Control Center, Task Register, ADR-004 and Memory & Continuity Architecture first. Re-fetch main and current PR state before acting. A branch or passing test does not imply a production release.

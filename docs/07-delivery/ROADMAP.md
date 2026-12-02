@@ -43,7 +43,7 @@
 - [x] Add persistent context packets and atomic supersession (PR #26).
 - [x] Add trusted-principal MemoryService and ScopeAuthorizer boundary (PR #28).
 - [ ] Implement Core login/token/session verification and authenticated Memory API (WP-015).
-- [ ] Implement session/task-resumption state machine (WP-016).
+- [x] Implement local scoped session/task-resumption checkpoint state machine (WP-016; PR #34; CI #46852093614).\n- [ ] Integrate session runtime with authenticated Core identity and NEXUS mission lifecycle (WP-015 / WP-023).
 - [ ] Implement production encryption, retention, backup/restore and backup-aware deletion (WP-017).
 - [ ] Add trusted Core authorization and authenticated memory API.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
@@ -52,12 +52,12 @@
 - [ ] Define retention, encryption, backup/restore and backup-aware deletion.
 - [ ] Choose one initial customer segment and validate the primary pain.
 - [ ] Conduct problem interviews and document evidence.
-- [ ] Map NEXUS-origin capabilities into SAEQE bounded contexts.
+- [x] Map NEXUS-origin capabilities into SAEQE bounded contexts and record formal platform boundary (ADR-005).
 - [ ] Finalize domain model, ownership, identifiers and versioned API/event contracts.
 - [ ] Complete threat model, tenant isolation, consent and data lifecycle design.
 - [ ] Approve measurable product wedge and MVP acceptance criteria.
 
-## M2 — UX and technical proof
+## NEXUS runtime work package\n- [x] Capture founding NEXUS configuration and source-of-truth clarification from conversation.\n- [x] Define SAEQE/NEXUS ownership, trust boundary and autonomy policy.\n- [x] Add federated integration contracts and synthetic fixtures (PR #35; CI #46852667958).\n- [x] Add local session checkpoint persistence primitive (PR #34; CI #46852093614).\n- [ ] Implement authenticated NEXUS service adapter and agent/persona registry.\n- [ ] Implement mission planner/executor and capability gateway with policy enforcement.\n- [ ] Demonstrate one self-hosted end-to-end mission and restart/resumption test.\n\n## M2 — UX and technical proof
 - [ ] Prototype unified workspace, context capture, memory inspection and agent session lifecycle.
 - [ ] Validate domain model and API contracts against the chosen vertical slice.
 - [ ] Build retrieval evaluation dataset from synthetic/consented data.
