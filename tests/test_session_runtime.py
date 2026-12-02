@@ -61,7 +61,7 @@ class SessionStoreTests(unittest.TestCase):
         with self.assertRaises(SessionConflict):
             self.store.checkpoint(
                 created["session_id"], allowed_scopes=self.grant, expected_version=1,
-                state="completed", next_action="Cannot skip active execution",
+                state="paused", next_action="Cannot skip active execution",
             )
 
     def test_cross_scope_read_and_checkpoint_are_denied(self):
