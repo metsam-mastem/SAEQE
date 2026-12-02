@@ -245,7 +245,8 @@ class MemoryStore:
         """Assemble a portable handoff from active records in granted scopes only."""
         if not isinstance(next_action, str) or not next_action.strip():
             raise ValidationError("next_action must be non-empty")
-        items = self.export_records(allowed_scopes=allowed_scopes)
+        grants = set(allowed_scopes)
+        items = self.export_records(allowed_scopes=grants)
         active = [item for item in items if item.get("lifecycle_status") == "active"]
         active.sort(key=lambda item: (item.get("updated_at", ""), item["record_id"]), reverse=True)
         selected = active[:max(1, min(int(limit), 100))]
