@@ -113,8 +113,9 @@ Pull requests must meet the Project Control Center quality gates. GitHub Actions
     ├── 08-decisions/
     ├── 09-system-of-systems/
     ├── 10-semantic-architecture/
+    │   ├── registry/
+    │   └── README.md
     └── 11-engineering-standards/
-        ├── registry/
         └── README.md
 ```
 
