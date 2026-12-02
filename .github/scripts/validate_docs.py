@@ -42,11 +42,58 @@ for md in markdown_files:
         if not resolved.exists():
             errors.append(f"{md.relative_to(ROOT)}: missing local target: {target}")
 
+SVG_NS = "{http://www.w3.org/2000/svg}"
+XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+svg_paths = {p.relative_to(ROOT).as_posix() for p in svg_files}
+
 for svg in svg_files:
     try:
-        ET.parse(svg)
+        tree = ET.parse(svg)
+        root = tree.getroot()
+        if root.tag != f"{SVG_NS}svg":
+            errors.append(f"{svg.relative_to(ROOT)}: root element is not SVG")
+            continue
+        if not root.get("viewBox"):
+            errors.append(f"{svg.relative_to(ROOT)}: viewBox is required")
+        local_names = [node.tag.rsplit("}", 1)[-1].lower() for node in root.iter()]
+        if "title" not in local_names or "desc" not in local_names:
+            errors.append(f"{svg.relative_to(ROOT)}: accessible title and desc are required")
+        forbidden_elements = {"script", "foreignobject", "iframe", "object", "embed"}
+        for node in root.iter():
+            tag = node.tag.rsplit("}", 1)[-1].lower()
+            if tag in forbidden_elements:
+                errors.append(f"{svg.relative_to(ROOT)}: forbidden SVG element: {tag}")
+            for attr, value in node.attrib.items():
+                attr_name = attr.rsplit("}", 1)[-1].lower()
+                if attr_name.startswith("on"):
+                    errors.append(f"{svg.relative_to(ROOT)}: event-handler attribute is forbidden: {attr_name}")
+                if attr_name in {"href"} or attr == XLINK_HREF:
+                    if value and not value.startswith("#"):
+                        errors.append(f"{svg.relative_to(ROOT)}: external or embedded reference is forbidden: {value[:80]}")
+                if "data:" in value.lower() or "javascript:" in value.lower():
+                    errors.append(f"{svg.relative_to(ROOT)}: embedded data/javascript reference is forbidden")
+        style_text = " ".join(
+            node.text or "" for node in root.iter()
+            if node.tag.rsplit("}", 1)[-1].lower() == "style"
+        ).lower()
+        has_motion = "animation" in style_text or "@keyframes" in style_text
+        if has_motion and "prefers-reduced-motion" not in style_text:
+            errors.append(f"{svg.relative_to(ROOT)}: animated SVG must provide prefers-reduced-motion fallback")
     except ET.ParseError as exc:
         errors.append(f"{svg.relative_to(ROOT)}: invalid SVG/XML: {exc}")
+
+manifest_path = ROOT / "docs" / "04-brand" / "ASSET_MANIFEST.md"
+if manifest_path.exists():
+    manifest = manifest_path.read_text(encoding="utf-8")
+    for line in manifest.splitlines():
+        if not line.startswith("| AST-"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) < 3 or cells[1] in {"Pending Git asset", "Pending Git"}:
+            continue
+        asset_path = cells[1].strip("`")
+        if asset_path.lower().endswith(".svg") and asset_path not in svg_paths:
+            errors.append(f"asset manifest references missing SVG: {asset_path}")
 
 schema_dir = ROOT / "docs" / "03-architecture" / "schemas"
 schema_files = sorted(schema_dir.glob("*.schema.json"))
