@@ -14,9 +14,10 @@
 | WP-008 | P2 | IN_PROGRESS | Voice proof-of-concept | WP-003; authorized audio toolchain | Shared script, four provisional directions, safe signal-chain proposal and measurable evaluation documented; audio renders/listening results remain |
 | WP-009 | P2 | IN PROGRESS | Entity runtime/state contract | WP-003; architecture | Contract and JSON Schema v1.0 on main; runtime implementation, schema validator and integration tests remain |
 | WP-010 | P2 | READY | Select user segment and validate problem | Research plan | Interviews, evidence log, measurable product wedge, approved MVP criteria |
-| WP-011 | P1 | READY | Unified SAEQE vertical slice | WP-004; contracts; privacy gates | One user/workspace, one agent persona, one model adapter, one internal task capability, scoped memory, policy gate and auditable session |
+| WP-011 | P1 | READY | Unified SAEQE vertical slice | WP-004; WP-014; contracts; privacy gates | One user/workspace, one agent persona, one model adapter, one internal task capability, scoped memory, policy gate and auditable session |
 | WP-012 | P3 | DEFERRED | Add generated cinematic PNG to Git | Asset review and size policy | Optimized export, checksum, metadata, rights record |
 | WP-013 | P1 | BLOCKED | NEXUS source inventory and migration ledger | Authoritative source repository URL/access | Locate all repos/branches/assets/dependencies/licenses/data stores; classify adopt/adapt/replace/archive/reject with provenance |
+| WP-014 | P1 | IN_PROGRESS | Integrate MKP-derived Memory & Continuity architecture into SAEQE | Owner instruction; SAEQE-ADR-002 | Architecture, schema, data/API/security/knowledge alignment; schema and contract tests; no runtime claim until implemented |
 
 ## Verified delivery evidence
 - PR #2: lightning entity identity system.
@@ -38,15 +39,17 @@
 - **WP-003 / Issue #7:** exact roster, names and roles await separate owner creative ratification. The lightning-only/non-human requirement and natural intelligible speech with electrical/thunder timbre are explicit.
 - **WP-004 / Issue #8:** strategic unification is approved. Historical PR #1 remains closed/unmerged; both divergent integration branches are preserved and must not be merged wholesale.
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
+- **WP-014:** architecture and schema are proposed on the integration branch; no memory runtime, persistence layer, API, retrieval index or contract tests are implemented by this documentation change.
 
 ## Next execution order
-1. Locate and inventory the authoritative NEXUS repository/source (WP-013).
-2. Produce a capability-by-capability migration ledger with provenance, license, privacy and security checks.
-3. Define/version contracts for identity, consent, agent/persona, sessions, memory, tool invocation, policy, approvals and audit.
-4. Implement schema validation and contract tests without granting persona identities tool permissions.
-5. Build the unified SAEQE vertical slice (WP-011).
-6. Complete creative ratification, voice evaluation and final visual exports.
-7. Validate one user segment and establish release criteria.
+1. Review and ratify SAEQE-ADR-002 and the Memory & Continuity architecture baseline.
+2. Complete WP-014 schema validation and contract tests; reconcile any model conflicts.
+3. Locate and inventory the authoritative NEXUS source repository (WP-013).
+4. Produce a capability-by-capability migration ledger with provenance, license, privacy and security checks.
+5. Define/version contracts for identity, consent, agent/persona, sessions, memory, tool invocation, policy, approvals and audit.
+6. Build the unified SAEQE vertical slice (WP-011).
+7. Complete creative ratification, voice evaluation and final visual exports.
+8. Validate one user segment and establish release criteria.
 
 ## Completion evidence
 For every item moved to DONE, record merge commit, test run URL or explicit manual evidence. Do not infer completion from an issue being closed or a branch existing.
