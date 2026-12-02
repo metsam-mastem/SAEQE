@@ -32,19 +32,22 @@
 - [ ] Choose one initial customer segment and validate the primary pain.
 - [ ] Conduct problem interviews and document evidence.
 - [ ] Map NEXUS-origin capabilities into SAEQE bounded contexts.
-- [ ] Finalize domain model, ownership, identifiers and versioned API/event contracts.
+- [ ] Review and ratify SAEQE Memory & Continuity architecture (SAEQE-ADR-002).
+- [ ] Validate the Memory Record JSON Schema v1.0 and add contract tests.
+- [ ] Finalize memory scopes, record ownership, identifiers and versioned API/event contracts.
 - [ ] Complete threat model, tenant isolation, consent and data lifecycle design.
 - [ ] Approve measurable product wedge and MVP acceptance criteria.
 
 ## M2 — UX and technical proof
-- [ ] Prototype unified workspace, context capture and agent session lifecycle.
+- [ ] Prototype unified workspace, context capture, memory inspection and agent session lifecycle.
 - [ ] Validate domain model and API contracts against the chosen vertical slice.
 - [ ] Build retrieval evaluation dataset from synthetic/consented data.
 - [ ] Validate source attribution, correction, export and deletion flows.
 - [ ] Validate policy, approval, audit and bounded agent capability enforcement.
+- [ ] Measure task-resumption success, retrieval precision, latency and cost.
 
 ## M3 — Unified MVP implementation
-- [ ] Implement import, metadata, search, context packet, decision/task records.
+- [ ] Implement import, scoped metadata, full-text search, context packet, decision/task records.
 - [ ] Implement agent/persona registry and session state machine.
 - [ ] Add audit trail, consent enforcement and user-controlled retention.
 - [ ] Add one model adapter and one optional provider/tool adapter.
