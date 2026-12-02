@@ -26,6 +26,14 @@
 - GitHub Actions run #46848902618 passed the initial slice (10 tests); run #46849369730 passed the lifecycle slice (13 tests); run #46849747930 passed the trusted-principal service boundary (16 tests, 60 Markdown files / 85 local links, 11 SVG files and 2 JSON Schemas).
 - Historical PR #19 is closed as superseded; its branch is retained for provenance.
 
+## Engineering standards delivery on canonical main
+- PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280.
+- Added six controlled guides for repository addressing, software naming/packaging, ASD-STE100 Issue 9 implementation, technical writing, review checklist and source register.
+- Added package manifest JSON Schema v1.0 and a synthetic example; added CI checks for standards paths, unique document IDs, schema/example validation and negative fixtures.
+- GitHub Actions run #46850701009 passed all workflow steps.
+- WP-018 status: technical baseline merged; owner ratification of the proposed policy baseline remains pending.
+- ASD content is original implementation guidance. The official dictionary and full normative text are not republished; no ASD endorsement or certification is claimed.
+
 ## Explicit non-claims
 - No production login/token verification, HTTP API, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
 - The SQLite library is a local demonstrator; allowed-scope grants must come from a trusted host authorization layer.
