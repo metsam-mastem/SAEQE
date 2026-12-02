@@ -56,6 +56,9 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 46. [Encrypted Backup and Restore Baseline](docs/03-architecture/ENCRYPTED_BACKUP_RESTORE.md)
 47. [Data Retention and Backup-Aware Deletion](docs/03-architecture/DATA_RETENTION_AND_BACKUP_DELETION.md)
 48. [NEXUS Runtime Implementation](docs/03-architecture/NEXUS_RUNTIME_IMPLEMENTATION.md)
+49. [Monorepo Migration Charter and Register](docs/14-monorepo-migration/SAEQE-MIG-001-MONOREPO-MIGRATION-CHARTER.md)
+50. [Repository Collection and Transfer Guide](docs/14-monorepo-migration/SAEQE-MIG-002-REPOSITORY-COLLECTION-GUIDE.md)
+51. [Monorepo Migration Register](docs/14-monorepo-migration/REGISTRY.md)
 49. [Local Self-Hosted Runtime Quickstart](docs/07-delivery/LOCAL_SELF_HOSTED_QUICKSTART.md)
 50. [Entity Presentation Runtime](docs/03-architecture/ENTITY_RUNTIME_IMPLEMENTATION.md)
 
@@ -78,7 +81,7 @@ The portfolio is navigated as a forest of independently governed system trees, c
 
 ## System-of-Systems integration baseline
 
-Constituent repositories retain independent ownership, source-of-truth records and release lifecycles. Integration is contract-first; this does not authorize repository consolidation or unrestricted shared databases.
+The approved target is a single SAEQE monorepo. Existing constituent repositories are transitional source records; their code and history are imported into bounded project directories only after rights, security, dependency and recovery checks. See the Monorepo Migration Charter. Repository consolidation does not authorize unrestricted shared databases or merged project lifecycles.
 
 ## Canonical creative law
 
@@ -89,7 +92,7 @@ All SAEQE characters are non-human lightning / thunderstorm / electrical-dischar
 - SAEQE is the chosen product identity and governance authority for this repository.
 - Historical names remain provenance metadata during migration.
 - Registered metaphors may identify product/capability concepts; functional technical identifiers remain explicit.
-- Historical branches are not merged wholesale. Accepted capabilities are inventoried and ported through fresh, reviewable pull requests.
+- Historical branches are not merged wholesale into product code. Accepted source histories are imported with history-preserving Git operations into bounded project paths, after review and with an auditable migration ledger.
 - Integration does not authorize secrets, private chat exports, personal data or unlicensed assets in Git.
 - Preserve provenance, bounded contexts, least privilege, human approvals and audit.
 - Never invent approvals, implementation status, test results or external capabilities.
