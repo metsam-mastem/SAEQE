@@ -16,11 +16,13 @@
 - Added ADR-004 and the Memory & Continuity architecture.
 - Added Memory Record JSON Schema v1.0 and synthetic fixture.
 - Implemented a Python SQLite library in src/saeqe_memory/.
-- Implemented exact-scope create/read/update/search/export/delete, immutable record ownership scope, content-minimized audit metadata and authorized context-packet assembly.
+- Implemented exact-scope create/read/update/search/export/delete, immutable record ownership scope, content-minimized audit metadata, persistent context packets and atomic supersession.
+- Local context packets require their original exact scope grants and are invalidated when included records are updated, superseded or deleted.
 - Added unit tests for cross-project isolation, validation, scope immutability, export, delete and context-packet filtering.
 - Extended GitHub Actions to run unit tests, JSON Schema format/contract checks, Markdown local-link checks and SVG XML checks.
 - PR #24 merged at 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887.
-- GitHub Actions run #46848902618 passed: 10 Python tests, 60 Markdown files / 82 local links, 11 SVG files and 2 JSON Schemas.
+- PR #26 merged at 572cb85218d5899f7f29e15254531ed995746f29.
+- GitHub Actions run #46848902618 passed the initial slice (10 tests); run #46849369730 passed the expanded lifecycle slice (13 tests, 60 Markdown files / 85 local links, 11 SVG files and 2 JSON Schemas).
 - Historical PR #19 is closed as superseded; its branch is retained for provenance.
 
 ## Explicit non-claims
@@ -38,9 +40,9 @@
 
 ## Immediate next actions
 1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Implement trusted Core authorization and HTTP API boundary.
-3. Persist context packets and task-resumption state; implement correction/supersession flows.
-4. Define encryption, retention, backup/restore and deletion propagation before any sensitive-data pilot.
+2. Implement trusted Core authorization and authenticated HTTP API boundary.
+3. Implement agent/session task-resumption state machine.
+4. Define encryption, retention, backup/restore and backup-aware deletion propagation before any sensitive-data pilot.
 5. Continue NEXUS migration inventory only when its authoritative source repository is identified.
 
 ## Handoff rule
