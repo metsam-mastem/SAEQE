@@ -89,6 +89,38 @@ class MemoryStoreTests(unittest.TestCase):
         self.assertEqual(packet["next_action"], "Continue the PRJ-1 design task")
         self.assertEqual(packet["record_ids"], ["MEM-1"])
 
+    def test_supersede_preserves_old_record_and_links_replacement(self):
+        self.store.put(record("MEM-OLD", "project", "PRJ-1", "old decision"), allowed_scopes={("project", "PRJ-1")})
+        replacement = record("MEM-NEW", "project", "PRJ-1", "revised decision")
+        self.store.supersede("MEM-OLD", replacement, allowed_scopes={("project", "PRJ-1")})
+        old = self.store.get("MEM-OLD", allowed_scopes={("project", "PRJ-1")})
+        new = self.store.get("MEM-NEW", allowed_scopes={("project", "PRJ-1")})
+        self.assertEqual(old["lifecycle_status"], "superseded")
+        self.assertEqual(old["superseded_by"], "MEM-NEW")
+        self.assertEqual(new["supersedes"], "MEM-OLD")
+        self.assertEqual(new["relations"][-1]["relation_type"], "supersedes")
+
+    def test_context_packet_is_persisted_and_scope_protected(self):
+        self.store.put(record("MEM-1", "project", "PRJ-1", "resume design"), allowed_scopes={("project", "PRJ-1")})
+        packet = self.store.create_context_packet(
+            allowed_scopes={("project", "PRJ-1")},
+            next_action="Continue design"
+        )
+        restored = self.store.get_context_packet(packet["packet_id"], allowed_scopes={("project", "PRJ-1")})
+        self.assertEqual(restored["record_ids"], ["MEM-1"])
+        with self.assertRaises(AccessDenied):
+            self.store.get_context_packet(packet["packet_id"], allowed_scopes={("project", "PRJ-2")})
+
+    def test_deleting_a_record_invalidates_persisted_context_packets(self):
+        self.store.put(record("MEM-1", "project", "PRJ-1", "resume design"), allowed_scopes={("project", "PRJ-1")})
+        packet = self.store.create_context_packet(
+            allowed_scopes={("project", "PRJ-1")},
+            next_action="Continue design"
+        )
+        self.store.delete("MEM-1", allowed_scopes={("project", "PRJ-1")})
+        with self.assertRaises(RecordNotFound):
+            self.store.get_context_packet(packet["packet_id"], allowed_scopes={("project", "PRJ-1")})
+
     def test_global_scope_requires_explicit_grant(self):
         with self.assertRaises(AccessDenied):
             self.store.put(record("MEM-G", "global", "USER-1"), allowed_scopes={("project", "PRJ-1")})
