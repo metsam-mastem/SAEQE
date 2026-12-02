@@ -16,6 +16,8 @@ The contract separates identity, transient state, explicit capabilities, orchest
 
 ## 3. Versioned envelope
 
+Normative JSON Schema: [entity-envelope-1.0.schema.json](schemas/entity-envelope-1.0.schema.json).
+
     {
       "schema_version": "1.0",
       "entity_id": "volt",
