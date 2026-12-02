@@ -24,9 +24,13 @@ class EntityHtmlRendererTests(unittest.TestCase):
         self.assertIn("assets/brand/icons/volt-icon-draft.svg", rendered)
         self.assertNotIn("assets/brand/motion/volt-motion-draft.svg", rendered)
 
-    def test_unknown_entity_is_rendered_as_neutral_system(self):
-        malformed = dict(self.envelope, entity_id="untrusted")
-        rendered = render_entity_html(malformed)
+    def test_unknown_entity_is_normalized_to_neutral_system_before_rendering(self):
+        normalized = EntityPresentationRuntime().build(
+            entity_id="untrusted", turn_id="turn-2", state="speaking",
+            intensity=0.4, text="Neutral fallback.", modality=["text", "visual"],
+            visual_state_id="system.speaking",
+        )
+        rendered = render_entity_html(normalized)
         self.assertIn("assets/brand/saeqe-mark-concept.svg", rendered)
         self.assertIn('data-entity="system"', rendered)
 
