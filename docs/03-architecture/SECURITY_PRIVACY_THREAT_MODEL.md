@@ -25,7 +25,11 @@ Treat imported content and model outputs as untrusted input. Instructions found 
 
 | Threat | Potential impact | Initial control |
 |---|---|---|
-| Cross-project data leakage | Confidential context exposed to another project | Enforce project scope at every query and mutation |
+| Cross-project data leakage | Confidential context exposed to another project | Enforce exact scope grants at every query and mutation; no wildcard grants |
+| Global-memory overreach | User-level context silently exposed to every workspace | Require explicit global-scope grant; never inherit global access implicitly |
+| Scope-confusion / record relocation | Record moved across project boundaries without review | Make record owning scope immutable; create a derived record with provenance instead |
+| Context-packet over-collection | Handoff packet includes unrelated or unauthorized records | Build packets only from server-resolved authorized scopes; include source record IDs |
+| Audit-content leakage | Sensitive memory copied into audit logs | Store identifiers and action metadata only; never raw statement/body content |
 | Prompt injection in imported content | Agent performs unintended actions | Treat retrieved text as data; isolate instructions; no external actions in MVP |
 | Credential exposure | Account/provider compromise | Secret manager or environment injection; never commit secrets |
 | Unauthorized export | Data exfiltration | Re-authentication, authorization, audit, clear export scope |
@@ -38,7 +42,8 @@ Treat imported content and model outputs as untrusted input. Instructions found 
 
 ## 4. Security requirements
 - Deny access by default.
-- Enforce ownership and project authorization server-side.
+- Enforce ownership and exact workspace/project/global authorization server-side.
+- Treat a MemoryStore allowed-scope set as a capability supplied only by a trusted authorization layer; never accept it directly from an untrusted client.
 - Encrypt transport; define encryption-at-rest and key management before production.
 - Never store provider secrets in browser-accessible storage.
 - Apply rate limits and upload limits.
@@ -46,6 +51,7 @@ Treat imported content and model outputs as untrusted input. Instructions found 
 - Keep audit events free of raw secrets and unnecessary private text.
 - Separate model-generated content from user-approved records.
 - Provide export and deletion semantics before collecting sensitive user data.
+- Define deletion propagation across primary storage, backups, exports, caches and derived indexes before production use.
 - Document backup retention and recovery behavior.
 
 ## 5. Privacy principles
@@ -58,7 +64,7 @@ Treat imported content and model outputs as untrusted input. Instructions found 
 - No hidden sharing across workspaces or projects.
 
 ## 6. MVP risk posture
-The first demonstrator should use synthetic or explicitly consented sample data, avoid external side effects, and avoid storing provider credentials. This document is a planning artifact, not proof of legal compliance or a penetration test.
+The first demonstrator should use synthetic or explicitly consented sample data, avoid external side effects, and avoid storing provider credentials. The current SQLite library is a local demonstrator, not proof of production authorization, encryption, backup deletion or legal compliance. This document is a planning artifact, not a penetration test.
 
 ## 7. Required reviews before pilot
 - Data flow diagram and threat workshop.
