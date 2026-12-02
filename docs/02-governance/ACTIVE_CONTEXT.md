@@ -65,8 +65,8 @@
 - WP-021: IN PROGRESS — KAAVAAK/SHEED foundations merged; HAA-D-3 realignment awaits full CI.
 - WP-022: BLOCKED — canonical JARYAN repository identity not verified.
 - WP-011: build the broader unified SAEQE vertical slice after authenticated scope resolution exists.
-- WP-015: READY — Core authentication, scope authorization and authenticated Memory API.
-- WP-016: VERIFIED — PR #34 merged at `ae7a769b23b51df6ba08c049a26b082818c3483d`; CI #46852093614 passed; local scoped checkpoint runtime implemented. Authenticated Core integration remains separate.
+- WP-015: IN PROGRESS — PR #38 merged at `88aa6ed6e9b7168a5a50196e272bd7c4c977f1eb`; CI #46853412723 passed (32 tests). Signed HS256 token verification, exact scope grants and authenticated WSGI resource server implemented. Trusted Core issuer, revocation/key rotation, TLS deployment and rate limiting remain.
+- WP-016: VERIFIED — PR #34 merged at `ae7a769b23b51df6ba08c049a26b082818c3483d`; CI #46852093614 passed; local scoped checkpoint runtime implemented. Authenticated NEXUS mission integration remains WP-023.
 - WP-017: READY — production data lifecycle, encryption, retention, backup/restore and deletion propagation.
 - WP-013: VERIFIED for available conversation-level source inventory. User clarified NEXUS has no repository; source is a recent conversation. See ADR-005 and the NEXUS migration ledger. No code/artifact migration is claimed.
 - Creative canon, voice renders and customer discovery remain separate workstreams.
@@ -85,7 +85,7 @@
 4. Resolve the authoritative JARYAN repository; do not create a duplicate placeholder.
 5. Begin HAA-D-3 D1 machine-readable case, occurrence and evidence contracts with synthetic fixtures and schema tests.
 
-## NEXUS platform boundary and source disposition
+## Authenticated Memory API delivery\n- PR #38 merged at `88aa6ed6e9b7168a5a50196e272bd7c4c977f1eb`; CI #46853412723 passed (32 tests).\n- Added signed Core-token verification, verified principal creation, exact signed scope grants and WSGI resource endpoints.\n- This is a resource-server adapter, not an identity provider. The trusted Core issuer, revocation/key rotation, TLS, rate limits and production operations remain unverified.\n\n## NEXUS platform boundary and source disposition
 - Formal SAEQE–NEXUS relationship: `platform`.
 - SAEQE owns human identity, consent, canonical memory, policy, permissions and canonical audit.
 - NEXUS owns agent/persona profiles, missions, sessions and execution lifecycle, consuming only scoped SAEQE grants and context packets.
