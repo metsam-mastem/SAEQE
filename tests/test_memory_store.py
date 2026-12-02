@@ -79,6 +79,16 @@ class MemoryStoreTests(unittest.TestCase):
         exported = self.store.export_records(allowed_scopes={("project", "PRJ-1")})
         self.assertEqual([item["record_id"] for item in exported], ["MEM-1"])
 
+    def test_context_packet_only_includes_authorized_active_records(self):
+        self.store.put(record("MEM-1", "project", "PRJ-1", "resume design"), allowed_scopes={("project", "PRJ-1")})
+        self.store.put(record("MEM-2", "project", "PRJ-2", "private other project"), allowed_scopes={("project", "PRJ-2")})
+        packet = self.store.build_context_packet(
+            allowed_scopes={("project", "PRJ-1")},
+            next_action="Continue the PRJ-1 design task"
+        )
+        self.assertEqual(packet["next_action"], "Continue the PRJ-1 design task")
+        self.assertEqual(packet["record_ids"], ["MEM-1"])
+
     def test_global_scope_requires_explicit_grant(self):
         with self.assertRaises(AccessDenied):
             self.store.put(record("MEM-G", "global", "USER-1"), allowed_scopes={("project", "PRJ-1")})
