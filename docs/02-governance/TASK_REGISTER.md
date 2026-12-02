@@ -22,6 +22,13 @@
 | WP-016 | P1 | READY | Session continuity and task-resumption runtime | WP-014; WP-015 | Versioned session state machine; persist task checkpoint and next action; resume after restart; source-linked packet; measurable resumption acceptance test |
 | WP-017 | P1 | READY | Production data lifecycle and privacy controls | WP-015; deployment topology decision | Encryption/key ownership; retention policy; backup/restore; export; deletion propagation across packets, backups, exports and indexes; auditable tests |
 | WP-018 | P1 | BASELINE MERGED / RATIFICATION PENDING | Engineering standards library: addressing, naming, packaging and ASD-STE100 implementation guide | Owner ratification of proposed policy baseline | PR #29 merged at bde3665f7f1ec9bc2f898f85bed083ddccf37280; CI #46850701009 passed; six guides, package schema/example and automated checks on main |
+| WP-019 | P2 | IN REVIEW | ASD-STE100 Issue 9 detailed learning map | Official Issue 9 source; technical/language review | Original paraphrase of 53 rules and 8 general recommendations; index linked; CI and expert review evidence required; dictionary/full official text excluded |
+
+## ASD-STE100 detailed learning map (PR #31)
+- Added a rule-by-rule learning aid covering all 53 writing rules and eight general recommendations in original paraphrase.
+- Added navigation from the Engineering Standards Library index.
+- Does not reproduce the normative dictionary, full official rule wording or official examples.
+- Status remains IN REVIEW until CI and expert review complete.
 
 ## Engineering standards delivery (PR #29)
 - Six controlled guides use lowercase kebab-case paths and unique SAEQE document IDs.

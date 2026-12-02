@@ -34,6 +34,11 @@
 - WP-018 status: technical baseline merged; owner ratification of the proposed policy baseline remains pending.
 - ASD content is original implementation guidance. The official dictionary and full normative text are not republished; no ASD endorsement or certification is claimed.
 
+## ASD-STE100 knowledge companion
+- PR #31 adds an original rule-by-rule learning map for all 53 Issue 9 writing rules and eight general recommendations.
+- The map is a non-normative training aid. The official dictionary and full normative text remain with ASD.
+- CI and technical/language review are required before WP-019 can be marked verified.
+
 ## Explicit non-claims
 - No production login/token verification, HTTP API, multi-user tenancy, encryption-at-rest, sync, backup/restore or backup-aware deletion.
 - The SQLite library is a local demonstrator; allowed-scope grants must come from a trusted host authorization layer.

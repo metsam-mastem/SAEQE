@@ -12,9 +12,10 @@ This library converts SAEQE's naming and documentation policy into contributor g
 1. [Repository addressing and information architecture](repository-addressing-standard.md)
 2. [Software naming and packaging](software-naming-and-packaging-standard.md)
 3. [ASD-STE100 Issue 9 implementation handbook](asd-ste100-implementation-handbook.md)
-4. [Technical writing and terminology](technical-writing-and-terminology.md)
-5. [Documentation quality and STE review checklist](documentation-quality-checklist.md)
-6. [Standards and source register](standards-source-register.md)
+4. [ASD-STE100 Issue 9 — 53-rule learning map](asd-ste100-rule-map-issue-9.md)
+5. [Technical writing and terminology](technical-writing-and-terminology.md)
+6. [Documentation quality and STE review checklist](documentation-quality-checklist.md)
+7. [Standards and source register](standards-source-register.md)
 
 ## Authority and limitations
 

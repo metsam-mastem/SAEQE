@@ -15,6 +15,7 @@
 - [x] Add automated local-link and SVG validation; representative runs succeeded.
 - [x] Add proposed engineering naming standard (PR #5); technical dictionaries await ratification.
 - [x] Merge Engineering Standards Library for addressing, naming, packaging and ASD-STE100 Issue 9 implementation (PR #29; CI #46850701009). Owner ratification of the proposed policy baseline remains pending.
+- [ ] Complete review and ratification of the 53-rule ASD-STE100 Issue 9 learning map (WP-019).
 - [x] Close PR #1 unmerged; preserve both integration branches as historical records.
 - [x] Add four individual editable SVG entity studies (PR #10).
 - [x] Add four 10-state SVG sheets and visual state specification (PR #13).
