@@ -19,7 +19,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 6. [Decision Log](docs/01-foundation/DECISION_LOG.md)
 7. [SAEQE-ADR-001 — Unified Identity & Platform](docs/08-decisions/SAEQE-ADR-001-unified-identity-platform.md)
 8. [Integrated Platform Architecture](docs/03-architecture/ARCHITECTURE.md)
-9. [Engineering Naming Standard — proposed](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
+9. [Engineering Naming Standard — approved baseline](docs/03-architecture/ENGINEERING_NAMING_STANDARD.md)
 10. [Identity Framework](docs/01-foundation/IDENTITY_FRAMEWORK.md)
 11. [Persona and Character Bible](docs/01-foundation/PERSONA_AND_CHARACTER_BIBLE.md)
 12. [Lightning Entity Identity System](docs/04-brand/LIGHTNING_ENTITY_IDENTITY.md)
@@ -99,7 +99,8 @@ Pull requests must meet the [Project Control Center](docs/02-governance/PROJECT_
     ├── 05-business/
     ├── 06-knowledge/
     ├── 07-delivery/
-    └── 08-decisions/
+    ├── 08-decisions/
+    └── 09-system-of-systems/
 ```
 
 ## License
