@@ -1,0 +1,59 @@
+[submodule "constituents/1"]
+	path = constituents/1
+	url = https://github.com/metsam-mastem/1.git
+
+[submodule "constituents/4"]
+	path = constituents/4
+	url = https://github.com/metsam-mastem/4.git
+
+[submodule "constituents/KAAVAAK"]
+	path = constituents/KAAVAAK
+	url = https://github.com/metsam-mastem/KAAVAAK.git
+
+[submodule "constituents/HAA-D-3"]
+	path = constituents/HAA-D-3
+	url = https://github.com/metsam-mastem/HAA-D-3.git
+
+[submodule "constituents/SHEED"]
+	path = constituents/SHEED
+	url = https://github.com/metsam-mastem/SHEED.git
+
+[submodule "constituents/SssssssskiLLL"]
+	path = constituents/SssssssskiLLL
+	url = https://github.com/metsam-mastem/SssssssskiLLL.git
+
+[submodule "constituents/STD"]
+	path = constituents/STD
+	url = https://github.com/metsam-mastem/STD.git
+
+[submodule "constituents/VINT"]
+	path = constituents/VINT
+	url = https://github.com/metsam-mastem/VINT.git
+
+[submodule "constituents/Dev-Factory-"]
+	path = constituents/Dev-Factory-
+	url = https://github.com/metsam-mastem/Dev-Factory-.git
+
+[submodule "constituents/Atomic-Z-Customi-Z"]
+	path = constituents/Atomic-Z-Customi-Z
+	url = https://github.com/metsam-mastem/Atomic-Z-Customi-Z.git
+
+[submodule "constituents/Project-Harvester-"]
+	path = constituents/Project-Harvester-
+	url = https://github.com/metsam-mastem/Project-Harvester-.git
+
+[submodule "constituents/EKTA"]
+	path = constituents/EKTA
+	url = https://github.com/metsam-mastem/EKTA.git
+
+[submodule "constituents/GTC"]
+	path = constituents/GTC
+	url = https://github.com/metsam-mastem/GTC.git
+
+[submodule "constituents/3DCAP"]
+	path = constituents/3DCAP
+	url = https://github.com/metsam-mastem/3DCAP.git
+
+[submodule "constituents/CORE-ON"]
+	path = constituents/CORE-ON
+	url = https://github.com/metsam-mastem/CORE-ON.git
