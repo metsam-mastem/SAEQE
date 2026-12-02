@@ -28,7 +28,7 @@
 
 ## Not implemented / not claimed
 
-- No production agent UI, channel adapter, messaging integration or webhook verification.
+- Authenticated WSGI routes now expose agent registration/read, mission create/read/transition, plan drafting, bounded memory search and mission events (PR #48; CI evidence pending at document authoring).\n- No production agent UI, channel adapter, messaging integration or webhook verification.
 - No general arbitrary tool execution, shell access, browser automation or unrestricted autonomy.
 - No deployed Core identity issuer or production approval service.
 - Mission state and linked session checkpoint updates share one SQLite transaction; a missing or stale linked session rolls back the mission transition.
