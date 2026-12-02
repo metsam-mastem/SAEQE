@@ -54,10 +54,11 @@
       "default_branch": "main",
       "observed_state": "non_empty",
       "integration": "git_submodule",
-      "pinned_commit": "a06627b10c728bdff46b7725644a3c610ccec81e",
+      "pinned_commit": "95d1e51e24e745ad570b87e3851e91030c1f07fc",
       "source_of_truth": "upstream_repository",
       "path": "constituents/HAA-D-3",
-      "visibility": "public"
+      "visibility": "public",
+      "note": "Pin advanced after HAA-D-3 PR #23 merged; Blender 5 engine compatibility and Manim LaTeX runtime fixes passed full CI."
     },
     {
       "id": "repo:metsam-mastem/SHEED",
