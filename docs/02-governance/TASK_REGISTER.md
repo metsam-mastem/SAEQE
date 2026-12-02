@@ -48,12 +48,11 @@
 - **WP-013:** authoritative NEXUS source repository was not present in the connected repository inventory at the time of this update. No code, data, assets, credentials or runtime are claimed as migrated.
 
 ## Next execution order
-1. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
-2. Implement the Core-backed ScopeAuthorizer and trusted login/token/session verification; never accept caller-supplied grants as identity proof.
-3. Implement authenticated HTTP API using MemoryService.
-3. Persist context packets and task-resumption state; implement correction/supersession workflows.
-4. Define retention, encryption, backup/restore and backup-aware deletion semantics.
-5. Continue WP-013 only when the authoritative NEXUS source location is available; preserve the federated SoS boundary.
+1. Execute WP-015: select and implement the host identity adapter, Core-backed ScopeAuthorizer and authenticated Memory API.
+2. Execute WP-016: implement the session/task-resumption state machine on persisted context packets.
+3. Execute WP-017: define and test encryption, retention, backup/restore and backup-aware deletion.
+4. Build WP-011's unified vertical slice around one user/workspace and one provider adapter.
+5. Continue WP-013 only when the authoritative NEXUS source repository is identified; preserve the federated SoS boundary.
 6. Validate one customer segment and establish release criteria.
 
 ## Completion evidence
