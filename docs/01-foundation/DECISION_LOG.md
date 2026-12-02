@@ -11,6 +11,7 @@ This log records material project decisions. Proposed entries are not approvals.
 | SAEQE-DEC-0005 | 2026-12-02 | Treat the first lightning/signal logo as exploratory only. | CONFIRMED | Asset is explicitly labeled not approved. |
 | SAEQE-DEC-0006 | 2026-12-02 | Adopt lightning phenomena as the exclusive visual ontology for SAEQE characters; use human-like intelligible speech with distinct electrical/thunder sound identities. | PROPOSED | Owner gave explicit creative direction; exact roster, names, roles, final art and voice presets await ratification. |
 | SAEQE-DEC-0007 | 2026-12-02 | Adopt a project control center, canonical task register, quality gates and evidence-based completion lifecycle. | PROPOSED | Operating policy added; owner may amend governance. |
+| SAEQE-DEC-0008 | 2026-12-02 | Integrate MKP-derived memory scopes and continuity controls into SAEQE Memory & Continuity; SAEQE remains the sole product identity. | CONFIRMED | User explicitly requested integration. Exact architecture baseline remains subject to review; no runtime implementation is implied. |
 
 ## How to add a decision
 Append a row with a unique ID, date, concise statement, status, and rationale. For substantive decisions, create a separate decision record with options, evidence, consequences, and approver. Never delete superseded entries.
