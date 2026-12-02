@@ -44,15 +44,14 @@ A level is a classification aid, not a claim that the system has already impleme
 | 1 | SOVEREIGN Workbench: UGI and SOVEREIGN OS engines | L1 development/workbench | Keep engine boundaries and integration contract |
 | JARYAN | Flow/workbench concept for work orchestration | L1 flow/execution | Project/repository mapping UNVERIFIED in current inventory; JRYAN variants must not be conflated |
 | SHEED | Illumination, visualisation, explanation and insight | L1/L2 experience/observability | Semantic reservation only; repository was empty at last inspection |
-| HAA-D-3 | Accident/incident learning and causal investigation | L1 specialist safety/assurance knowledge | Owner-directed semantic mapping; README legacy label “Neural Odyssey” requires migration; acronym unknown |
+| HAA-D-3 | Accident/incident learning and causal investigation | L1 specialist safety/assurance knowledge | Owner-directed semantic mapping; legacy README label “Neural Odyssey” requires content reconciliation; acronym unknown |
 | HAD3 | Reserved alias/spelling for HAA-D-3 semantic family | Alias registry only | No distinct repository verified |
 | Atomic-Z-Customi-Z | Android-first 3D vehicle customisation workbench | L1 engineering/production | Independent product and release lifecycle |
 | 3DCAP | Offline-first 3D capture and spatial-data studio | L1 engineering/production | Independent product and release lifecycle |
-| HAA-D-3 (legacy content) | Historical Neural Odyssey research/creative work | Provenance / migration source | Preserve history; classify or migrate only through an explicit change record |
 | STD | Studio & Technical Direction; local-first media production | L1 production | Preliminary |
 | VINT | Media/reel intelligence | L1 production/analysis | Root-only evidence; content audit NOT RUN |
 | RaYa | Unknown / incubating | Unclassified | Empty at last inspection |
-| 2, 3, HTH, H2H, -JRYAN, JRYAN, RISMAAAN, KAAVAAK-, SHEED | Unclassified or empty repository placeholders | Incubation register | Do not assign operational capability without inspection |
+| 2, 3, HTH, H2H, -JRYAN, JRYAN, RISMAAAN, KAAVAAK- | Unclassified or empty repository placeholders | Incubation register | Do not assign operational capability without inspection |
 
 The source-of-truth inventory remains [the Constituent Repository Register](../09-system-of-systems/CONSTITUENT_REPOSITORY_REGISTER.md). This taxonomy adds semantic roles; it does not replace repository evidence or grant write access to other repositories.
 
