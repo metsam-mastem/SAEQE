@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saeqe.dev/contracts/integration-envelope-1.0.schema.json",
+  "title": "SAEQE Integration Envelope v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "message_id",
+    "message_type",
+    "producer",
+    "consumer",
+    "occurred_at",
+    "correlation_id",
+    "classification",
+    "payload"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message_type": {
+      "enum": [
+        "capability.invoke",
+        "capability.result",
+        "event.publish",
+        "evidence.publish",
+        "task.submit",
+        "task.status"
+      ]
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^repo:.+$"
+    },
+    "consumer": {
+      "type": "string",
+      "pattern": "^repo:.+$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causation_id": {
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ]
+    },
+    "policy_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "retention_class": {
+          "type": "string"
+        },
+        "consent_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^evidence:.+$"
+      },
+      "uniqueItems": true
+    }
+  }
+}

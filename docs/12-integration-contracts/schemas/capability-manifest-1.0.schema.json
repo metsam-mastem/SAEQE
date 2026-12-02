@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saeqe.dev/contracts/capability-manifest-1.0.schema.json",
+  "title": "SAEQE Capability Manifest v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "capability_id",
+    "provider_repository",
+    "name",
+    "description",
+    "maturity",
+    "interfaces",
+    "constraints"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^cap:repo:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/.+$"
+    },
+    "provider_repository": {
+      "type": "string",
+      "pattern": "^repo:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "maturity": {
+      "enum": [
+        "concept",
+        "prototype",
+        "experimental",
+        "validated",
+        "production",
+        "deprecated",
+        "unknown"
+      ]
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "interface_id",
+          "protocol",
+          "version",
+          "direction"
+        ],
+        "properties": {
+          "interface_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protocol": {
+            "enum": [
+              "http",
+              "https",
+              "cli",
+              "file",
+              "event",
+              "library",
+              "human"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "enum": [
+              "provide",
+              "consume",
+              "bidirectional"
+            ]
+          },
+          "schema_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "auth_profile": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_classification",
+        "requires_human_approval"
+      ],
+      "properties": {
+        "data_classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "requires_human_approval": {
+          "type": "boolean"
+        },
+        "network_access": {
+          "enum": [
+            "none",
+            "allowlisted",
+            "unrestricted",
+            "unknown"
+          ]
+        },
+        "execution_environment": {
+          "type": "string"
+        },
+        "rate_limit": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^evidence:.+$"
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "declared",
+        "verified",
+        "suspended",
+        "retired"
+      ]
+    }
+  }
+}

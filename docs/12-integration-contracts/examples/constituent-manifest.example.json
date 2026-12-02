@@ -1,0 +1,27 @@
+{
+  "contract_version": "1.0",
+  "repository_id": "repo:example/engineering-atlas",
+  "display_name": "Example Engineering Atlas",
+  "canonical_uri": "https://example.invalid/engineering-atlas",
+  "aliases": [],
+  "owner": {
+    "kind": "team",
+    "identifier": "example-maintainers"
+  },
+  "domain": "engineering-knowledge",
+  "lifecycle": "proposed",
+  "authority": {
+    "source_of_truth": "this_repository",
+    "release_authority": "example-maintainers"
+  },
+  "data_classification": "public",
+  "status": "declared",
+  "capabilities": [],
+  "manifest_version": "0.1.0",
+  "last_reviewed": "2026-12-02",
+  "provenance": {
+    "recorded_at": "2026-12-02T00:00:00Z",
+    "recorded_by": "synthetic-fixture",
+    "source_snapshot": "synthetic-only"
+  }
+}
