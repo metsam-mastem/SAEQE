@@ -122,6 +122,7 @@ class MemoryStore:
     def _connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.database_path)
         connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
         return connection
 
     def initialize(self) -> None:
@@ -141,6 +142,18 @@ class MemoryStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_memory_scope
                     ON memory_records(scope_kind, scope_id, lifecycle_status);
+                CREATE TABLE IF NOT EXISTS context_packets (
+                    packet_id TEXT PRIMARY KEY,
+                    payload_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS context_packet_records (
+                    packet_id TEXT NOT NULL REFERENCES context_packets(packet_id) ON DELETE CASCADE,
+                    record_id TEXT NOT NULL,
+                    PRIMARY KEY(packet_id, record_id)
+                );
+                CREATE INDEX IF NOT EXISTS idx_context_packet_record
+                    ON context_packet_records(record_id);
                 CREATE TABLE IF NOT EXISTS memory_audit (
                     event_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     record_id TEXT NOT NULL,
@@ -175,6 +188,11 @@ class MemoryStore:
             if existing and (existing["scope_kind"], existing["scope_id"]) != scope:
                 raise AccessDenied("record scope is immutable; create a new record and supersede the old one")
             action = "update" if existing else "create"
+            if existing:
+                db.execute(
+                    "DELETE FROM context_packets WHERE packet_id IN (SELECT packet_id FROM context_packet_records WHERE record_id = ?)",
+                    (record["record_id"],),
+                )
             db.execute("""
                 INSERT INTO memory_records(record_id, scope_kind, scope_id, statement, lifecycle_status, payload_json, created_at, updated_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -219,6 +237,10 @@ class MemoryStore:
                 "INSERT INTO memory_audit(record_id, scope_kind, scope_id, actor_id, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?)",
                 (record_id, scope[0], scope[1], actor_id, "delete", datetime.now().astimezone().isoformat()),
             )
+            db.execute(
+                "DELETE FROM context_packets WHERE packet_id IN (SELECT packet_id FROM context_packet_records WHERE record_id = ?)",
+                (record_id,),
+            )
             db.execute("DELETE FROM memory_records WHERE record_id = ?", (record_id,))
 
     def export_records(self, *, allowed_scopes: Iterable[tuple[str, str]]) -> list[dict[str, Any]]:
@@ -259,6 +281,101 @@ class MemoryStore:
             "records": selected,
             "next_action": next_action.strip(),
         }
+
+
+    def create_context_packet(
+        self,
+        *,
+        allowed_scopes: Iterable[tuple[str, str]],
+        next_action: str,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        """Build and persist an authorized snapshot; invalidate it when a source record changes."""
+        grants = set(allowed_scopes)
+        if not grants:
+            raise AccessDenied("at least one exact scope grant is required")
+        packet = self.build_context_packet(allowed_scopes=grants, next_action=next_action, limit=limit)
+        with self._connect() as db:
+            db.execute(
+                "INSERT INTO context_packets(packet_id, payload_json, created_at) VALUES (?, ?, ?)",
+                (packet["packet_id"], json.dumps(packet, ensure_ascii=False, sort_keys=True), packet["generated_at"]),
+            )
+            db.executemany(
+                "INSERT INTO context_packet_records(packet_id, record_id) VALUES (?, ?)",
+                [(packet["packet_id"], record_id) for record_id in packet["record_ids"]],
+            )
+        return packet
+
+    def get_context_packet(
+        self,
+        packet_id: str,
+        *,
+        allowed_scopes: Iterable[tuple[str, str]],
+    ) -> dict[str, Any]:
+        """Return a packet only when the caller holds every scope grant captured by it."""
+        with self._connect() as db:
+            row = db.execute("SELECT payload_json FROM context_packets WHERE packet_id = ?", (packet_id,)).fetchone()
+        if row is None:
+            raise RecordNotFound(packet_id)
+        packet = json.loads(row["payload_json"])
+        caller_grants = set(allowed_scopes)
+        required_grants = {(item["kind"], item["id"]) for item in packet["scope_grants"]}
+        if not required_grants <= caller_grants:
+            raise AccessDenied("packet requires all of its original scope grants")
+        return packet
+
+    def supersede(
+        self,
+        old_record_id: str,
+        new_record: dict[str, Any],
+        *,
+        allowed_scopes: Iterable[tuple[str, str]],
+        actor_id: str = "local-user",
+    ) -> dict[str, Any]:
+        """Atomically mark an old record superseded and create its provenance-linked replacement."""
+        validate_record(new_record)
+        with self._connect() as db:
+            old_row = db.execute("SELECT * FROM memory_records WHERE record_id = ?", (old_record_id,)).fetchone()
+            if old_row is None:
+                raise RecordNotFound(old_record_id)
+            scope = (old_row["scope_kind"], old_row["scope_id"])
+            self._authorize(scope, allowed_scopes)
+            if _scope_key(new_record["scope"]) != scope:
+                raise AccessDenied("replacement must remain in the original owning scope")
+            if new_record["record_id"] == old_record_id:
+                raise ValidationError("replacement must have a new record_id")
+            if db.execute("SELECT 1 FROM memory_records WHERE record_id = ?", (new_record["record_id"],)).fetchone():
+                raise ValidationError("replacement record_id already exists")
+
+            replacement = dict(new_record)
+            replacement["supersedes"] = old_record_id
+            replacement["relations"] = list(replacement.get("relations", []))
+            replacement["relations"].append({"relation_type": "supersedes", "target_id": old_record_id})
+            now = datetime.now().astimezone().isoformat()
+            replacement["updated_at"] = now
+            validate_record(replacement)
+
+            old_record = json.loads(old_row["payload_json"])
+            old_record["epistemic_status"] = "superseded"
+            old_record["lifecycle_status"] = "superseded"
+            old_record["superseded_by"] = replacement["record_id"]
+            old_record["updated_at"] = now
+
+            db.execute(
+                "UPDATE memory_records SET lifecycle_status = ?, payload_json = ?, updated_at = ? WHERE record_id = ?",
+                ("superseded", json.dumps(old_record, ensure_ascii=False, sort_keys=True), now, old_record_id),
+            )
+            db.execute(
+                "INSERT INTO memory_records(record_id, scope_kind, scope_id, statement, lifecycle_status, payload_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (replacement["record_id"], scope[0], scope[1], replacement["statement"], replacement["lifecycle_status"], json.dumps(replacement, ensure_ascii=False, sort_keys=True), replacement["created_at"], replacement["updated_at"]),
+            )
+            db.execute(
+                "DELETE FROM context_packets WHERE packet_id IN (SELECT packet_id FROM context_packet_records WHERE record_id = ?)",
+                (old_record_id,),
+            )
+            self._audit(db, old_record, "supersede", actor_id)
+            self._audit(db, replacement, "create", actor_id)
+        return replacement
 
     def audit_events(self) -> list[dict[str, Any]]:
         """Internal diagnostics only; never expose this method as an unauthenticated API."""
