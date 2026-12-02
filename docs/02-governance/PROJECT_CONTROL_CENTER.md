@@ -66,4 +66,4 @@ A gate may be N/A only with a reason.
 At each substantial session: inspect main/PRs/issues/context; select smallest high-value unblocked task; update register; execute and validate; merge only after review; re-fetch canonical main; update changelog/context/next actions.
 
 ## Current milestone
-**M0 — trustworthy project foundation and lightning-entity creative system.** Exit requires consistent docs/navigation, a fully tracked work queue, green quality workflow, owner disposition of creative canon, complete asset provenance, stale branches/PRs reconciled or explicitly blocked, and a specified next product vertical slice.
+**M1 — integrated architecture and first local Memory & Continuity vertical slice.** Exit requires consistent docs/navigation, a fully tracked work queue, green quality workflow, owner disposition of creative canon, complete asset provenance, stale branches/PRs reconciled or explicitly blocked, and a specified next product vertical slice.
