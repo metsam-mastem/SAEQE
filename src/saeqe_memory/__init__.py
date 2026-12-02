@@ -244,6 +244,32 @@ class MemoryStore:
             )
             db.execute("DELETE FROM memory_records WHERE record_id = ?", (record_id,))
 
+    def delete_if_unchanged(
+        self, record_id: str, *, expected_updated_at: str,
+        allowed_scopes: Iterable[tuple[str, str]], actor_id: str = "retention-policy",
+    ) -> bool:
+        """Atomically delete only if the authorized record still has the previewed version."""
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT * FROM memory_records WHERE record_id = ?", (record_id,)).fetchone()
+            if row is None:
+                return False
+            scope = (row["scope_kind"], row["scope_id"])
+            self._authorize(scope, allowed_scopes)
+            record = json.loads(row["payload_json"])
+            if record.get("updated_at") != expected_updated_at:
+                return False
+            db.execute(
+                "INSERT INTO memory_audit(record_id, scope_kind, scope_id, actor_id, action, occurred_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (record_id, scope[0], scope[1], actor_id, "retention_delete", datetime.now().astimezone().isoformat()),
+            )
+            db.execute(
+                "DELETE FROM context_packets WHERE packet_id IN (SELECT packet_id FROM context_packet_records WHERE record_id = ?)",
+                (record_id,),
+            )
+            db.execute("DELETE FROM memory_records WHERE record_id = ?", (record_id,))
+            return True
+
     def export_records(self, *, allowed_scopes: Iterable[tuple[str, str]]) -> list[dict[str, Any]]:
         grants = sorted(set(allowed_scopes))
         if not grants:
@@ -431,6 +457,14 @@ class MemoryService:
 
     def delete_record(self, principal: MemoryPrincipal, record_id: str) -> None:
         self.store.delete(record_id, allowed_scopes=self._grants(principal), actor_id=principal.subject_id)
+
+    def delete_if_unchanged(
+        self, principal: MemoryPrincipal, record_id: str, *, expected_updated_at: str,
+    ) -> bool:
+        return self.store.delete_if_unchanged(
+            record_id, expected_updated_at=expected_updated_at,
+            allowed_scopes=self._grants(principal), actor_id=principal.subject_id,
+        )
 
     def create_context_packet(self, principal: MemoryPrincipal, *, next_action: str, limit: int = 50) -> dict[str, Any]:
         return self.store.create_context_packet(allowed_scopes=self._grants(principal), next_action=next_action, limit=limit)
