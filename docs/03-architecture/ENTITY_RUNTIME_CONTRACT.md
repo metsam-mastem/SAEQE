@@ -1,6 +1,6 @@
 # SAEQE Entity Runtime Contract v1.0
 
-**Status:** Proposed technical contract; no runtime is claimed to exist.  
+**Status:** Runtime and schema v1.0 implemented; creative canon ratification remains pending.  
 **Date:** 2026-12-02  
 **Decision dependency:** SAEQE-DEC-0006 owner ratification.
 
