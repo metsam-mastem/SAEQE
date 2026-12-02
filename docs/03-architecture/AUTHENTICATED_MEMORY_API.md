@@ -48,7 +48,7 @@ The verified principal is created inside the authenticator. Request bodies canno
 | GET | `/api/v1/memory/records/{record_id}` | Read a scoped record |
 | DELETE | `/api/v1/memory/records/{record_id}` | Delete a scoped record |
 | POST | `/api/v1/context-packets` | Create a context packet |
-| GET | `/api/v1/context-packets/{packet_id}` | Read a scoped packet |
+| GET | `/api/v1/context-packets/{packet_id}` | Read a scoped packet |\n| POST | `/api/v1/agents` | Register a scoped agent/persona |\n| GET | `/api/v1/agents/{agent_id}` | Read a scoped agent/persona |\n| POST | `/api/v1/missions` | Create a mission linked to a session |\n| GET | `/api/v1/missions/{mission_id}` | Read a scoped mission |\n| POST | `/api/v1/missions/{mission_id}/transition` | Advance mission state with version check |\n| POST | `/api/v1/missions/{mission_id}/plan` | Draft a model-assisted plan without tool execution |\n| POST | `/api/v1/missions/{mission_id}/capabilities/memory.search` | Execute the bounded internal memory-search capability |\n| GET | `/api/v1/missions/{mission_id}/events` | Read content-minimized mission events |
 
 Responses are JSON and include `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. Request bodies are bounded (default 1 MiB). Error responses do not disclose stack traces or private record contents.
 
@@ -83,7 +83,7 @@ The sample is a development wiring example. Production deployment requires a har
 
 - HS256 assumes secure shared-key distribution between Core and the resource server. Prefer asymmetric issuer verification/JWKS when the identity platform is selected.
 - No login, refresh, revocation list, multi-key rotation or device/session management is included.
-- The API is not rate-limited and must not be exposed directly to the public internet.
+- The API is not rate-limited and must not be exposed directly to the public internet. NEXUS routes are enabled only when the host injects a configured NexusRuntime instance.
 - SQLite data is not encrypted at rest by this adapter.
 - Backup-aware deletion, retention scheduler, key rotation and disaster recovery remain WP-017.
 - The API does not yet expose mission execution, agent registry or arbitrary tool invocation.
