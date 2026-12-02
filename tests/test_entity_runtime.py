@@ -73,6 +73,18 @@ class EntityPresentationRuntimeTests(unittest.TestCase):
         with self.assertRaises(EntityEnvelopeError):
             self.build(text=None)
 
+    def test_state_transitions_are_host_owned_and_do_not_confirm_tools(self):
+        envelope = self.build(state="thinking")
+        active = self.runtime.transition(envelope, "tool_active")
+        self.assertEqual(active["state"], "tool_active")
+        self.assertTrue(active["disclosure"]["tool_result_confirmed"])
+        with self.assertRaises(EntityEnvelopeError):
+            self.runtime.transition(active, "success")
+
+    def test_invalid_modality_shape_is_rejected(self):
+        with self.assertRaises(EntityEnvelopeError):
+            self.build(modality="audio")
+
     def test_invalid_envelope_shape_is_rejected(self):
         envelope = self.build()
         envelope["extra"] = "not allowed"
