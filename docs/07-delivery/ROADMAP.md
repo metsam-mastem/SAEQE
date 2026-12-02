@@ -105,7 +105,8 @@
 ## Parallel creative workstream
 - [ ] Final icon crops and monochrome fallback.
 - [ ] Motion samples and reduced-motion exports.
-- [ ] Voice sample generation and listening evaluation.
+- [x] Generate four provisional English voice samples through VoiceLabs (WP-008; evidence in `docs/04-brand/VOICE_POC_EVALUATION.md`).
+- [ ] Owner listening evaluation, Persian-capable TTS provider and final audio export.
 - [ ] Runtime schema validator and integration tests.
 - [ ] Final posters, typography, UI theme, asset provenance and release metadata.
 
