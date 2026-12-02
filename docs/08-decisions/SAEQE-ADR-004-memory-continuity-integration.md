@@ -29,6 +29,7 @@ Adopt **SAEQE Memory & Continuity** as a cross-domain capability within SAEQE. S
 - Python SQLite library with create/read/update, exact-scope search, export, delete and content-minimized audit events.
 - Persistent context-packet snapshots with exact-scope retrieval and invalidation on source update/delete.
 - Atomic supersession preserving old records and linking replacements through provenance and typed relations.
+- MemoryPrincipal, ScopeAuthorizer protocol and MemoryService facade for trusted scope resolution; authentication/token verification remains host-owned.
 - Positive and negative tests for validation, cross-project isolation, scope immutability and lifecycle operations.
 - CI checks for Python unit tests, JSON Schema validity/format assertions, Markdown links and SVG XML.
 
@@ -52,7 +53,7 @@ Adopt **SAEQE Memory & Continuity** as a cross-domain capability within SAEQE. S
 - [x] Current SoS and semantic architecture boundaries preserved.
 - [x] Scope semantics and ContextItem relationship documented.
 - [x] Local SQLite persistence slice implemented.
-- [x] Unit tests authored for authorization, persisted context packets, local invalidation and supersession.
+- [x] Unit tests authored for authorization, persisted context packets, local invalidation, supersession and the service authorization boundary.
 - [ ] CI passes on the current PR head.
 - [ ] API authentication/authorization integration implemented and tested.
 - [x] Local context packet assembly, persistence and source-change invalidation implemented.
