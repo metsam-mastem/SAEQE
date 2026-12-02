@@ -1,7 +1,7 @@
 param([string]$Out = "saeqe-source-migration")
 $ErrorActionPreference = "Stop"
 $Owner = "metsam-mastem"
-$Repos = @("1","4","KAAVAAK","HAA-D-3","SHEED","SssssssskiLLL","STD","VINT","Dev-Factory-","Atomic-Z-Customi-Z","Project-Harvester-","EKTA","GTC","3DCAP","CORE-ON","SAEQE")
+$Repos = @("1","4","KAAVAAK","HAA-D-3","SHEED","SssssssskiLLL","STD","VINT","Dev-Factory-","Atomic-Z-Customi-Z","Project-Harvester-","EKTA","GTC","3DCAP","CORE-ON","2","3","HTH","H2H","-JRYAN","JRYAN","RISMAAAN","KAAVAAK-","RaYa","SAEQE")
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Git is required." }
 git lfs version | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Git LFS is required." }
