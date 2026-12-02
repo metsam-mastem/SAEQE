@@ -53,6 +53,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 39. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
 40. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
 41. [Engineering Standards Library — addressing, packaging and ASD-STE100](docs/11-engineering-standards/README.md)\n42. [NEXUS Platform Runtime Baseline](docs/03-architecture/NEXUS_PLATFORM_BASELINE.md)\n43. [SAEQE-ADR-005 — NEXUS Platform Boundary](docs/08-decisions/SAEQE-ADR-005-nexus-platform-boundary.md)\n44. [NEXUS Conversation-Source Migration Ledger](docs/07-delivery/NEXUS_CONVERSATION_SOURCE_MIGRATION_LEDGER.md)\n45. [Authenticated Memory API Runtime](docs/03-architecture/AUTHENTICATED_MEMORY_API.md)
+46. [Encrypted Backup and Restore Baseline](docs/03-architecture/ENCRYPTED_BACKUP_RESTORE.md)
 
 ## Unified product domains
 
