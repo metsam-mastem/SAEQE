@@ -27,6 +27,7 @@
 - [x] Add context-packet assembly from authorized active records.
 - [x] Pass CI and merge WP-014 initial slice (PR #24; run #46848902618; merge 5e4f5528008d93f47e64c7157e9c1ae4f5ea7887).
 - [x] Persist context packets, enforce packet scope grants, invalidate stale local snapshots and implement atomic supersession (PR #26; run #46849369730; merge 572cb85218d5899f7f29e15254531ed995746f29).
+- [x] Add MemoryService and ScopeAuthorizer boundary to resolve exact grants from a trusted principal (PR #28; run #46849747930; merge 08741d22e88c4ae1890f5441c771ea906af2c2d3).
 - [ ] Locate and inventory authoritative NEXUS source repository and assets (WP-013).
 - [ ] Create capability-by-capability migration ledger.
 - [ ] Ratify lightning roster, names, roles, visual and voice direction (issue #7).
@@ -38,7 +39,8 @@
 - [x] Integrate the SAEQE Memory & Continuity local persistence slice (ADR-004 / PR #24).
 - [ ] Add trusted Core authorization and authenticated memory API.
 - [x] Persist context packets and invalidate stale local snapshots on source mutation.
-- [ ] Implement authenticated session/task-resumption state machine.
+- [ ] Implement Core-backed authorization and login/token/session verification.
+- [ ] Implement authenticated HTTP API and agent/session task-resumption state machine.
 - [ ] Define retention, encryption, backup/restore and backup-aware deletion.
 - [ ] Choose one initial customer segment and validate the primary pain.
 - [ ] Conduct problem interviews and document evidence.
