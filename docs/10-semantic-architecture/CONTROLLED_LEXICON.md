@@ -23,7 +23,7 @@ Use the Persian conceptual vocabulary as the shared mental model. Use the Latin 
 | مخزن | MAKHZAN / Repository or Vault | Governed durable storage boundary and source of truth | Ownership, access, retention and lifecycle required |
 | منبع | MANBA / Source | Origin from which a claim, datum or artefact is derived | Source is not the derived record |
 | کاوک | KAAVAAK / Scout | Small explorer for reconnaissance, discovery and source finding | Discovery does not equal validation |
-| شید | SHEED / Light | Illumination: explanation, visualisation, interpretation and insight | Makes information legible; does not change its evidence status |
+| شید | SHEED / Sunlight and Radiance | Illumination: explanation, visualisation, interpretation and insight | Makes information legible; does not change its evidence status |
 | صاعقه | SAEQE / Lightning | Rapid signal, retrieval, recall, event response and continuity identity | Performance metaphor, not a latency guarantee |
 
 ## 3. Distinctions that must remain explicit
@@ -47,8 +47,8 @@ The flow and orchestration concept: moving a work item through intake, interpret
 ### KAAVAAK — Scout / کاوک
 The explorer concept. The existing KAAVAAK repository is the aviation/aerospace knowledge atlas and specialist source registry. Its scouting function is discovery and structured intake, not a replacement for EKTA or SAEQE.
 
-### SHEED — Light / شید
-The illumination concept: dashboards, explainers, visual projections, maps, observability and insight surfaces. The SHEED repository was empty in the last inspected inventory; this semantic assignment is RESERVED/NOT_IMPLEMENTED until a repository audit confirms otherwise.
+### SHEED — Sunlight and Radiance / شید
+The sunlight/radiance concept: dashboards, explainers, visual projections, maps, observability and insight surfaces that make hidden structure legible. The SHEED repository now contains a merged documentation foundation; the visualisation/runtime implementation remains NOT_IMPLEMENTED.
 
 ### HAA-D-3 and HAD3 — Accident / Incident
 The owner-directed semantic association is accident and incident learning: event capture, causal analysis, hazard pathways, evidence chains, corrective actions and recurrence prevention. Preserve the existing repository slug HAA-D-3. HAD3 is a reserved spelling/alias, not a verified second repository. The exact acronym expansion and relationship between spellings remain UNKNOWN. The older “Neural Odyssey” description is legacy metadata to reconcile, not a silently discarded historical fact.

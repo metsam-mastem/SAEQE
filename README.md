@@ -67,7 +67,7 @@ These are modular domains inside one SAEQE product—not separate brands or unre
 
 ## Semantic architecture
 
-SAEQE uses a controlled Persian–Latin–English vocabulary: JARYAN/Flow, RISMAN/Threadline, NAKH/Thread, MADAR/Circuit, QATRE/Knowledge Drop, KOLAF/Skein, ZANJIREH/Chain, MAKHZAN/Repository, MANBA/Source, KAVAK/Scout, SHEED/Light and SAEQE/Lightning. Each term has a defined engineering meaning and boundary in the [Controlled Semantic Lexicon](docs/10-semantic-architecture/CONTROLLED_LEXICON.md).
+SAEQE uses a controlled Persian–Latin–English vocabulary: JARYAN/Flow, RISMAN/Threadline, NAKH/Thread, MADAR/Circuit, QATRE/Knowledge Drop, KOLAF/Skein, ZANJIREH/Chain, MAKHZAN/Repository, MANBA/Source, KAAVAAK/Scout, SHEED/Sunlight and SAEQE/Lightning. Each term has a defined engineering meaning and boundary in the [Controlled Semantic Lexicon](docs/10-semantic-architecture/CONTROLLED_LEXICON.md).
 
 The portfolio is navigated as a forest of independently governed system trees, cross-linked by a typed graph and ordered chains. This is a target information architecture, not a claim that a graph runtime is deployed.
 

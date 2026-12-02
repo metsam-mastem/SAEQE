@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:saeqe:schema:package-manifest:1.0",
+  "$id": "https://saeqe.dev/schemas/package-manifest.schema.json",
   "title": "SAEQE Package Manifest",
   "description": "Proposed metadata contract for SAEQE releasable software packages. This schema does not attest to package quality or safety.",
   "type": "object",
