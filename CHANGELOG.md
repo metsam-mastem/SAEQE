@@ -60,3 +60,6 @@ All notable project changes are recorded here. Release numbering remains provisi
 - Added scoped agent/persona registry, mission lifecycle, bounded memory capability, model adapter, authenticated HTTP routes and local application bootstrap (PR #46–#49).
 - Made mission/session state transitions atomic (PR #47).
 - Latest verification: CI #46855917838 passed 65 tests.
+
+## 2026-12-02 — Entity presentation runtime
+- Added entity-envelope v1.0 validation, host-owned state transitions, text-first modality degradation, reduced-motion behavior and tool-result provenance checks (PR #53; CI #46856729403, 76 tests).
