@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:saeqe:schema:package-manifest:1.0",
+  "title": "SAEQE Package Manifest",
+  "description": "Proposed metadata contract for SAEQE releasable software packages. This schema does not attest to package quality or safety.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "package_id", "name", "version", "release_channel", "description", "owner", "platforms", "entry_points", "dependencies", "license_status", "data_handling", "network_behavior", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "package_id": {"type": "string", "pattern": "^SAEQE-PKG-[A-Z0-9-]+-[0-9]{4}$"},
+    "name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$"},
+    "release_channel": {"enum": ["dev", "alpha", "beta", "rc", "stable"]},
+    "description": {"type": "string", "minLength": 12, "maxLength": 300},
+    "owner": {"type": "string", "minLength": 2},
+    "platforms": {"type": "array", "items": {"type": "string", "minLength": 2}, "minItems": 1, "uniqueItems": true},
+    "entry_points": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "dependencies": {"type": "array", "items": {"type": "object", "required": ["name", "version_constraint"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "version_constraint": {"type": "string"}, "license": {"type": "string"}}}},
+    "license_status": {"enum": ["selected", "proprietary", "third-party-reviewed", "not-selected"]},
+    "data_handling": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "network_behavior": {"type": "string", "minLength": 8},
+    "permissions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "human_approval_required": {"type": "boolean"},
+    "evidence": {"type": "object", "required": ["tests", "security_review", "build_provenance"], "additionalProperties": false, "properties": {"tests": {"type": "string"}, "security_review": {"type": "string"}, "build_provenance": {"type": "string"}, "sbom": {"type": "string"}, "checksum": {"type": "string"}}}
+  }
+}

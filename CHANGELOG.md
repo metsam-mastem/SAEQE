@@ -4,6 +4,9 @@ All notable project changes are recorded here. Release numbering remains provisi
 
 ## [Unreleased] — 2026-12-02
 ### Added
+- Engineering Standards Library: repository addressing, software naming and packaging, technical writing, ASD-STE100 Issue 9 implementation handbook, review checklist and standards source register.
+- Machine-readable package manifest JSON Schema v1.0 and synthetic example.
+- Automated engineering-standards validation for lowercase paths, unique document IDs, schema validity and negative fixtures; CI workflow integration.
 - SAEQE-ADR-004 and the SAEQE Memory & Continuity architecture, reconciled against current ADR-003 and System-of-Systems boundaries.
 - Memory Record JSON Schema v1.0, synthetic fixture, SQLite persistence library, scoped CRUD/search/export/delete, content-minimized audit and authorized context-packet assembly.
 - Unit tests for scope isolation, validation, scope immutability, export, deletion and context packet filtering.
@@ -23,6 +26,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #28 — add MemoryPrincipal, ScopeAuthorizer protocol and MemoryService application boundary; merge 08741d22e88c4ae1890f5441c771ea906af2c2d3.
 
 ### Validation
+- Engineering standards PR #29 passed GitHub Actions run #46850459928: memory unit tests, Markdown links, SVG XML, existing JSON Schemas, unique standards document IDs, lowercase path checks, package manifest schema/example and negative fixtures all passed. Owner ratification of the proposed standards baseline remains pending.
 - Runs #46832156912, #46832294264 and #46832472913 passed.
 - Latest recorded main workflow run #46832518810 succeeded.
 - Entity schema remains a proposed interface; entity runtime validation and integration tests remain outstanding.
@@ -32,6 +36,7 @@ All notable project changes are recorded here. Release numbering remains provisi
 - PR #17 is a strategic decision record only; no NEXUS source code, data, assets, credentials, runtime or deployment are claimed as migrated.
 
 ### Outstanding
+- Review and approve the Engineering Standards Library; PR #25 is superseded by PR #29. No ASD certification or conformity claim is made.
 - Locate and inventory the authoritative NEXUS source repository and create a capability migration ledger.
 - Owner ratification of the proposed lightning roster and creative canon (separate decision).
 - Complete final icon/poster exports, motion samples, voice renders, schema validator and asset metadata.

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "package_id": "SAEQE-PKG-CORE-0001",
+  "name": "saeqe-example-adapter",
+  "version": "0.1.0",
+  "release_channel": "dev",
+  "description": "Illustrative manifest only; this is not a released or deployable SAEQE package.",
+  "owner": "SAEQE Engineering",
+  "platforms": ["python-3.12", "linux-x86_64"],
+  "entry_points": ["saeqe_example_adapter.cli:main"],
+  "dependencies": [],
+  "license_status": "not-selected",
+  "data_handling": ["Synthetic test data only"],
+  "network_behavior": "No network access is performed by this example.",
+  "permissions": [],
+  "human_approval_required": true,
+  "evidence": {
+    "tests": "NOT RUN - example manifest",
+    "security_review": "NOT RUN - example manifest",
+    "build_provenance": "NOT BUILT - example manifest"
+  }
+}

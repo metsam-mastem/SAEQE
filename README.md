@@ -52,6 +52,7 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 38. [Contribution Guide](CONTRIBUTING.md)
 39. [System-of-Systems Engineering Baseline](docs/09-system-of-systems/README.md)
 40. [Semantic Architecture and Knowledge Navigation](docs/10-semantic-architecture/README.md)
+41. [Engineering Standards Library — addressing, packaging and ASD-STE100](docs/11-engineering-standards/README.md)
 
 ## Unified product domains
 
@@ -91,7 +92,7 @@ All SAEQE characters are non-human lightning / thunderstorm / electrical-dischar
 
 ## Quality and delivery
 
-Pull requests must meet the Project Control Center quality gates. GitHub Actions runs the Python memory-store tests and validates local Markdown links, SVG XML and JSON Schema contracts. No task is DONE until its acceptance criteria and evidence are recorded in the Task Register.
+Pull requests must meet the Project Control Center quality gates. GitHub Actions runs the Python memory-store tests and validates local Markdown links, SVG XML, JSON Schema contracts, engineering-document IDs and the package manifest example. No task is DONE until its acceptance criteria and evidence are recorded in the Task Register.
 
 ## Repository map
 
@@ -111,8 +112,10 @@ Pull requests must meet the Project Control Center quality gates. GitHub Actions
     ├── 07-delivery/
     ├── 08-decisions/
     ├── 09-system-of-systems/
-    └── 10-semantic-architecture/
-        ├── registry/
+    ├── 10-semantic-architecture/
+    │   ├── registry/
+    │   └── README.md
+    └── 11-engineering-standards/
         └── README.md
 ```
 
