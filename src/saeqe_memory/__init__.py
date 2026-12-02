@@ -9,6 +9,7 @@ import json
 import sqlite3
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 from typing import Any, Iterable
 
 
@@ -232,6 +233,31 @@ class MemoryStore:
                 params,
             ).fetchall()
         return [json.loads(row["payload_json"]) for row in rows]
+
+
+    def build_context_packet(
+        self,
+        *,
+        allowed_scopes: Iterable[tuple[str, str]],
+        next_action: str,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        """Assemble a portable handoff from active records in granted scopes only."""
+        if not isinstance(next_action, str) or not next_action.strip():
+            raise ValidationError("next_action must be non-empty")
+        items = self.export_records(allowed_scopes=allowed_scopes)
+        active = [item for item in items if item.get("lifecycle_status") == "active"]
+        active.sort(key=lambda item: (item.get("updated_at", ""), item["record_id"]), reverse=True)
+        selected = active[:max(1, min(int(limit), 100))]
+        return {
+            "packet_id": f"CTX-{uuid4().hex}",
+            "packet_version": 1,
+            "generated_at": datetime.now().astimezone().isoformat(),
+            "scope_grants": [{"kind": kind, "id": scope_id} for kind, scope_id in sorted(set(allowed_scopes))],
+            "record_ids": [item["record_id"] for item in selected],
+            "records": selected,
+            "next_action": next_action.strip(),
+        }
 
     def audit_events(self) -> list[dict[str, Any]]:
         """Internal diagnostics only; never expose this method as an unauthenticated API."""
