@@ -14,6 +14,7 @@ This log records material project decisions. Proposed entries are not approvals.
 | SAEQE-DEC-0008 | 2026-12-02 | Establish a federated System-of-Systems integration baseline under SAEQE while preserving independent constituent repository ownership and lifecycles. | CONFIRMED | Authorized by the owner's explicit cross-project integration directive; see `docs/09-system-of-systems/` and PR #20. No repository consolidation or blanket source-code migration is authorized. |
 | SAEQE-DEC-0009 | 2026-12-02 | Adopt the owner-directed semantic lexicon and forest/tree/graph/chain knowledge model; preserve functional technical identifiers and independent repository boundaries. | CONFIRMED | See SAEQE-ADR-003 and `docs/10-semantic-architecture/`. Metaphors are controlled terms, not substitutes for testable interfaces. |
 | SAEQE-DEC-0010 | 2026-12-02 | Integrate MKP-derived memory and continuity capabilities into SAEQE as a cross-domain subsystem using scoped ContextItems and provider-neutral persistence. | CONFIRMED | See SAEQE-ADR-004. SAEQE remains the sole product; MKP is provenance only. Local SQLite slice is not a production multi-user service. |
+| SAEQE-DEC-0011 | 2026-12-09 | Establish DATOM as SAEQE's local-first workspace, repository, toolchain and workflow-execution capability. | PROPOSED | See SAEQE-ADR-006. Browser UI is a preview; privileged host runtime, secure gateway and platform-specific execution remain to be implemented and verified. |
 
 ## How to add a decision
 
