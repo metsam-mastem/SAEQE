@@ -16,6 +16,8 @@ DATOM is the local workspace, repository, toolchain and workflow-execution capab
 
 ## Start here
 
+- [SAEQE-ADR-006 — DATOM Local-First Workspace](docs/08-decisions/SAEQE-ADR-006-datom-local-first-workspace.md)
+
 1. [Project Charter](docs/01-foundation/PROJECT_CHARTER.md)
 2. [Project Control Center](docs/02-governance/PROJECT_CONTROL_CENTER.md)
 3. [Active Context Snapshot](docs/02-governance/ACTIVE_CONTEXT.md)
