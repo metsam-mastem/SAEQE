@@ -10,7 +10,13 @@ SAEQE is the single chosen identity, product and platform for the integrated hum
 > **Current milestone:** M1 — integrated architecture and first local Memory & Continuity vertical slice.  
 > **Implementation status:** architecture, documentation, concept assets and a local SQLite memory library; no production service or multi-user runtime is claimed.
 
+## DATOM — Local-First Workspace
+
+DATOM is the local workspace, repository, toolchain and workflow-execution capability within SAEQE. It uses a browser experience backed by a separately installed, least-privilege host runtime; the static UI is a preview, not an installer or server. See [DATOM architecture](docs/03-architecture/DATOM_LOCAL_WORKSPACE_ARCHITECTURE.md), [security model](docs/03-architecture/DATOM_SECURITY_MODEL.md), [delivery roadmap](docs/07-delivery/DATOM_ROADMAP.md), and [UI prototype](apps/datom/web/index.html).
+
 ## Start here
+
+- [SAEQE-ADR-006 — DATOM Local-First Workspace](docs/08-decisions/SAEQE-ADR-006-datom-local-first-workspace.md)
 
 1. [Project Charter](docs/01-foundation/PROJECT_CHARTER.md)
 2. [Project Control Center](docs/02-governance/PROJECT_CONTROL_CENTER.md)
